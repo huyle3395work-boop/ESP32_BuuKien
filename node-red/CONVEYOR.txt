@@ -1,0 +1,118 @@
+CONVEYOR SIMULATION - ESP32_BuuKien / Dashboard 2.0
+
+UI RENDER FIX - 2026-11-20 (ALREADY IMPORTED DASHBOARDS)
+Read CONVEYOR-UI-FIX.txt first. Use conveyor-widget.REPLACE.import.json or
+paste conveyor.vue into the existing ui-template. Do NOT import the full
+add-on again. The original import instructions below are for FIRST installs.
+
+WHAT CHANGED
+Firmware publishes read-only JSON on group19/parcel/visual. All stages reuse
+currentParcelId from IR_IN, exactly the ID used by the durable completed event.
+No visual message is subscribed by firmware; only sensors can trigger a servo.
+The existing completed/NVS/QoS1 pipeline, counters, CSV, threshold, LEDs, LCD,
+buttons, 4 IR inputs and 3 servo GPIOs are unchanged.
+
+Node-RED was running: flows.json was NOT overwritten or deployed. Accounts,
+credentials and settings.js were not read/changed. Backups were made BEFORE
+firmware/export changes:
+  backups/flows.before-conveyor-20261120-88c8a7e35e77.json
+  backups/main.before-conveyor-20261120-375870bb248a.cpp
+
+IMPORT
+1. Back up the authenticated editor's live flow too if it contains unsaved changes.
+2. Select existing Flow 1. Import conveyor-addon.import.json ONCE into the
+   CURRENT flow. It contains six new nodes only:
+   MQTT input, stream guard, MQTT status, watchdog inject, ui-template, comment.
+3. They reference the existing broker and ui-group; they contain ZERO ui-base,
+   ui-page, ui-group, mqtt-broker or mqtt-out nodes. No existing wires change.
+4. Check existing group f9d40aa8c7f66be6 / broker 7629640650e342a3, then Deploy.
+5. Open the existing /dashboard/page1. The widget is placed after the current
+   counters/chart/reset widgets. Its SVG scales to the existing group width;
+   all four bins remain visible without horizontal clipping.
+Do NOT import flows.conveyor.PREVIEW-ONLY.json on top of the running flow. It is
+a review snapshot showing that every existing node remains intact.
+To update an already imported widget, edit/replace matching add-on nodes; do
+not clone/import a second broker or dashboard configuration.
+
+VISUAL PROTOCOL
+Topic: group19/parcel/visual, QoS0, not retained. Best-effort stages plus an
+authoritative SNAPSHOT every 2000ms. completed remains QoS1/non-retained and
+retains its independent durable outbox and Parcel ledger deduplication.
+Fields:
+  parcel_id     existing parcel ID; empty before the first box / recovery
+  boot_id       device boot session prefix
+  seq           increasing visual packet sequence within boot_id
+  uptime_ms     ESP32 millis(), paired with boot_id (not a wall-clock timestamp)
+  event, stage  event type and latest physical processing stage
+  state         IDLE / WEIGHING / MOVING / SORTED / ERROR
+  class, bin    UNKNOWN/0 before classification; then the actual class/bin
+  weight        numeric kg, or null if no valid reading
+  threshold     threshold associated with the displayed state
+  station       IR station index 0..3
+  ir            latest debounced occupied flags [IR_IN, IR_BIN1, IR_BIN2, IR_BIN3]
+  gate_active, completed, simulated, ready, reason
+
+Stage behavior:
+IR_IN          accepted inlet edge -> one box at weighing station, WEIGHING
+CLASSIFIED     stable valid weight -> MOVING, interpolate toward destination
+IR_PASS        non-target station -> show sensor data, never push its servo
+BIN_ARRIVED    correct target edge -> box at the matching gate
+SERVO_PUSH     actual servo.write(30) -> box moves to chute entrance ONLY
+SERVO_RETURN   actual servo.write(90) -> still outside bin, awaiting completion
+SORTED         existing completeParcel() guards succeeded -> completed=true;
+               only now is the box allowed to animate fully into its bin
+IDLE           remove current box; no new parcel is created
+ERROR          stop interpolation, show warning, never route to OVERLOAD
+SNAPSHOT       resynchronize from the ESP32's latest actual stage/flags
+RECOVERING     outbox recovery has no live parcel position; do not replay a gate
+
+OVERLOAD moves toward, but stops BEFORE, the final bin while waiting for the
+ESP32's existing 4000ms timer. The widget does NOT have a completion timer.
+It enters bin4 only after ESP32 confirms completed=true, and labels that
+arrival TIMER/SIM: there is still no final-bin physical confirmation sensor.
+IDLE snapshots can carry the previous completed ID/flag for recovery; they
+never create another visible box. A recovered old NVS event does not create a
+new live position/ID or move any servo.
+
+LOSS / DUPLICATE HANDLING
+MQTT status disconnect freezes the display. Missing ESP32/browser heartbeat
+for 7s also freezes it, even if Node-RED's broker connection remains healthy.
+After reconnect/missing stages, the guard waits for SNAPSHOT (or a fresh IR_IN)
+instead of inventing intermediate physical stages. Older/duplicate seq values,
+retained packets and retired boot sessions are discarded. The UI also dedups
+seq and uses a single parcel model, never a list of spawned parcel sprites.
+Keep browser/server clocks reasonably aligned: received_at is Node-RED receipt
+time used to reject stale browser-cached frames; uptime_ms is only relative.
+No stage history is durably replayed. Visual loss does not affect completed
+retries, counts or CSV. Position BETWEEN sensors is illustration/interpolation,
+not a measurement of a real moving parcel or a physical conveyor simulation.
+
+VERIFICATION
+  platformio run -e esp32dev
+  python tests/verify_sensors.py
+  python tests/verify_completed.py
+  python tests/verify_visual.py
+  python node-red/build-conveyor.py
+  node node-red/test-conveyor.cjs
+Host tests execute the actual firmware against mocked GPIO/HX711/LCD/MQTT/NVS.
+Its emitted visual JSON is then fed through the actual visual guard and Vue
+reducer. Tests cover four classes, wrong stations, stage order, duplicate
+messages, missing stages, snapshot recovery, heartbeat loss, renderer freeze,
+ERROR, no premature bin entry and preservation of all existing flow nodes.
+The original general Vue compiler preview was insufficient: Dashboard's
+ui-template parser accepts a smaller script/lifecycle surface. The UI fix
+now tests the ACTUAL installed parser and running Dashboard renderer in Edge.
+See CONVEYOR-UI-FIX.txt for results and limits; conveyor-fixed-idle.png is the
+real Dashboard renderer with a browser-local source override, NOT a deploy.
+
+STILL TO TEST LIVE
+- Import once/Deploy in the authenticated Node-RED editor and flash firmware.
+- Trigger four LDR sensor sequences in Wokwi; watch matching IR/gate/box stages.
+- Keep the target sensor inactive: no gate, no bin entry, eventual ERROR.
+- Test the same visual packet twice; only one box must remain visible.
+- Disconnect MQTT / ESP32 WiFi: freeze + warning; reconnect and observe snapshot.
+- Confirm counters/CSV change only via completed, not visual stages.
+- Confirm OVERLOAD says TIMER/SIM and enters bin4 only after ESP32 completion.
+- Verify layout on additional mobile viewport sizes after replacement.
+Live Node-RED deployment, real broker/ESP32/Wokwi round-trip and physical
+conveyor/IR/electrical behavior have NOT been tested in this handover.

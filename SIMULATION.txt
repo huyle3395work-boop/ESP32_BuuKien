@@ -1,0 +1,36 @@
+ESP32_BuuKien MINI: 1 Conveyor / 3 Servos (SG90) / 3 IR / OLED 0.96" / HX711 5kg / 3 Classes
+
+SIMULATION SCOPE & HONEST LIMITS
+- Wokwi simulates firmware logic, OLED display, servo angles, motor control signal LED
+  (GPIO13), HX711 weight input, and LDR sensor events.
+- Wokwi does NOT simulate physical conveyor motion, SG90 push force, box friction,
+  or real chute drop physics.
+- Diverter sensors (IR_BIN1, IR_BIN2) confirm parcel clearance at the diverter station;
+  IR_BIN3 confirms end-station clearance — NOT direct in-bin drop confirmation.
+
+WIRING (MINI)
+- HX711 (5kg):  DT=GPIO19, SCK=GPIO23
+- OLED SSD1306: SDA=GPIO21, SCL=GPIO22 (0x3C, 3.3V native)
+- Servos (3x):  FEEDER=GPIO18, LIGHT=GPIO16 (RX2), NORMAL=GPIO17 (TX2)
+- Motor (1x):   MOTOR_PIN=GPIO13 (10k pull-down, safe OFF at boot & ERROR)
+- IR (3x):      IR_BIN1=GPIO34, IR_BIN2=GPIO35, IR_BIN3=GPIO36 (VP)
+- Buttons (3x): PLUS=GPIO32, SET=GPIO14, MINUS=GPIO33
+
+CLASSIFICATION BANDS (MODEL LIMITS FOR SAMPLE BOXES <= 300g)
+- IDLE:     < 0.03 kg (empty scale)
+- LIGHT:    0.03 .. threshold (default 0.10 kg, adjustable 0.05..0.19) -> BIN 1 (SERVO_LIGHT)
+- NORMAL:   > threshold .. 0.20 kg -> BIN 2 (SERVO_NORMAL)
+- OVERLOAD: > 0.20 .. 0.30 kg -> BIN 3 (IR_BIN3, no servo)
+- ERROR:    > 0.30 kg or sensor fault -> Motor OFF, FEEDER never pushes, press SET after clear
+
+MANUAL WOKWI TEST FLOW
+1. Build: pio run -e esp32dev
+2. Start Wokwi Simulator with cell1=0kg and IR_BIN1..3 bright (1000 lux).
+3. Wait for PARCEL SORTER MINI READY and [READY] Scale empty & all 3 IR sensors clear.
+4. Set cell1 load: 0.07kg (LIGHT), 0.15kg (NORMAL), or 0.25kg (OVERLOAD).
+5. Firmware auto-detects box -> WEIGHING (motor OFF, FEEDER at 90 deg) -> FEEDING (motor ON,
+   FEEDER pushes to 30 deg then returns to 90 deg). Set cell1 back to 0kg -> SORTING.
+6. Darken & brighten matching IR_BIN1/2/3 -> diverter servo pushes (BIN 1/2) or motor stops
+   after IR_BIN3 clears (BIN 3) -> SORTED -> MQTT completed -> IDLE.
+7. Test ERROR: set cell1 to 0.35kg -> immediate ERROR STOP (motor OFF, FEEDER stays 90 deg).
+   Return cell1 to 0kg and press SET (key 'S') -> IDLE.

@@ -1,0 +1,118 @@
+ESP32_BuuKien - Node-RED Dashboard 2.0 upgrade
+
+SAFETY / CURRENT STATE
+Node-RED was running during preparation. Its live flows.json was NOT modified,
+and Node-RED was not stopped, restarted or deployed. settings.js, credentials,
+passwords and ESP32 firmware were not changed.
+GET /flows returned HTTP 401. The export is based on the file on disk, not a
+verified snapshot of the running editor/runtime, which may have unsaved changes.
+Original file: C:/Users/lequo/.node-red/flows.json
+Backup: backups/flows.before-20261120-53f71be63c67.json
+The backup is byte-identical; source.sha256 records its SHA256.
+
+IMPORT WITHOUT DUPLICATE DASHBOARD CONFIGURATION
+1. In your already authenticated Node-RED editor, export/backup the current
+   deployed flow as well, especially if it differs from the disk backup.
+2. Select the existing Flow 1 tab. Verify these existing configuration IDs:
+   mqtt-broker 7629640650e342a3 -> broker.emqx.io:1883
+   ui-base     09245408f62a1a5f -> /dashboard
+   ui-page     89f08d9d3a648892 -> /page1
+   ui-group    f9d40aa8c7f66be6
+3. Import dashboard-addon.import.json into the CURRENT flow. It contains only
+   23 NEW nodes and references the existing group/broker. It has ZERO ui-base,
+   ui-page, ui-group or broker configuration nodes, so it does not duplicate them.
+4. Import ONCE. If updating an earlier import, replace its matching nodes rather
+   than cloning them. Do not run two ledger writers against the same data files.
+5. Inspect wiring, the Reset dialog and data file paths; then Deploy yourself.
+   Existing MQTT subscription/widgets and Set Threshold nodes stay unchanged.
+6. Open /dashboard/page1 on the existing Node-RED host/port.
+
+flows.upgraded.PREVIEW-ONLY.json is for REVIEW ONLY. It shows the complete disk
+flow plus the add-on, with all original nodes intact. Do not import it on top of
+the running flow: the editor can clone existing IDs/configuration nodes.
+If any referenced configuration IDs differ in the live editor, select the
+existing broker and group in the added nodes before deploying. Do not create
+another Dashboard base/page/group to resolve a stale reference.
+
+CRITICAL: LEGACY SORTED CANNOT BE COUNTED RELIABLY
+The current ESP32 sends separate weight/class/threshold/bin topics and plain
+SORTED status, with NO globally unique parcel ID and NO atomic completion data.
+The add-on deliberately DOES NOT count raw class or legacy SORTED messages.
+Its Counter integrity widget explains this. Existing live weight/status/class
+displays still work; Current Bin and the live weight chart work from old topics.
+Do not replace this policy with a last-class cache: two consecutive parcels can
+have the same class, and old MQTT messages can return after reconnect.
+
+PROPOSED COMPLETION EVENT (FIRMWARE CHANGE NOT APPLIED)
+Publish one self-contained JSON event on group19/parcel/completed, retain=false,
+only from completeParcel(), after the actual matching IR/servo cycle completes.
+Example payload is in completed-event.example.json:
+  event: SORTED
+  parcel_id: globally unique ID for this physical parcel
+  weight: numeric kilograms
+  class: EMPTY / MEDIUM / HEAVY / OVERLOAD
+  threshold: the threshold SNAPSHOT applied to this parcel, not a later setting
+  bin: numeric 1 / 2 / 3 / 4 matching that class
+Suggested ID: device MAC + fresh 128-bit boot UUID + monotonic parcel sequence.
+Generate the ID once at accepted IR_IN; keep it for all retries of that parcel.
+Do not generate a new ID on MQTT reconnect/retry, and do not reuse a sequence
+after reboot without changing the boot UUID. Keep all original topics too.
+For the existing OVERLOAD demo, completion is still timer-simulated; the event
+does not turn that into a physical bin-confirmation signal.
+Use QoS1 plus an ESP32 persistent outbox if missed deliveries during downtime
+must be recovered. This add-on prevents repeated received IDs from counting;
+it cannot recover events that the firmware never sends or skips while offline.
+
+COUNTING / RESET / STORAGE
+Counts increase only after a validated SORTED event has been written to the
+journal. Same class with a different ID counts again. Repeated IDs do not.
+Retained completion messages are ignored. Conflicting reused IDs, invalid
+weights, thresholds, class/bin mappings and malformed events are rejected.
+Reset Counters opens an explicit Cancel/Confirm dialog. Confirmation resets
+EMPTY/MEDIUM/HEAVY/OVERLOAD/Total to zero. It does NOT delete CSV history or
+processed parcel IDs. Reset requests also have IDs to prevent replayed resets.
+Do not delete or truncate the journal to reset counters.
+
+Files created by Node-RED AFTER DEPLOY, not during export preparation:
+  C:/Users/lequo/.node-red/parcel-data/parcel-events.jsonl
+  C:/Users/lequo/.node-red/parcel-data/parcel-history.csv
+The directory is created by core File nodes; ensure the Node-RED user can write.
+CSV columns: timestamp,parcel_id,weight,class,threshold,bin
+timestamp is the Node-RED receipt time in UTC ISO8601, independent of ESP32 clock.
+The journal preserves reset records and all seen IDs across normal restarts and
+redeploys. CSV is reconstructed from it on start, including rows before resets.
+The weight chart uses incoming weight telemetry; after restart it can restore
+the last 1000 completed parcels from the journal. Raw telemetry is not a durable
+sample-by-sample archive. Display is limited to 24h/1000 points.
+
+There is one in-flight journal/CSV operation; new events are queued (max 1000).
+Read/write errors or an incomplete/corrupt journal stop new counting visibly.
+Do not silently discard a corrupt journal: back it up and repair/restore it.
+Core File node acknowledgments are not database transactions or fsync-based
+power-loss guarantees. For long-term/high-volume operation, use a database with
+a UNIQUE(parcel_id) constraint and transactional counters/history instead.
+The demo keeps all processed IDs/history in memory and rebuilds CSV per event.
+
+VERIFICATION PERFORMED
+  python node-red/build-export.py
+  node node-red/test-dashboard.cjs
+Offline tests exercised same-class consecutive parcels, duplicate and retained
+messages, no counting from class/legacy SORTED, all four classes, confirmed
+reset, old ID after reset, normal restart, journal-to-CSV recovery, malformed
+events and storage errors. IDs, wiring, JSON and dashboard reuse were checked.
+Reset Vue component compiled using the installed Dashboard 2.0 Vue compiler.
+Original broker/Set Threshold nodes and the live flows.json hash stayed intact.
+
+STILL TO TEST IN THE AUTHENTICATED EDITOR / BROWSER
+- Import once, resolve existing broker/group, Deploy and open the Dashboard.
+- Check the 5 counters, Current Bin, chart sizing, Reset Cancel/Confirm and refresh.
+- Publish the example completed event in a separate test environment/topic setup:
+  first ID counts once; duplicate ID counts zero; new same-class ID counts once.
+- Restart Node-RED normally, resend old IDs, and confirm counters/CSV do not grow.
+- Reset, resend an old ID, then send a genuinely new ID; history must be retained.
+- Verify real CSV permissions, reload/recovery, MQTT reconnect and Set Threshold.
+- Integrate the proposed event publisher into ESP32 before expecting real parcel
+  counts. It has NOT been added to src/main.cpp by this Node-RED-only upgrade.
+
+The offline test uses mock Node-RED Function context and temp files, not the
+running Node-RED runtime or an end-to-end MQTT/browser/ESP32 test.

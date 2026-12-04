@@ -1,0 +1,27 @@
+name: AUTO DEMO MINI NORMAL (0.15kg -> BIN 2)
+version: 1
+author: ESP32_BuuKien MINI
+steps:
+- set-control: { part-id: IR_BIN1, name: lux, value: 1000 }
+- set-control: { part-id: IR_BIN2, name: lux, value: 1000 }
+- set-control: { part-id: IR_BIN3, name: lux, value: 1000 }
+- set-control: { part-id: cell1, name: load, value: 0 }
+- wait-serial: PARCEL SORTER MINI READY
+- delay: 200ms
+- set-control: { part-id: cell1, name: load, value: 0.15 }
+- wait-serial: '[CLASS] NORMAL -> BIN 2'
+- delay: 400ms
+- set-control: { part-id: cell1, name: load, value: 0 }
+- wait-serial: '[SORTING]'
+- set-control: { part-id: IR_BIN1, name: lux, value: 1 }
+- wait-serial: '[IR_BIN1] Detected, ignored: destination BIN 2'
+- set-control: { part-id: IR_BIN1, name: lux, value: 1000 }
+- delay: 100ms
+- set-control: { part-id: IR_BIN2, name: lux, value: 1 }
+- wait-serial: '[MOTOR] OFF'
+- wait-serial: '[SERVO_BIN2] PUSH angle=30'
+- delay: 200ms
+- set-control: { part-id: IR_BIN2, name: lux, value: 1000 }
+- wait-serial: '[SERVO_BIN2] RETURN angle=90'
+- wait-serial: '[SORT] COMPLETE bin=2'
+- delay: 1200ms

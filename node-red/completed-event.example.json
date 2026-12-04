@@ -1,0 +1,8 @@
+{
+  "event": "SORTED",
+  "parcel_id": "esp32-100100c40a24-mini-example-1",
+  "weight": 0.07,
+  "class": "LIGHT",
+  "threshold": 0.1,
+  "bin": 1
+}

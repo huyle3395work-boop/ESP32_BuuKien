@@ -1,0 +1,477 @@
+{
+  "version": 1,
+  "author": "ESP32_BuuKien MINI - Mau Han Thuc Te 5x7cm",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-text",
+      "id": "titleMain",
+      "top": -335,
+      "left": -340,
+      "attrs": {
+        "text": "MẪU HÀN MẠCH THỰC TẾ — BOARD 5x7cm + ESP32 30 CHÂN (ĐÚNG ĐỒ BẠN ĐÃ MUA)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "titleRule",
+      "top": -308,
+      "left": -340,
+      "attrs": {
+        "text": "QUY TẮC SỐNG CÒN: R1-R3 (10k) KÉO LÊN 3.3V (KHÔNG NỐI GND!) | 3 SERVO LẤY 5V TỪ PCT #1 + TỤ 1000uF | KHÔNG HÀN CHẾT ESP32!"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "pwrTitle",
+      "top": 20,
+      "left": -340,
+      "attrs": { "text": "NGUỒN ADAPTER 5V-5A (22AWG chập đôi)" }
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "vcc5v",
+      "top": 58,
+      "left": -315,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "swMainTxt",
+      "top": 52,
+      "left": -255,
+      "attrs": { "text": "Công tắc Đỏ KCD1" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "swMain",
+      "top": 82,
+      "left": -225,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "pct1Txt",
+      "top": 122,
+      "left": -340,
+      "attrs": { "text": "CÚT PCT-2-3 #1: 5V_BUS (chia 3 nhánh)" }
+    },
+    {
+      "type": "wokwi-gnd",
+      "id": "gndStar",
+      "top": 225,
+      "left": -225,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "pct2Txt",
+      "top": 268,
+      "left": -340,
+      "attrs": { "text": "CÚT PCT-2-3 #2: STAR GROUND (Mass gốc)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "waitTitle",
+      "top": 340,
+      "left": -340,
+      "attrs": { "text": "[CHỜ SHIP VỀ] MOSFET D4184 + DIODE FR207" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "waitSub",
+      "top": 362,
+      "left": -340,
+      "attrs": { "text": "Hôm nay hàn sẵn R4=10k ở D13 & tụ 104 lên Motor" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "swMotorTxt",
+      "top": 396,
+      "left": -335,
+      "attrs": { "text": "Nhánh 5V Motor" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "swMotor",
+      "top": 422,
+      "left": -305,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rMotorSim",
+      "top": 430,
+      "left": -215,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "motorLed",
+      "top": 405,
+      "left": -125,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "motorNote",
+      "top": 472,
+      "left": -340,
+      "attrs": { "text": "D4184: TRIG<-D13 | Motor Xanh: FR207 vạch trắng về M+" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "bbTopTxt",
+      "top": 38,
+      "left": 60,
+      "attrs": { "text": "BOARD HÀN 5x7cm — Rail Trên: Đỏ = 3.3V Logic | Xanh = GND Logic" }
+    },
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "board5x7",
+      "top": 68,
+      "left": 60,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "bbBotTxt",
+      "top": 276,
+      "left": 60,
+      "attrs": { "text": "Rail Dưới: Đỏ = 5V_SERVO (+ Tụ C1 1000uF/35V + Tụ 104) | Xanh = GND_STAR" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "ir1Txt",
+      "top": -250,
+      "left": 35,
+      "attrs": { "text": "IR_BIN1 (3.3V -> D34)" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "IR_BIN1",
+      "top": -220,
+      "left": 25,
+      "attrs": { "lux": "1000", "threshold": "1.65" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "r1Txt",
+      "top": -58,
+      "left": 45,
+      "attrs": { "text": "R1=10k->3.3V" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1_ir1",
+      "top": -15,
+      "left": 95,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "ir2Txt",
+      "top": -250,
+      "left": 245,
+      "attrs": { "text": "IR_BIN2 (3.3V -> D35)" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "IR_BIN2",
+      "top": -220,
+      "left": 235,
+      "attrs": { "lux": "1000", "threshold": "1.65" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "r2Txt",
+      "top": -58,
+      "left": 235,
+      "attrs": { "text": "R2=10k->3.3V" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2_ir2",
+      "top": -15,
+      "left": 240,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "ir3Txt",
+      "top": -250,
+      "left": 455,
+      "attrs": { "text": "IR_BIN3 (3.3V -> VP)" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "IR_BIN3",
+      "top": -220,
+      "left": 445,
+      "attrs": { "lux": "1000", "threshold": "1.65" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "r3Txt",
+      "top": -58,
+      "left": 415,
+      "attrs": { "text": "R3=10k->3.3V" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3_ir3",
+      "top": -15,
+      "left": 385,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "r4Txt",
+      "top": 148,
+      "left": -85,
+      "attrs": { "text": "R4=10k (D13->GND)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4_motorPd",
+      "top": 175,
+      "left": -45,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "btnPlusTxt",
+      "top": 308,
+      "left": 115,
+      "attrs": { "text": "PLUS (D32)" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn3",
+      "top": 332,
+      "left": 132,
+      "attrs": { "color": "green", "key": "P" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "btnSetTxt",
+      "top": 308,
+      "left": 248,
+      "attrs": { "text": "SET (D14)" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 332,
+      "left": 260,
+      "attrs": { "color": "yellow", "key": "S" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "btnMinusTxt",
+      "top": 308,
+      "left": 372,
+      "attrs": { "text": "MINUS (D33)" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn4",
+      "top": 332,
+      "left": 388,
+      "attrs": { "color": "red", "key": "M" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "jvinTxt",
+      "top": -52,
+      "left": 540,
+      "attrs": { "text": "J_VIN (RÚT KHI CẮM USB!) + Diode D2 (1N5819 vạch trắng -> VIN)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "jvinSub",
+      "top": -30,
+      "left": 540,
+      "attrs": { "text": "+ Hàn Tụ C2 (470uF/35V: cực + vào VIN) & Tụ C5 (104) xuống GND" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "swJvin",
+      "top": -2,
+      "left": 610,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "espTxt",
+      "top": 28,
+      "left": 695,
+      "attrs": { "text": "ESP32 30P CP2102 (Cắm dây Dupont Cái)" }
+    },
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 55,
+      "left": 740,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "hxTxt",
+      "top": -155,
+      "left": 1000,
+      "attrs": { "text": "HX711 + LOAD CELL 5kg (3.3V | DT=D19, SCK=D23)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "hxWireTxt",
+      "top": -132,
+      "left": 1000,
+      "attrs": { "text": "4 dây Loadcell: Đỏ=E+ | Đen=E- | Trắng=A- | Xanh lá=A+" }
+    },
+    {
+      "type": "wokwi-hx711",
+      "id": "cell1",
+      "top": -100,
+      "left": 1020,
+      "attrs": { "type": "5kg" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "oledTxt",
+      "top": 150,
+      "left": 1005,
+      "attrs": { "text": "OLED 0.96 I2C 0x3C (3.3V | SDA=D21, SCL=D22)" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 182,
+      "left": 1040,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "sFeedTxt",
+      "top": 425,
+      "left": 65,
+      "attrs": { "text": "SG90 #1: FEEDER (PWM=D18)" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoFeeder",
+      "top": 452,
+      "left": 85,
+      "attrs": { "horn": "single" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "sLightTxt",
+      "top": 425,
+      "left": 310,
+      "attrs": { "text": "SG90 #2: LIGHT (PWM=RX2)" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoLight",
+      "top": 452,
+      "left": 335,
+      "attrs": { "horn": "single" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "sNormTxt",
+      "top": 425,
+      "left": 565,
+      "attrs": { "text": "SG90 #3: NORMAL (PWM=TX2)" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoNormal",
+      "top": 452,
+      "left": 585,
+      "attrs": { "horn": "single" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "vcc5v:VCC", "swMain:1", "#f97316", [] ],
+    [ "swMain:2", "board5x7:bp.1", "#f97316", [] ],
+    [ "swMain:2", "swJvin:1", "#f97316", [] ],
+    [ "swMain:2", "swMotor:1", "#f97316", [] ],
+    [ "swJvin:2", "esp:VIN", "#f97316", [] ],
+
+    [ "gndStar:GND", "board5x7:bn.1", "black", [] ],
+    [ "gndStar:GND", "board5x7:tn.1", "black", [] ],
+    [ "esp:GND.2", "board5x7:tn.25", "black", [] ],
+    [ "esp:GND.1", "oled1:GND", "black", [] ],
+    [ "esp:3V3", "board5x7:tp.25", "#ef4444", [] ],
+
+    [ "IR_BIN1:VCC", "board5x7:tp.3", "#ef4444", [] ],
+    [ "IR_BIN1:GND", "board5x7:tn.3", "black", [] ],
+    [ "IR_BIN1:DO", "board5x7:5t.a", "#22d3ee", [] ],
+    [ "r1_ir1:1", "board5x7:5t.b", "#22d3ee", [] ],
+    [ "r1_ir1:2", "board5x7:tp.5", "#ef4444", [] ],
+    [ "board5x7:5t.e", "esp:D34", "#22d3ee", [] ],
+
+    [ "IR_BIN2:VCC", "board5x7:tp.11", "#ef4444", [] ],
+    [ "IR_BIN2:GND", "board5x7:tn.11", "black", [] ],
+    [ "IR_BIN2:DO", "board5x7:15t.a", "#38bdf8", [] ],
+    [ "r2_ir2:1", "board5x7:15t.b", "#38bdf8", [] ],
+    [ "r2_ir2:2", "board5x7:tp.13", "#ef4444", [] ],
+    [ "board5x7:15t.e", "esp:D35", "#38bdf8", [] ],
+
+    [ "IR_BIN3:VCC", "board5x7:tp.19", "#ef4444", [] ],
+    [ "IR_BIN3:GND", "board5x7:tn.19", "black", [] ],
+    [ "IR_BIN3:DO", "board5x7:25t.a", "#818cf8", [] ],
+    [ "r3_ir3:1", "board5x7:25t.b", "#818cf8", [] ],
+    [ "r3_ir3:2", "board5x7:tp.21", "#ef4444", [] ],
+    [ "board5x7:25t.e", "esp:VP", "#818cf8", [] ],
+
+    [ "esp:D13", "board5x7:2b.f", "#60a5fa", [] ],
+    [ "r4_motorPd:2", "board5x7:2b.g", "#60a5fa", [] ],
+    [ "r4_motorPd:1", "board5x7:tn.2", "black", [] ],
+    [ "board5x7:2b.j", "rMotorSim:1", "#60a5fa", [] ],
+    [ "rMotorSim:2", "motorLed:A", "#93c5fd", [] ],
+    [ "motorLed:C", "gndStar:GND", "black", [] ],
+
+    [ "btn3:1.l", "board5x7:8b.j", "#c084fc", [] ],
+    [ "board5x7:8b.f", "esp:D32", "#c084fc", [] ],
+    [ "btn3:2.l", "board5x7:tn.8", "black", [] ],
+
+    [ "btn2:1.l", "board5x7:16b.j", "#cbd5e1", [] ],
+    [ "board5x7:16b.f", "esp:D14", "#cbd5e1", [] ],
+    [ "btn2:2.l", "board5x7:tn.15", "black", [] ],
+
+    [ "btn4:1.l", "board5x7:24b.j", "#e879f9", [] ],
+    [ "board5x7:24b.f", "esp:D33", "#e879f9", [] ],
+    [ "btn4:2.l", "board5x7:tn.22", "black", [] ],
+
+    [ "cell1:VCC", "board5x7:tp.24", "#ef4444", [] ],
+    [ "cell1:GND", "board5x7:tn.24", "black", [] ],
+    [ "cell1:DT", "esp:D19", "#a855f7", [] ],
+    [ "cell1:SCK", "esp:D23", "#f472b6", [] ],
+
+    [ "oled1:VCC", "board5x7:tp.23", "#ef4444", [] ],
+    [ "oled1:SCL", "esp:D22", "#facc15", [] ],
+    [ "oled1:SDA", "esp:D21", "#3b82f6", [] ],
+
+    [ "servoFeeder:V+", "board5x7:bp.6", "#f97316", [] ],
+    [ "servoFeeder:GND", "board5x7:bn.6", "black", [] ],
+    [ "servoFeeder:PWM", "esp:D18", "#fde047", [] ],
+
+    [ "servoLight:V+", "board5x7:bp.14", "#f97316", [] ],
+    [ "servoLight:GND", "board5x7:bn.14", "black", [] ],
+    [ "servoLight:PWM", "esp:RX2", "#2dd4bf", [] ],
+
+    [ "servoNormal:V+", "board5x7:bp.22", "#f97316", [] ],
+    [ "servoNormal:GND", "board5x7:bn.22", "black", [] ],
+    [ "servoNormal:PWM", "esp:TX2", "#fb7185", [] ]
+  ],
+  "dependencies": {}
+}

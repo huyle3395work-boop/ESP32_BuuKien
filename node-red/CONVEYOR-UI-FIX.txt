@@ -1,0 +1,112 @@
+CONVEYOR LOADING / INITIALIZATION CHECK - 2026-11-20
+
+CURRENT FINDINGS (DISTINGUISH FROM THE PREVIOUS BLANK-WIDGET BUG)
+Installed Dashboard: @flowfuse/node-red-dashboard 1.32.0.
+Dashboard URL: http://127.0.0.1:1880/dashboard/page1
+The current live page loaded its other widgets successfully in fresh Edge.
+The Conveyor node saved in flows.json has d: true (DISABLED). The running
+Dashboard ui-config does not include widget 81c5ac412011c453. Consequently,
+there is currently no Conveyor instance on that page to receive MQTT events.
+This explains its current absence; it does NOT establish the cause of the
+user's earlier persistent Loading screen. That specific hang was not
+reproduced in the present session. Do not claim it was reproduced/fixed.
+
+The PREVIOUS blank-widget bug had confirmed console errors (model.phase
+undefined / Unexpected token export) from top-level declarations before
+export default. Keep a single export default object in the script. The
+installed parser evaluates options separately and supports mounted and
+unmounted, not beforeUnmount. Both the old project source and the hardened
+source could start in the controlled cold-start browser test this session;
+the always-running old RAF is a risk removed, not a proven cause of Loading.
+
+CHANGES THIS SESSION - ONLY TWO PROJECT FILES
+  node-red/conveyor.vue
+  node-red/CONVEYOR-UI-FIX.txt
+No firmware, live flows.json, settings.js, accounts, counters, CSV, or other
+widgets were changed. No Deploy, editor API write, broker publish or reset.
+Backups of pre-edit files/live flow are in the temporary test directory:
+  C:/Users/lequo/AppData/Local/Temp/conveyor-ui-fix-izupczf_/loading-before-*
+
+conveyor.vue now:
+- Always initializes the static belt, three gates, four sensors, four bins
+  and WAITING FOR PARCEL independently of MQTT.
+- Uses a shallow msg watcher only; never watches or writes back msg/model
+  from a computed property. Cached msg is consumed once during mounted.
+- Handles undefined/null msg/payload, malformed JSON strings and arrays.
+  Validates state, class/bin, IR array, numeric weight, ID and sequence
+  before template rendering. Bad data cannot reach weight.toFixed().
+- Starts requestAnimationFrame ONLY for an actual interpolation. It stops
+  scheduling when the motion finishes, on ERROR or loss of synchronization.
+  IDLE has zero scheduled animation frames. RAF and interval handles live
+  outside reactive data so their bookkeeping does not trigger rendering.
+- Uses one 1-second heartbeat check and cancels it and any pending frame on
+  unmounted. No nested message subscriptions, deep watchers or polling loop
+  that changes state continuously. Snapshot, duplicate and error logic stay.
+- Does not send messages or MQTT commands; sensor/servo authority stays ESP32.
+
+UPDATE THE EXISTING NODE - NO IMPORT / NO NEW WIDGET
+1. Export the current flow in the editor as your own backup.
+2. Open Conveyor Simulation, ID 81c5ac412011c453.
+3. Replace the ENTIRE Format with the contents of node-red/conveyor.vue,
+   including <template>, <script> and <style>. Paste the file literally;
+   do not reformat expressions or append it to the old source.
+4. Keep Widget/local scope, group f9d40aa8c7f66be6, width 6, height 12,
+   the existing Conveyor stream guard wire and other options.
+5. ENABLE this existing node (currently disabled), Done, then Deploy yourself.
+6. Ctrl+F5 on /dashboard/page1. There must be exactly one Conveyor widget.
+   No MQTT required: the belt, 3 gates, 4 IR, 4 bins and WAITING FOR PARCEL
+   must appear. No heartbeat may show a synchronization warning, but must
+   never hide the scene or leave the whole Dashboard on Loading.
+
+IMPORTANT: Per this request, conveyor-addon.import.json and the previous
+conveyor-widget.REPLACE.import.json were inspected but NOT rewritten. They
+embed the PREVIOUS source. Do NOT reimport them as this fix, and do not
+create a second ui-template. conveyor.vue is the authoritative source for
+this update. The earlier general preview/test-conveyor.cjs artifact-equality
+checks refer to the previous exports and are not evidence of this update.
+
+REAL DASHBOARD BROWSER TEST (NOT A STANDALONE PREVIEW)
+Used installed Edge + Playwright against the running Dashboard's actual
+assets, parser, Vuex state, layout and ui-template renderer. To obey the
+no-Deploy/no-live-flow-write requirement, only the private browser's incoming
+ui-config response was augmented with this SAME widget ID and source BEFORE
+Dashboard initialization. Nothing was changed on the server. Closing or
+refreshing an ordinary browser does not install this fix.
+
+Tested incrementally in separate fresh page loads:
+1. Minimal static scene without watcher/animation/heartbeat: PASS.
+2. Input handling with animation scheduling disabled: PASS.
+3. Full source with animation/snapshot/disconnection handling: PASS.
+   Dashboard loaded fully, scene visible, no JavaScript console errors.
+Lifecycle mock check also passed: no IDLE RAF, one interval, cleanup on
+unmounted, no new frame after unmount.
+Additional installed-parser check: data, watcher, methods, mounted/unmounted
+recognized, no fallback plain-script evaluation.
+The browser tests feed normalized visual frames through the actual Dashboard
+message store / msg watcher, NOT a direct call to the model reducer. They
+cover malformed/undefined/string payload, four classes, duplicate sequence,
+no premature bin entry, snapshot recovery, ERROR/link freeze and 7s heartbeat
+loss. They are controlled browser input tests, not broker round trips.
+
+WHAT STILL NEEDS LIVE CONFIRMATION
+Because the server-side Conveyor node is disabled and this task forbids
+Deploy, a real broker -> running guard -> enabled widget round trip cannot
+be confirmed until you update/enable/deploy the existing node. No claim is
+made that MQTT reception or the earlier Loading symptom is fixed in your
+persistent deployed session. Wokwi/ESP32 round-trip, CSV writes, reset and
+threshold actions after your deployment have not been exercised here.
+
+F12 CHECKS AFTER YOUR DEPLOY
+- Open Console with Preserve log, reload Dashboard. Copy the FIRST red
+  error and stack if Loading persists; also check Network for failed JS,
+  socket.io requests or 401/403 responses.
+- document.querySelectorAll('.parcel-conveyor').length must be 1.
+- Check that .cv-servo-label count is 3 and .cv-bin-name count is 4.
+- Verify an incoming group19/parcel/visual event via the existing MQTT/guard
+  debug path, then confirm WEIGHING -> MOVING -> SORTED. OVERLOAD must say
+  TIMER/SIM. Without SORTED confirmation the box must stay outside its bin.
+- ERROR or MQTT/heartbeat loss must freeze the box. Snapshot resumes it.
+- If the widget is absent but other widgets load, check this SAME node is
+  enabled, in the existing group, wired to the guard and deployed.
+- If Loading persists before any widget appears, do not assume a conveyor
+  animation bug: report the first Console/Network failure for diagnosis.

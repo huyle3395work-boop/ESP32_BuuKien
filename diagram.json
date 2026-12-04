@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "author": "ESP32_BuuKien MINI",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-text",
+      "id": "simBanner1",
+      "top": -330,
+      "left": -320,
+      "attrs": {
+        "text": "FILE NÀY ĐỂ CHẠY MÔ PHỎNG WOKWI — KHI HÀN MẠCH THẬT HÃY MỞ FILE: diagram.han-mach.json"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "simBanner2",
+      "top": -305,
+      "left": -320,
+      "attrs": {
+        "text": "(Cảnh báo: Wokwi dùng LDR kéo trở 10k xuống GND & Servo ăn 5V ESP32 — Mạch thật PHẢI kéo 10k lên 3.3V & nuôi Servo bằng 5V-5A!)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "scaleName",
+      "top": -268,
+      "left": -260,
+      "attrs": { "text": "SCALE" }
+    },
+    {
+      "type": "wokwi-hx711",
+      "id": "cell1",
+      "top": -238,
+      "left": -320,
+      "attrs": { "type": "5kg" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "feedName",
+      "top": -66,
+      "left": -250,
+      "attrs": { "text": "FEEDER" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoFeeder",
+      "top": -38,
+      "left": -290,
+      "attrs": { "horn": "single" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "irName1",
+      "top": -230,
+      "left": 55,
+      "attrs": { "text": "IR_BIN1" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "IR_BIN1",
+      "top": -198,
+      "left": 10,
+      "attrs": { "lux": "1000", "threshold": "1.65" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "irBias1",
+      "top": -167.85,
+      "left": 216,
+      "attrs": { "value": "10000" }
+    },
+    { "type": "wokwi-text", "id": "s1Name", "top": -66, "left": 95, "attrs": { "text": "LIGHT" } },
+    {
+      "type": "wokwi-servo",
+      "id": "servoLight",
+      "top": -38,
+      "left": 50,
+      "attrs": { "horn": "single" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "irName2",
+      "top": -230,
+      "left": 375,
+      "attrs": { "text": "IR_BIN2" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "IR_BIN2",
+      "top": -198,
+      "left": 330,
+      "attrs": { "lux": "1000", "threshold": "1.65" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "irBias2",
+      "top": -167.85,
+      "left": 536,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "s2Name",
+      "top": -66,
+      "left": 415,
+      "attrs": { "text": "NORMAL" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoNormal",
+      "top": -38,
+      "left": 370,
+      "attrs": { "horn": "single" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "irName3",
+      "top": -230,
+      "left": 695,
+      "attrs": { "text": "IR_BIN3" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "IR_BIN3",
+      "top": -198,
+      "left": 650,
+      "attrs": { "lux": "1000", "threshold": "1.65" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "irBias3",
+      "top": -167.85,
+      "left": 856,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "bin3Name",
+      "top": -10,
+      "left": 700,
+      "attrs": { "text": "BIN3" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "mName",
+      "top": 258,
+      "left": -300,
+      "attrs": { "text": "MOTOR" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "motorLed",
+      "top": 280,
+      "left": -290,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rMotor",
+      "top": 346,
+      "left": -325,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rMotorPd",
+      "top": 374,
+      "left": -325,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "btn3Name",
+      "top": 292,
+      "left": -120,
+      "attrs": { "text": "PLUS" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn3",
+      "top": 318,
+      "left": -114,
+      "attrs": { "color": "green", "key": "P" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "btn2Name",
+      "top": 292,
+      "left": -32,
+      "attrs": { "text": "SET" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 318,
+      "left": -30,
+      "attrs": { "color": "green", "key": "S" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "btn4Name",
+      "top": 292,
+      "left": 46,
+      "attrs": { "text": "MINUS" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn4",
+      "top": 318,
+      "left": 54,
+      "attrs": { "color": "green", "key": "M" }
+    },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 250, "left": 280, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 310,
+      "left": 600,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [
+      "cell1:GND",
+      "esp:GND.2",
+      "black",
+      [ "h-31", "v103.5", "h1216", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [
+      "cell1:VCC",
+      "esp:3V3",
+      "#ef4444",
+      [ "h-47", "v61", "h348", "v226", "h202", "v174.8", "h94.61" ]
+    ],
+    [ "cell1:DT", "esp:19", "#a855f7", [ "h-63", "v409.7", "h828", "v138", "h-71.24" ] ],
+    [ "cell1:SCK", "esp:23", "#f472b6", [ "h-79", "v385.8", "h828", "v94.4", "h-55.24" ] ],
+    [
+      "servoFeeder:GND",
+      "esp:GND.2",
+      "black",
+      [ "h-20", "v-120", "h1182", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [ "servoFeeder:V+", "esp:5V", "#f97316", [ "h-36", "v142.5", "h584", "v287.6", "h26.61" ] ],
+    [ "servoFeeder:PWM", "esp:18", "#fde047", [ "h-52", "v191", "h810", "v133.6", "h-87.24" ] ],
+    [
+      "servoLight:GND",
+      "esp:GND.2",
+      "black",
+      [ "h-18", "v-120", "h840", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [ "servoLight:V+", "esp:5V", "#f97316", [ "h-34", "v142.5", "h242", "v287.6", "h26.61" ] ],
+    [ "servoLight:PWM", "esp:16", "#2dd4bf", [ "h-50", "v219", "h500", "v134.4", "h-119.24" ] ],
+    [
+      "servoNormal:GND",
+      "esp:GND.2",
+      "black",
+      [ "h-18", "v-120", "h520", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [ "servoNormal:V+", "esp:5V", "#f97316", [ "h-34", "v142.5", "h-78", "v287.6", "h26.61" ] ],
+    [ "servoNormal:PWM", "esp:17", "#fb7185", [ "h-50", "v205", "h164", "v138.8", "h-103.24" ] ],
+    [
+      "IR_BIN1:VCC",
+      "esp:3V3",
+      "#ef4444",
+      [ "h8", "v60", "h-202", "v226", "h202", "v174.8", "h94.61" ]
+    ],
+    [
+      "IR_BIN1:GND",
+      "esp:GND.2",
+      "black",
+      [ "h24", "v64", "h666", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [
+      "IR_BIN1:DO",
+      "esp:34",
+      "#22d3ee",
+      [ "h16", "v70.2", "h92", "v224", "h-68", "v185.2", "h62.61" ]
+    ],
+    [ "irBias1:1", "IR_BIN1:DO", "#22d3ee", [ "h-34" ] ],
+    [
+      "irBias1:2",
+      "esp:GND.2",
+      "black",
+      [ "v54.2", "h597.2", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [
+      "IR_BIN2:VCC",
+      "esp:3V3",
+      "#ef4444",
+      [ "h8", "v60", "h-522", "v226", "h202", "v174.8", "h94.61" ]
+    ],
+    [
+      "IR_BIN2:GND",
+      "esp:GND.2",
+      "black",
+      [ "h24", "v64", "h346", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [
+      "IR_BIN2:DO",
+      "esp:35",
+      "#38bdf8",
+      [ "h16", "v70.2", "h92", "v238", "h-372", "v180.8", "h46.61" ]
+    ],
+    [ "irBias2:1", "IR_BIN2:DO", "#38bdf8", [ "h-34" ] ],
+    [
+      "irBias2:2",
+      "esp:GND.2",
+      "black",
+      [ "v54.2", "h277.2", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [
+      "IR_BIN3:VCC",
+      "esp:3V3",
+      "#ef4444",
+      [ "h8", "v60", "h-842", "v226", "h202", "v174.8", "h94.61" ]
+    ],
+    [
+      "IR_BIN3:GND",
+      "esp:GND.2",
+      "black",
+      [ "h24", "v64", "h26", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [ "IR_BIN3:DO", "esp:VP", "#818cf8", [ "h16", "v280.2", "h-632", "v180", "h78.61" ] ],
+    [ "irBias3:1", "IR_BIN3:DO", "#818cf8", [ "h-34" ] ],
+    [
+      "irBias3:2",
+      "esp:GND.2",
+      "black",
+      [ "v54.2", "h-42.8", "v288", "h-452", "v98.8", "h-39.24" ]
+    ],
+    [
+      "oled1:GND",
+      "esp:GND.2",
+      "black",
+      [ "v-24.46", "h-60.17", "v-112", "h-158", "v98.8", "h-39.24" ]
+    ],
+    [
+      "oled1:VCC",
+      "esp:3V3",
+      "#ef4444",
+      [ "v-36.46", "h-85.62", "v-176", "h-372", "v174.8", "h94.61" ]
+    ],
+    [ "oled1:SCL", "esp:22", "#facc15", [ "v-48.46", "h-127.07", "v30", "h-149.24" ] ],
+    [ "oled1:SDA", "esp:21", "#3b82f6", [ "v-60.46", "h-120.9", "v70.8", "h-165.24" ] ],
+    [ "btn3:1.l", "esp:32", "#c084fc", [ "h-12", "v-56.2", "h244", "v72.4", "h166.61" ] ],
+    [
+      "btn3:2.l",
+      "esp:GND.2",
+      "black",
+      [ "h-12", "v139", "h704", "v-298", "h-158", "v98.8", "h-39.24" ]
+    ],
+    [ "btn2:1.l", "esp:14", "#cbd5e1", [ "h-12", "v-46.2", "h192", "v110.4", "h134.61" ] ],
+    [
+      "btn2:2.l",
+      "esp:GND.2",
+      "black",
+      [ "h-12", "v139", "h620", "v-298", "h-158", "v98.8", "h-39.24" ]
+    ],
+    [ "btn4:1.l", "esp:33", "#e879f9", [ "h-12", "v-36.2", "h92", "v62", "h150.61" ] ],
+    [
+      "btn4:2.l",
+      "esp:GND.2",
+      "black",
+      [ "h-12", "v139", "h536", "v-298", "h-158", "v98.8", "h-39.24" ]
+    ],
+    [ "esp:13", "rMotor:1", "#60a5fa", [ "h-118.61", "v22.8", "h-521.2", "v-84.35" ] ],
+    [ "esp:13", "rMotorPd:1", "#60a5fa", [ "h-118.61", "v22.8", "h-521.2", "v-56.35" ] ],
+    [ "rMotor:2", "motorLed:A", "#93c5fd", [ "h1.2", "v-29.65" ] ],
+    [
+      "motorLed:C",
+      "esp:GND.2",
+      "black",
+      [ "h-70.6", "v42.8", "h109.6", "v113.2", "h814", "v-298", "h-158", "v98.8" ]
+    ],
+    [
+      "rMotorPd:2",
+      "esp:GND.2",
+      "black",
+      [ "h30.2", "v98.35", "h814", "v-298", "h-158", "v98.8", "h-39.24" ]
+    ]
+  ],
+  "dependencies": {}
+}

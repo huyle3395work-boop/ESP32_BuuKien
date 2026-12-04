@@ -1,0 +1,560 @@
+[
+  {
+    "id": "61193d8950214a7b",
+    "type": "comment",
+    "z": "98f6968674d3a2c3",
+    "name": "Parcel Dashboard v2 - ID ledger",
+    "x": 250,
+    "y": 520,
+    "wires": [],
+    "info": "Import this add-on once. Existing broker/base/page/group are referenced, not duplicated. No counts from legacy SORTED. Publish a unique completed event; see DEPLOYMENT.txt."
+  },
+  {
+    "id": "658c24e207e008b8",
+    "type": "mqtt in",
+    "z": "98f6968674d3a2c3",
+    "name": "Parcel event subscription",
+    "x": 160,
+    "y": 620,
+    "wires": [
+      [
+        "439fce2369df0f85"
+      ]
+    ],
+    "topic": "group19/parcel/#",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "7629640650e342a3",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "439fce2369df0f85",
+    "type": "function",
+    "z": "98f6968674d3a2c3",
+    "name": "Parcel ledger",
+    "x": 650,
+    "y": 620,
+    "wires": [
+      [
+        "77f892482f433b75"
+      ],
+      [
+        "5e99a6c095799ff5"
+      ],
+      [
+        "406284f693934543"
+      ],
+      [
+        "18cd5e8b776727fe"
+      ]
+    ],
+    "func": "// Node-RED Function: outputs [append journal, dashboard view, write CSV, chart].\n// Only self-contained SORTED events with a globally unique parcel_id are counted.\n// No settings.js context store changes or external Function modules are needed.\nconst classes = { EMPTY: 1, MEDIUM: 2, HEAVY: 3, OVERLOAD: 4 };\nconst blank = () => ({ EMPTY: 0, MEDIUM: 0, HEAVY: 0, OVERLOAD: 0 });\nlet s = context.get('parcelLedger');\nif (!s) s = {\n    loaded: false, ready: false, fault: '', notice: 'Waiting for persistent history',\n    counts: blank(), seen: {}, resets: {}, events: [], queue: [], pending: null,\n    sequence: 0, session: Date.now().toString(36), currentBin: null, status: 'IDLE'\n};\nconst out = [null, null, null, null];\nconst stamp = () => new Date().toISOString();\nfunction idOK(id) {\n    // Safe in CSV/spreadsheets, and no prototype keys: keys are also prefixed.\n    return typeof id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$/.test(id);\n}\nfunction validateEvent(e) {\n    if (!e || typeof e !== 'object' || Array.isArray(e) || e.event !== 'SORTED' ||\n        !idOK(e.parcel_id) || !Object.prototype.hasOwnProperty.call(classes, e.class)) {\n        throw Error('Expected SORTED + unique parcel_id + EMPTY/MEDIUM/HEAVY/OVERLOAD');\n    }\n    if (typeof e.weight !== 'number' || !Number.isFinite(e.weight) || e.weight < 0.10 || e.weight > 5 ||\n        typeof e.threshold !== 'number' || !Number.isFinite(e.threshold) || e.threshold < 0.3 || e.threshold >= 3 ||\n        e.bin !== classes[e.class]) throw Error('Invalid weight, threshold or class/bin mapping');\n    const expected = e.weight <= 0.25 ? 'EMPTY' : e.weight > 3 ? 'OVERLOAD' :\n        e.weight <= e.threshold ? 'MEDIUM' : 'HEAVY';\n    if (expected !== e.class) throw Error('Weight/class disagree with this event threshold');\n    return e;\n}\nfunction sameParcel(a, b) {\n    return ['parcel_id', 'weight', 'class', 'threshold', 'bin'].every(k => a[k] === b[k]);\n}\nfunction apply(record) {\n    if (record.type === 'RESET') {\n        if (!idOK(record.reset_id)) throw Error('Invalid reset_id');\n        const key = '$' + record.reset_id;\n        if (!s.resets[key]) { s.counts = blank(); s.resets[key] = true; }\n    } else if (record.type === 'SORTED') {\n        validateEvent(record);\n        const key = '$' + record.parcel_id;\n        if (s.seen[key]) {\n            if (!sameParcel(s.seen[key], record)) throw Error('Conflicting reused parcel_id');\n            return;\n        }\n        s.seen[key] = record;\n        s.events.push(record);\n        s.counts[record.class]++;\n    } else throw Error('Unknown journal record type');\n}\nfunction csv() {\n    const quote = v => '\"' + String(v).replace(/\"/g, '\"\"') + '\"';\n    const columns = ['timestamp', 'parcel_id', 'weight', 'class', 'threshold', 'bin'];\n    return columns.join(',') + '\\r\\n' + s.events.map(e => columns.map(k => quote(e[k])).join(',')).join('\\r\\n') +\n        (s.events.length ? '\\r\\n' : '');\n}\nfunction txn() { return s.session + '-' + (++s.sequence); }\nfunction pump() {\n    if (!s.ready || s.fault || s.pending) return;\n    while (s.queue.length) {\n        const record = s.queue.shift();\n        if (record.type === 'SORTED' && s.seen['$' + record.parcel_id]) {\n            if (!sameParcel(s.seen['$' + record.parcel_id], record)) {\n                s.notice = 'Rejected: conflicting reused parcel_id';\n                node.warn(s.notice);\n            }\n            continue;\n        }\n        if (record.type === 'RESET' && s.resets['$' + record.reset_id]) continue;\n        s.pending = { record, txn: txn(), stage: 'journal' };\n        out[0] = { payload: JSON.stringify(record), _txn: s.pending.txn };\n        break;\n    }\n}\ntry {\n    if (msg._kind === 'storage_error') {\n        throw Error('Storage error: ' + (msg.error && msg.error.message || msg.payload || 'unknown'));\n    } else if (msg._kind === 'load') {\n        if (!s.loaded) {\n            const text = String(msg.payload || '');\n            if (text && !text.endsWith('\\n')) throw Error('Incomplete journal tail; restore/repair before counting');\n            for (const line of text.split(/\\r?\\n/)) {\n                if (!line) continue;\n                const record = JSON.parse(line);\n                if (typeof record.timestamp !== 'string' || !Number.isFinite(Date.parse(record.timestamp))) {\n                    throw Error('Invalid journal timestamp');\n                }\n                apply(record);\n            }\n            s.loaded = true;\n            s.pending = { restore: true, txn: txn(), stage: 'csv' };\n            out[2] = { payload: csv(), _txn: s.pending.txn };\n        }\n    } else if (msg._kind === 'journal_done') {\n        if (s.pending && s.pending.stage === 'journal' && msg._txn === s.pending.txn) {\n            apply(s.pending.record); // Count only AFTER the file node confirms writing.\n            if (s.pending.record.type === 'SORTED') {\n                s.currentBin = s.pending.record.bin;\n                s.status = 'SORTED';\n            }\n            s.pending.stage = 'csv';\n            out[2] = { payload: csv(), _txn: s.pending.txn };\n        }\n    } else if (msg._kind === 'csv_done') {\n        if (s.pending && s.pending.stage === 'csv' && msg._txn === s.pending.txn) {\n            if (s.pending.restore) {\n                out[3] = { topic: 'Weight', action: 'replace', payload: s.events.slice(-1000).map(e => ({\n                    timestamp: Date.parse(e.timestamp), weight: e.weight\n                })) };\n            }\n            s.pending = null;\n            s.ready = true;\n            s.notice = 'Ready: only unique completed events are counted';\n        }\n    } else if (msg.topic === 'parcel/reset_counters') {\n        if (!msg.payload || msg.payload.confirm !== true || !idOK(msg.payload.request_id)) {\n            s.notice = 'Reset rejected: explicit confirmation/request_id required';\n        } else if (s.fault || !s.ready) {\n            s.notice = 'Reset unavailable while storage is not ready';\n        } else {\n            s.queue.push({ type: 'RESET', reset_id: msg.payload.request_id, timestamp: stamp() });\n        }\n    } else if (msg.topic === 'group19/parcel/completed') {\n        if (msg.retain === true) {\n            s.notice = 'Retained completed event ignored';\n        } else {\n            let e = msg.payload;\n            if (Buffer.isBuffer(e)) e = e.toString('utf8');\n            if (typeof e === 'string') e = JSON.parse(e);\n            validateEvent(e);\n            if (!s.fault) s.queue.push({\n                type: 'SORTED', event: 'SORTED', parcel_id: e.parcel_id, timestamp: stamp(),\n                weight: e.weight, class: e.class, threshold: e.threshold, bin: e.bin\n            });\n        }\n    } else if (msg.topic === 'group19/parcel/bin') {\n        const bin = Number(msg.payload);\n        if (Number.isInteger(bin) && bin >= 1 && bin <= 4) s.currentBin = bin;\n    } else if (msg.topic === 'group19/parcel/status') {\n        s.status = String(msg.payload);\n        if (s.status === 'IDLE') s.currentBin = null;\n        if (s.status === 'SORTED') s.notice = 'Legacy SORTED has no parcel_id: NOT COUNTED. Upgrade completed event publisher.';\n    } else if (msg.topic === 'group19/parcel/weight' && msg.retain !== true) {\n        const weight = Number(msg.payload);\n        if (String(msg.payload).trim() !== '' && Number.isFinite(weight) && weight >= 0 && weight <= 5) {\n            out[3] = { topic: 'Weight', payload: { timestamp: Date.now(), weight } };\n        }\n    }\n    if (s.queue.length > 1000) throw Error('Queue limit reached; storage/publisher needs attention');\n    pump();\n} catch (err) {\n    if (msg._kind || String(err.message).includes('Queue limit')) {\n        s.fault = err.message;\n        s.ready = false; // Fail closed on storage corruption/failure; no fresh counts.\n        node.error(s.fault);\n    } else {\n        s.notice = 'Rejected: ' + err.message;\n        node.warn(s.notice);\n    }\n}\nconst total = Object.values(s.counts).reduce((a, b) => a + b, 0);\nout[1] = { payload: {\n    counts: { ...s.counts }, total, currentBin: s.currentBin === null ? '--' : s.currentBin,\n    ready: s.ready && !s.fault, health: s.fault || s.notice\n} };\nnode.status({ fill: s.fault ? 'red' : s.ready ? 'green' : 'yellow', shape: 'dot',\n    text: s.fault ? 'Storage error - counting stopped' : s.ready ? 'Total ' + total : 'Restoring history' });\ncontext.set('parcelLedger', s);\nreturn out;\n",
+    "outputs": 4,
+    "noerr": 0,
+    "initialize": "context.set('parcelLedger', undefined);",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "5e99a6c095799ff5",
+    "type": "function",
+    "z": "98f6968674d3a2c3",
+    "name": "Render counters",
+    "x": 990,
+    "y": 740,
+    "wires": [
+      [
+        "e79dfd3e48b2eabe"
+      ],
+      [
+        "25a3d10210c360fb"
+      ],
+      [
+        "b3ef25c93b175447"
+      ],
+      [
+        "ee2cdf5341d9956f"
+      ],
+      [
+        "e9107e8beed7303d"
+      ],
+      [
+        "7345618e66436060"
+      ],
+      [
+        "596fffd537aa1c8e"
+      ]
+    ],
+    "func": "const v = msg.payload;\nconst value = x => ({ payload: v.ready ? x : '--' });\nreturn [value(v.counts.EMPTY), value(v.counts.MEDIUM), value(v.counts.HEAVY),\n    value(v.counts.OVERLOAD), value(v.total), { payload: v.currentBin }, { payload: v.health }];\n",
+    "outputs": 7,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "e79dfd3e48b2eabe",
+    "type": "ui-text",
+    "z": "98f6968674d3a2c3",
+    "name": "EMPTY Count",
+    "x": 1290,
+    "y": 580,
+    "wires": [],
+    "group": "f9d40aa8c7f66be6",
+    "order": 10,
+    "width": 3,
+    "height": 1,
+    "label": "EMPTY Count",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "25a3d10210c360fb",
+    "type": "ui-text",
+    "z": "98f6968674d3a2c3",
+    "name": "MEDIUM Count",
+    "x": 1290,
+    "y": 635,
+    "wires": [],
+    "group": "f9d40aa8c7f66be6",
+    "order": 11,
+    "width": 3,
+    "height": 1,
+    "label": "MEDIUM Count",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "b3ef25c93b175447",
+    "type": "ui-text",
+    "z": "98f6968674d3a2c3",
+    "name": "HEAVY Count",
+    "x": 1290,
+    "y": 690,
+    "wires": [],
+    "group": "f9d40aa8c7f66be6",
+    "order": 12,
+    "width": 3,
+    "height": 1,
+    "label": "HEAVY Count",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "ee2cdf5341d9956f",
+    "type": "ui-text",
+    "z": "98f6968674d3a2c3",
+    "name": "OVERLOAD Count",
+    "x": 1290,
+    "y": 745,
+    "wires": [],
+    "group": "f9d40aa8c7f66be6",
+    "order": 13,
+    "width": 3,
+    "height": 1,
+    "label": "OVERLOAD Count",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "e9107e8beed7303d",
+    "type": "ui-text",
+    "z": "98f6968674d3a2c3",
+    "name": "Total Parcels",
+    "x": 1290,
+    "y": 800,
+    "wires": [],
+    "group": "f9d40aa8c7f66be6",
+    "order": 14,
+    "width": 6,
+    "height": 1,
+    "label": "Total Parcels",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "7345618e66436060",
+    "type": "ui-text",
+    "z": "98f6968674d3a2c3",
+    "name": "Current Bin",
+    "x": 1290,
+    "y": 855,
+    "wires": [],
+    "group": "f9d40aa8c7f66be6",
+    "order": 15,
+    "width": 3,
+    "height": 1,
+    "label": "Current Bin",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "596fffd537aa1c8e",
+    "type": "ui-text",
+    "z": "98f6968674d3a2c3",
+    "name": "Counter integrity",
+    "x": 1290,
+    "y": 910,
+    "wires": [],
+    "group": "f9d40aa8c7f66be6",
+    "order": 16,
+    "width": 6,
+    "height": 2,
+    "label": "Counter integrity",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "18cd5e8b776727fe",
+    "type": "ui-chart",
+    "z": "98f6968674d3a2c3",
+    "name": "Weight history",
+    "x": 990,
+    "y": 1030,
+    "wires": [
+      []
+    ],
+    "group": "f9d40aa8c7f66be6",
+    "order": 17,
+    "width": 6,
+    "height": 4,
+    "label": "Weight History Chart",
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "Time",
+    "xAxisProperty": "timestamp",
+    "xAxisPropertyType": "property",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "Weight (kg)",
+    "yAxisProperty": "weight",
+    "yAxisPropertyType": "property",
+    "ymin": "0",
+    "ymax": "5",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 3,
+    "showLegend": false,
+    "removeOlder": 24,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "1000",
+    "colors": [
+      "#0d74ce"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "className": ""
+  },
+  {
+    "id": "9e8c28f6565a14ef",
+    "type": "ui-template",
+    "z": "98f6968674d3a2c3",
+    "name": "Reset Counters - confirmation",
+    "x": 250,
+    "y": 800,
+    "wires": [
+      [
+        "439fce2369df0f85"
+      ]
+    ],
+    "group": "f9d40aa8c7f66be6",
+    "page": "",
+    "ui": "",
+    "order": 18,
+    "width": 6,
+    "height": 1,
+    "head": "",
+    "format": "<template>\n  <div>\n    <v-btn color=\"warning\" @click=\"confirmOpen = true\">Reset Counters</v-btn>\n    <v-dialog v-model=\"confirmOpen\" max-width=\"460\">\n      <v-card title=\"Reset Counters?\">\n        <v-card-text>Reset all five counters to zero? CSV history and processed parcel IDs will be kept.</v-card-text>\n        <v-card-actions>\n          <v-btn @click=\"confirmOpen = false\">Cancel</v-btn>\n          <v-btn color=\"warning\" @click=\"confirmReset\">Confirm Reset</v-btn>\n        </v-card-actions>\n      </v-card>\n    </v-dialog>\n  </div>\n</template>\n<script>\nexport default {\n  data() { return { confirmOpen: false } },\n  methods: {\n    confirmReset() {\n      const request_id = globalThis.crypto && globalThis.crypto.randomUUID\n        ? globalThis.crypto.randomUUID()\n        : 'reset-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)\n      this.confirmOpen = false\n      this.send({ topic: 'parcel/reset_counters', payload: { confirm: true, request_id } })\n    }\n  }\n}\n</script>\n",
+    "templateScope": "local",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "className": ""
+  },
+  {
+    "id": "f5b2b10849d2ee6f",
+    "type": "inject",
+    "z": "98f6968674d3a2c3",
+    "name": "Restore on start",
+    "x": 160,
+    "y": 1020,
+    "wires": [
+      [
+        "7fdec00868a99950"
+      ]
+    ],
+    "props": [
+      {
+        "p": "_kind",
+        "v": "load",
+        "vt": "str"
+      },
+      {
+        "p": "payload",
+        "v": "",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.2,
+    "topic": ""
+  },
+  {
+    "id": "7fdec00868a99950",
+    "type": "file in",
+    "z": "98f6968674d3a2c3",
+    "name": "Read durable journal",
+    "x": 390,
+    "y": 1020,
+    "wires": [
+      [
+        "439fce2369df0f85"
+      ]
+    ],
+    "filename": "C:/Users/lequo/.node-red/parcel-data/parcel-events.jsonl",
+    "filenameType": "str",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": true,
+    "encoding": "utf8",
+    "allProps": false
+  },
+  {
+    "id": "3cf7d79c1a7d6cd4",
+    "type": "catch",
+    "z": "98f6968674d3a2c3",
+    "name": "Missing journal or read error",
+    "x": 150,
+    "y": 1120,
+    "wires": [
+      [
+        "5e5049b7e3352ba5"
+      ]
+    ],
+    "scope": [
+      "7fdec00868a99950"
+    ],
+    "uncaught": false
+  },
+  {
+    "id": "5e5049b7e3352ba5",
+    "type": "function",
+    "z": "98f6968674d3a2c3",
+    "name": "Handle journal read error",
+    "x": 410,
+    "y": 1120,
+    "wires": [
+      [
+        "439fce2369df0f85"
+      ]
+    ],
+    "func": "const text = String(msg.error && msg.error.message || '');\nif ((msg.error && msg.error.code === 'ENOENT') || /ENOENT/.test(text)) {\n  msg._kind = 'load'; msg.payload = ''; delete msg.error;\n} else { msg._kind = 'storage_error'; }\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "77f892482f433b75",
+    "type": "file",
+    "z": "98f6968674d3a2c3",
+    "name": "Append durable journal",
+    "x": 1000,
+    "y": 540,
+    "wires": [
+      [
+        "72007db93104d20b"
+      ]
+    ],
+    "filename": "C:/Users/lequo/.node-red/parcel-data/parcel-events.jsonl",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8"
+  },
+  {
+    "id": "406284f693934543",
+    "type": "file",
+    "z": "98f6968674d3a2c3",
+    "name": "Write parcel CSV",
+    "x": 1000,
+    "y": 940,
+    "wires": [
+      [
+        "4edda8d0cac8fbd2"
+      ]
+    ],
+    "filename": "C:/Users/lequo/.node-red/parcel-data/parcel-history.csv",
+    "filenameType": "str",
+    "appendNewline": false,
+    "createDir": true,
+    "overwriteFile": "true",
+    "encoding": "utf8"
+  },
+  {
+    "id": "72007db93104d20b",
+    "type": "change",
+    "z": "98f6968674d3a2c3",
+    "name": "Journal written",
+    "x": 740,
+    "y": 480,
+    "wires": [
+      [
+        "439fce2369df0f85"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "_kind",
+        "pt": "msg",
+        "to": "journal_done",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "4edda8d0cac8fbd2",
+    "type": "change",
+    "z": "98f6968674d3a2c3",
+    "name": "CSV written",
+    "x": 740,
+    "y": 1150,
+    "wires": [
+      [
+        "439fce2369df0f85"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "_kind",
+        "pt": "msg",
+        "to": "csv_done",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "58fc1dd155c9ee84",
+    "type": "catch",
+    "z": "98f6968674d3a2c3",
+    "name": "Storage write errors",
+    "x": 990,
+    "y": 1200,
+    "wires": [
+      [
+        "8506de0ce17271c9"
+      ]
+    ],
+    "scope": [
+      "77f892482f433b75",
+      "406284f693934543"
+    ],
+    "uncaught": false
+  },
+  {
+    "id": "8506de0ce17271c9",
+    "type": "function",
+    "z": "98f6968674d3a2c3",
+    "name": "Fail closed on storage error",
+    "x": 1250,
+    "y": 1200,
+    "wires": [
+      [
+        "439fce2369df0f85"
+      ]
+    ],
+    "func": "msg._kind = 'storage_error'; return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  }
+]

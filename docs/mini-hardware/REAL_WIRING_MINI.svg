@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1680" viewBox="0 0 2400 1680">
+  <title>ESP32_BuuKien MINI - Sơ đồ đấu điện thực tế</title>
+  <rect x="0" y="0" width="2400" height="1680" fill="#FFFFFF"/>
+  <g id="cad-grid"><line x1="40" y1="0" x2="40" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="80" y1="0" x2="80" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="120" y1="0" x2="120" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="160" y1="0" x2="160" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="200" y1="0" x2="200" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="240" y1="0" x2="240" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="280" y1="0" x2="280" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="320" y1="0" x2="320" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="360" y1="0" x2="360" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="400" y1="0" x2="400" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="440" y1="0" x2="440" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="480" y1="0" x2="480" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="520" y1="0" x2="520" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="560" y1="0" x2="560" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="600" y1="0" x2="600" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="640" y1="0" x2="640" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="680" y1="0" x2="680" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="720" y1="0" x2="720" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="760" y1="0" x2="760" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="800" y1="0" x2="800" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="840" y1="0" x2="840" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="880" y1="0" x2="880" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="920" y1="0" x2="920" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="960" y1="0" x2="960" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1000" y1="0" x2="1000" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1040" y1="0" x2="1040" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1080" y1="0" x2="1080" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1120" y1="0" x2="1120" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1160" y1="0" x2="1160" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1200" y1="0" x2="1200" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1240" y1="0" x2="1240" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1280" y1="0" x2="1280" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1320" y1="0" x2="1320" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1360" y1="0" x2="1360" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1400" y1="0" x2="1400" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1440" y1="0" x2="1440" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1480" y1="0" x2="1480" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1520" y1="0" x2="1520" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1560" y1="0" x2="1560" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1600" y1="0" x2="1600" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1640" y1="0" x2="1640" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1680" y1="0" x2="1680" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1720" y1="0" x2="1720" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1760" y1="0" x2="1760" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1800" y1="0" x2="1800" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1840" y1="0" x2="1840" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1880" y1="0" x2="1880" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1920" y1="0" x2="1920" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="1960" y1="0" x2="1960" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2000" y1="0" x2="2000" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2040" y1="0" x2="2040" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2080" y1="0" x2="2080" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2120" y1="0" x2="2120" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2160" y1="0" x2="2160" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2200" y1="0" x2="2200" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2240" y1="0" x2="2240" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2280" y1="0" x2="2280" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2320" y1="0" x2="2320" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="2360" y1="0" x2="2360" y2="1680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="40" x2="2400" y2="40" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="80" x2="2400" y2="80" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="120" x2="2400" y2="120" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="160" x2="2400" y2="160" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="200" x2="2400" y2="200" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="240" x2="2400" y2="240" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="280" x2="2400" y2="280" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="320" x2="2400" y2="320" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="360" x2="2400" y2="360" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="400" x2="2400" y2="400" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="440" x2="2400" y2="440" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="480" x2="2400" y2="480" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="520" x2="2400" y2="520" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="560" x2="2400" y2="560" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="600" x2="2400" y2="600" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="640" x2="2400" y2="640" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="680" x2="2400" y2="680" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="720" x2="2400" y2="720" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="760" x2="2400" y2="760" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="800" x2="2400" y2="800" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="840" x2="2400" y2="840" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="880" x2="2400" y2="880" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="920" x2="2400" y2="920" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="960" x2="2400" y2="960" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1000" x2="2400" y2="1000" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1040" x2="2400" y2="1040" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1080" x2="2400" y2="1080" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1120" x2="2400" y2="1120" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1160" x2="2400" y2="1160" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1200" x2="2400" y2="1200" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1240" x2="2400" y2="1240" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1280" x2="2400" y2="1280" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1320" x2="2400" y2="1320" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1360" x2="2400" y2="1360" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1400" x2="2400" y2="1400" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1440" x2="2400" y2="1440" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1480" x2="2400" y2="1480" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1520" x2="2400" y2="1520" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1560" x2="2400" y2="1560" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1600" x2="2400" y2="1600" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="0" y1="1640" x2="2400" y2="1640" stroke="#F1F5F9" stroke-width="1"/></g>
+  <g id="schematic">
+  <rect x="16" y="16" width="2368" height="1648" rx="4" fill="none" stroke="#0F172A" stroke-width="3"/>
+  <rect x="16" y="16" width="2368" height="86" rx="4" fill="#0F172A" stroke="#0F172A" stroke-width="1"/>
+  <text x="44" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">ESP32_BuuKien MINI — SƠ ĐỒ ĐẤU ĐIỆN THỰC TẾ (REAL HARDWARE WIRING SCHEMATIC)</text>
+  <text x="44" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="normal" fill="#CBD5E1" text-anchor="start">MCU: ESP32 DevKit V1 30P (CP2102)  |  1 Băng chuyền Motor TT 1:120 + MOSFET D4184  |  3 Servo SG90  |  3 IR LM393 (3.3V Active-LOW)  |  OLED 0.96" SSD1306 (0x3C)  |  Load Cell 5kg + HX711</text>
+  <rect x="2100" y="32" width="260" height="54" rx="4" fill="#16A34A" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="2230.0" y="64.25" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">REV 1.1 · ERC VERIFIED</text>
+  <rect x="980" y="185" width="390" height="820" rx="14" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+  <rect x="1075" y="207" width="200" height="125" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+  <text x="1175" y="259" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">ESP-WROOM-32</text>
+  <text x="1175" y="283" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">Wi-Fi 2.4GHz + BT</text>
+  <text x="1175" y="307" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E40AF" text-anchor="middle">DevKit V1 · 30 Chân</text>
+  <rect x="1082" y="445" width="186" height="250" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <text x="1175" y="477" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#FACC15" text-anchor="middle">LOGIC: 3.3V ONLY!</text>
+  <text x="1175" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#E2E8F0" text-anchor="middle">14 GPIO sử dụng</text>
+  <text x="1175" y="525" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#4ADE80" text-anchor="middle">0 chân Strapping</text>
+  <text x="1175" y="547" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#94A3B8" text-anchor="middle">(Né D0/D2/D5/D12/D15)</text>
+  <text x="1175" y="579" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#38BDF8" text-anchor="middle">USB-UART: CP2102</text>
+  <text x="1175" y="603" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#CBD5E1" text-anchor="middle">Firmware: src/main.cpp</text>
+  <text x="1175" y="633" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FCA5A5" text-anchor="middle">CẢNH BÁO:</text>
+  <text x="1175" y="653" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#FECACA" text-anchor="middle">KHÔNG cấp Servo/Motor</text>
+  <text x="1175" y="671" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#FECACA" text-anchor="middle">từ chân 5V hay 3V3!</text>
+  <rect x="1125" y="969" width="100" height="42" rx="4" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+  <text x="1175" y="995" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">MICRO USB</text>
+  <rect x="988" y="358" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1031" y="374.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">EN</text>
+  <circle cx="980" cy="370" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="400" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#4F46E5" stroke-width="1.8"/>
+  <text x="1031" y="416.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">VP (GPIO36)</text>
+  <circle cx="980" cy="412" r="5" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="442" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1031" y="458.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">VN</text>
+  <circle cx="980" cy="454" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="484" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="1031" y="500.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D34 (GPIO34)</text>
+  <circle cx="980" cy="496" r="5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="526" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#0891B2" stroke-width="1.8"/>
+  <text x="1031" y="542.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D35 (GPIO35)</text>
+  <circle cx="980" cy="538" r="5" fill="#0891B2" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="568" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="1031" y="584.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D32 (GPIO32)</text>
+  <circle cx="980" cy="580" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="610" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="1031" y="626.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D33 (GPIO33)</text>
+  <circle cx="980" cy="622" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="652" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1031" y="668.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">D25</text>
+  <circle cx="980" cy="664" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="694" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1031" y="710.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">D26</text>
+  <circle cx="980" cy="706" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="736" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1031" y="752.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">D27</text>
+  <circle cx="980" cy="748" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="778" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="1031" y="794.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D14 (GPIO14)</text>
+  <circle cx="980" cy="790" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="820" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1031" y="836.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">D12</text>
+  <circle cx="980" cy="832" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="862" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="1031" y="878.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D13 (GPIO13)</text>
+  <circle cx="980" cy="874" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="904" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+  <text x="1031" y="920.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">GND</text>
+  <circle cx="980" cy="916" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="988" y="946" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="1031" y="962.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">VIN</text>
+  <circle cx="980" cy="958" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="358" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#DB2777" stroke-width="1.8"/>
+  <text x="1319" y="374.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D23 (GPIO23)</text>
+  <circle cx="1370" cy="370" r="5" fill="#DB2777" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="400" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#CA8A04" stroke-width="1.8"/>
+  <text x="1319" y="416.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D22 (GPIO22)</text>
+  <circle cx="1370" cy="412" r="5" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="442" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1319" y="458.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">TX0</text>
+  <circle cx="1370" cy="454" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="484" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1319" y="500.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">RX0</text>
+  <circle cx="1370" cy="496" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="526" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="1319" y="542.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D21 (GPIO21)</text>
+  <circle cx="1370" cy="538" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="568" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#9333EA" stroke-width="1.8"/>
+  <text x="1319" y="584.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D19 (GPIO19)</text>
+  <circle cx="1370" cy="580" r="5" fill="#9333EA" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="610" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#D97706" stroke-width="1.8"/>
+  <text x="1319" y="626.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">D18 (GPIO18)</text>
+  <circle cx="1370" cy="622" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="652" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1319" y="668.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">D5</text>
+  <circle cx="1370" cy="664" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="694" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#E11D48" stroke-width="1.8"/>
+  <text x="1319" y="710.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">TX2 (GPIO17)</text>
+  <circle cx="1370" cy="706" r="5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="736" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="1319" y="752.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">RX2 (GPIO16)</text>
+  <circle cx="1370" cy="748" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="778" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1319" y="794.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">D4</text>
+  <circle cx="1370" cy="790" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="820" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1319" y="836.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">D2</text>
+  <circle cx="1370" cy="832" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="862" width="86" height="24" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <text x="1319" y="878.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">D15</text>
+  <circle cx="1370" cy="874" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="904" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+  <text x="1319" y="920.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">GND</text>
+  <circle cx="1370" cy="916" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="1276" y="946" width="86" height="24" rx="4" fill="#F8FAFC" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="1319" y="962.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">3V3</text>
+  <circle cx="1370" cy="958" r="5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="44" y="130" width="740" height="390" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="2"/>
+  <text x="64" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0369A1" text-anchor="start">KHỐI CẢM BIẾN VẬT CẢN HỒNG NGOẠI IR (LM393 · 3.3V · DO ACTIVE-LOW)</text>
+  <text x="64" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#0F172A" text-anchor="start">Cấp 3.3V (CẤM 5V) · GPIO34/35/36 không có pull-up nội → gắn 3× R 10kΩ KÉO LÊN 3.3V (KHÔNG kéo xuống!)</text>
+  <line x1="80" y1="205" x2="755" y2="205" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+  <text x="90" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#EA580C" text-anchor="start">3.3V LOGIC RAIL (từ ESP32 3V3)</text>
+  <line x1="80" y1="496" x2="755" y2="496" stroke="#475569" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="90" y="511" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="start">GND LOGIC (nối về Star Ground)</text>
+  <rect x="84" y="240" width="275" height="66" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+  <text x="96" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">IR_BIN1 (Trạm LIGHT)</text>
+  <text x="96" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="start">LM393 · 3.3V · DO=LOW khi có hộp</text>
+  <text x="96" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#0284C7" text-anchor="start">Shop: dientu24hvn.com (10k/cái)</text>
+  <text x="351" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#EA580C" text-anchor="end">VCC</text>
+  <text x="351" y="279" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0284C7" text-anchor="end">DO</text>
+  <text x="351" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#475569" text-anchor="end">GND</text>
+  <polyline points="359,256 385,256 385,205" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="385" cy="205" r="4" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <polyline points="359,294 450,294 450,496" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="450" cy="496" r="4" fill="#475569" stroke="none" stroke-width="0"/>
+  <line x1="560" y1="205" x2="560" y2="238" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="560" cy="205" r="4" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <rect x="530" y="238" width="60" height="22" rx="3" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.6"/>
+  <text x="560.0" y="253.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854D0E" text-anchor="middle">R1 10k</text>
+  <line x1="560" y1="260" x2="560" y2="275" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="560" cy="275" r="4" fill="#0284C7" stroke="none" stroke-width="0"/>
+  <polyline points="359,275 885,275 885,496 980,496" fill="none" stroke="#0284C7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="879" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0284C7" text-anchor="end">D34</text>
+  <rect x="84" y="325" width="275" height="66" rx="6" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/>
+  <text x="96" y="347" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">IR_BIN2 (Trạm NORMAL)</text>
+  <text x="96" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="start">LM393 · 3.3V · DO=LOW khi có hộp</text>
+  <text x="96" y="381" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#0284C7" text-anchor="start">Shop: dientu24hvn.com (10k/cái)</text>
+  <text x="351" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#EA580C" text-anchor="end">VCC</text>
+  <text x="351" y="364" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0891B2" text-anchor="end">DO</text>
+  <text x="351" y="383" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#475569" text-anchor="end">GND</text>
+  <polyline points="359,341 403,341 403,205" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="403" cy="205" r="4" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <polyline points="359,379 468,379 468,496" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="468" cy="496" r="4" fill="#475569" stroke="none" stroke-width="0"/>
+  <line x1="632" y1="205" x2="632" y2="323" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="632" cy="205" r="4" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <rect x="602" y="323" width="60" height="22" rx="3" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.6"/>
+  <text x="632.0" y="338.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854D0E" text-anchor="middle">R2 10k</text>
+  <line x1="632" y1="345" x2="632" y2="360" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="632" cy="360" r="4" fill="#0891B2" stroke="none" stroke-width="0"/>
+  <polyline points="359,360 860,360 860,538 980,538" fill="none" stroke="#0891B2" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="854" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0891B2" text-anchor="end">D35</text>
+  <rect x="84" y="410" width="275" height="66" rx="6" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="96" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">IR_BIN3 (Cuối OVERLOAD)</text>
+  <text x="96" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="start">LM393 · 3.3V · DO=LOW khi có hộp</text>
+  <text x="96" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#0284C7" text-anchor="start">Shop: dientu24hvn.com (10k/cái)</text>
+  <text x="351" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#EA580C" text-anchor="end">VCC</text>
+  <text x="351" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#4F46E5" text-anchor="end">DO</text>
+  <text x="351" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#475569" text-anchor="end">GND</text>
+  <polyline points="359,426 421,426 421,205" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="421" cy="205" r="4" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <polyline points="359,464 486,464 486,496" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="486" cy="496" r="4" fill="#475569" stroke="none" stroke-width="0"/>
+  <line x1="704" y1="205" x2="704" y2="408" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="704" cy="205" r="4" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <rect x="674" y="408" width="60" height="22" rx="3" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.6"/>
+  <text x="704.0" y="423.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854D0E" text-anchor="middle">R3 10k</text>
+  <line x1="704" y1="430" x2="704" y2="445" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="704" cy="445" r="4" fill="#4F46E5" stroke="none" stroke-width="0"/>
+  <polyline points="359,445 835,445 835,412 980,412" fill="none" stroke="#4F46E5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="829" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#4F46E5" text-anchor="end">VP</text>
+  <rect x="44" y="540" width="740" height="232" rx="10" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="64" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="14.2" font-weight="bold" fill="#6D28D9" text-anchor="start">KHỐI 3 NÚT NHẤN ĐIỀU KHIỂN (6×6mm · INPUT_PULLUP · KÉO MASS KHI NHẤN)</text>
+  <text x="64" y="584" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">Chỉnh ngưỡng LIGHT (0.05–0.19kg) &amp; nhấn SET để xóa lỗi ERROR sau khi dọn sạch cân và 3 IR</text>
+  <line x1="80" y1="752" x2="755" y2="752" stroke="#475569" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="90" y="766" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="start">GND LOGIC</text>
+  <rect x="95" y="644" width="175" height="84" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="182" y="668" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#4C1D95" text-anchor="middle">BTN_PLUS (+)</text>
+  <text x="182" y="688" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle">Nút nhả 6×6mm</text>
+  <text x="182" y="708" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#7C3AED" text-anchor="middle">→ ESP32 D32</text>
+  <line x1="182" y1="728" x2="182" y2="752" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="182" cy="752" r="4" fill="#475569" stroke="none" stroke-width="0"/>
+  <polyline points="182,644 182,598 885,598 885,580 980,580" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="182" cy="644" r="3.8" fill="#7C3AED" stroke="none" stroke-width="0"/>
+  <rect x="320" y="644" width="175" height="84" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="407" y="668" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#4C1D95" text-anchor="middle">BTN_MINUS (-)</text>
+  <text x="407" y="688" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle">Nút nhả 6×6mm</text>
+  <text x="407" y="708" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#7C3AED" text-anchor="middle">→ ESP32 D33</text>
+  <line x1="407" y1="728" x2="407" y2="752" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="407" cy="752" r="4" fill="#475569" stroke="none" stroke-width="0"/>
+  <polyline points="407,644 407,612 860,612 860,622 980,622" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="407" cy="644" r="3.8" fill="#7C3AED" stroke="none" stroke-width="0"/>
+  <rect x="545" y="644" width="175" height="84" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="632" y="668" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#4C1D95" text-anchor="middle">BTN_SET (SET)</text>
+  <text x="632" y="688" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle">Nút nhả 6×6mm</text>
+  <text x="632" y="708" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#7C3AED" text-anchor="middle">→ ESP32 D14</text>
+  <line x1="632" y1="728" x2="632" y2="752" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="632" cy="752" r="4" fill="#475569" stroke="none" stroke-width="0"/>
+  <polyline points="632,644 632,626 835,626 835,790 980,790" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="632" cy="644" r="3.8" fill="#7C3AED" stroke="none" stroke-width="0"/>
+  <rect x="44" y="795" width="740" height="480" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="64" y="822" font-family="Segoe UI, Arial, sans-serif" font-size="14.2" font-weight="bold" fill="#1E3A8A" text-anchor="start">NHÁNH CÔNG SUẤT MOTOR BĂNG CHUYỀN (MOTOR TT 1:120 + MOSFET D4184 PWM)</text>
+  <text x="64" y="841" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#B91C1C" text-anchor="start">Cực D4184 xác minh (dientu24hvn.com): VIN+, VIN-, VOUT+, VOUT-, TRIG/PWM, GND · KHÔNG có diode → Gắn D1 ngoài!</text>
+  <rect x="72" y="868" width="186" height="62" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="165" y="893" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#92400E" text-anchor="middle">SW_MOTOR (Công tắc DC)</text>
+  <text x="165" y="913" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#B45309" text-anchor="middle">TẮT khi nạp code / Tare!</text>
+  <rect x="310" y="864" width="255" height="210" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5"/>
+  <rect x="310" y="864" width="255" height="34" rx="6" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="437.5" y="886" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">MODULE MOSFET D4184 PWM</text>
+  <text x="437.5" y="918" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">Dual N-MOSFET Low-Side</text>
+  <text x="437.5" y="934" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#0369A1" text-anchor="middle">Kích 3.3V–20V · 5–36V / 15A</text>
+  <text x="437.5" y="950" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="middle">(VIN+ nối thẳng VOUT+)</text>
+  <rect x="310" y="969.0" width="64" height="20" rx="3" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="342.0" y="983.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">VIN+</text>
+  <circle cx="310" cy="979" r="3.8" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <rect x="310" y="1004.0" width="64" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="342.0" y="1018.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">VIN-</text>
+  <circle cx="310" cy="1014" r="3.8" fill="#0F172A" stroke="none" stroke-width="0"/>
+  <rect x="501" y="969.0" width="64" height="20" rx="3" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="533.0" y="983.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">VOUT+</text>
+  <circle cx="565" cy="979" r="3.8" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <rect x="501" y="1004.0" width="64" height="20" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="533.0" y="1018.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="middle">VOUT-</text>
+  <circle cx="565" cy="1014" r="3.8" fill="#1D4ED8" stroke="none" stroke-width="0"/>
+  <rect x="483" y="1042.0" width="82" height="20" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="524.0" y="1056.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="middle">TRIG/PWM</text>
+  <circle cx="565" cy="1052" r="3.8" fill="#1D4ED8" stroke="none" stroke-width="0"/>
+  <rect x="310" y="1042.0" width="64" height="20" rx="3" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/>
+  <text x="342.0" y="1056.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">GND</text>
+  <circle cx="310" cy="1052" r="3.8" fill="#475569" stroke="none" stroke-width="0"/>
+  <rect x="612" y="868" width="152" height="165" rx="10" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.4"/>
+  <text x="688.0" y="894" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#713F12" text-anchor="middle">MOTOR TT VÀNG</text>
+  <text x="688.0" y="914" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#854D0E" text-anchor="middle">Hộp giảm tốc 1:120</text>
+  <text x="688.0" y="934" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#713F12" text-anchor="middle">3–6VDC (chạy 5V)</text>
+  <text x="688.0" y="952" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#92400E" text-anchor="middle">83 RPM · 1.0 kg·cm</text>
+  <rect x="612" y="969.0" width="34" height="20" rx="3" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="629.0" y="983.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">M+</text>
+  <circle cx="612" cy="979" r="3.8" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <rect x="612" y="1004.0" width="34" height="20" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="629.0" y="1018.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="middle">M-</text>
+  <circle cx="612" cy="1014" r="3.8" fill="#1D4ED8" stroke="none" stroke-width="0"/>
+  <polyline points="258,899 288,899 288,979 310,979" fill="none" stroke="#DC2626" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="565" y1="979" x2="612" y2="979" stroke="#DC2626" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="565" y1="1014" x2="612" y2="1014" stroke="#1D4ED8" stroke-width="3.6" stroke-linecap="round"/>
+  <rect x="592" y="1086" width="174" height="152" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+  <text x="679" y="1106" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#9F1239" text-anchor="middle">BẢO VỆ MOTOR (// M+, M-)</text>
+  <polygon points="631,1160 653,1160 642,1138" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2"/>
+  <line x1="630" y1="1138" x2="654" y2="1138" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="658" y="1140" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#DC2626" text-anchor="start">K (vạch)</text>
+  <text x="658" y="1163" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#DC2626" text-anchor="start">A</text>
+  <text x="658" y="1151" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="start">D1: 1N5822</text>
+  <text x="679" y="1190" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#B91C1C" text-anchor="middle">K (vạch) → VOUT+ (M+)</text>
+  <text x="679" y="1206" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E3A8A" text-anchor="middle">A → VOUT- (M-)</text>
+  <text x="679" y="1226" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#475569" text-anchor="middle">+ Tụ C3: 0.1µF (104) // M+, M-</text>
+  <polyline points="582,979 582,1072 650,1072 650,1086" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <circle cx="582" cy="979" r="3.8" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <polyline points="598,1014 598,1086" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <circle cx="598" cy="1014" r="3.8" fill="#1D4ED8" stroke="none" stroke-width="0"/>
+  <polyline points="565,1052 820,1052 820,874 980,874" fill="none" stroke="#1D4ED8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="430" y="1110" width="102" height="24" rx="3" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.6"/>
+  <text x="481.0" y="1126.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854D0E" text-anchor="middle">R4 10kΩ PD</text>
+  <polyline points="574,1052 574,1122 532,1122" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="574" cy="1052" r="4" fill="#1D4ED8" stroke="none" stroke-width="0"/>
+  <polyline points="430,1122 295,1122 295,1246" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="310,1014 275,1014 275,1246" fill="none" stroke="#0F172A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="310,1052 295,1052 295,1246" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="72" y1="1246" x2="575" y2="1246" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+  <text x="74" y="1236" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F172A" text-anchor="start">20AWG VIN- → STAR GROUND</text>
+  <rect x="820" y="1052" width="740" height="408" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.4"/>
+  <text x="840" y="1080" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#991B1B" text-anchor="start">KHỐI NGUỒN 5V (4A–5A), BẢO VỆ DC &amp; STAR GROUND (MASS HÌNH SAO)</text>
+  <rect x="840" y="1100" width="178" height="96" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.2"/>
+  <text x="929" y="1122" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#991B1B" text-anchor="middle">NGUỒN 5V (4A–5A)</text>
+  <text x="929" y="1140" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#065F46" text-anchor="middle">PA1: Waveshare 5V-4A (kín)</text>
+  <text x="929" y="1156" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#0F172A" text-anchor="middle">Jack 5.5×2.1mm · Giữa(+)</text>
+  <text x="929" y="1173" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#B91C1C" text-anchor="middle">PA2: Tổ ong 5V-5A (che 220V!)</text>
+  <text x="929" y="1188" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#DC2626" text-anchor="middle">(Cấm dùng Adapter 5V-2A!)</text>
+  <rect x="1046" y="1106" width="118" height="44" rx="5" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+  <text x="1105" y="1124" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#854D0E" text-anchor="middle">F1: CẦU CHÌ DC</text>
+  <text x="1105" y="1141" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#713F12" text-anchor="middle">5A 32VDC + FS-3210</text>
+  <rect x="1192" y="1106" width="148" height="44" rx="5" fill="#FFEDD5" stroke="#EA580C" stroke-width="2"/>
+  <text x="1266" y="1124" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#9A3412" text-anchor="middle">SW_MAIN (ON/OFF)</text>
+  <text x="1266" y="1141" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#C2410C" text-anchor="middle">Ghi rõ DC ≥ 5A (12VDC)</text>
+  <rect x="1372" y="1102" width="168" height="52" rx="6" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+  <text x="1456" y="1124" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DOMINO 5V_BUS</text>
+  <text x="1456" y="1142" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#FEE2E2" text-anchor="middle">Chia 3 nhánh 20AWG</text>
+  <line x1="1014" y1="1128" x2="1046" y2="1128" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1161" y1="1128" x2="1192" y2="1128" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1338" y1="1128" x2="1372" y2="1128" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1046" y="1196" width="494" height="116" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="1062" y="1217" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#991B1B" text-anchor="start">NHÁNH 3 → ESP32 VIN (CHỐNG CẤP NGƯỢC USB + LỌC NGUỒN):</text>
+  <rect x="1066" y="1234" width="120" height="44" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="1126" y="1253" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#92400E" text-anchor="middle">J_VIN (Jumper)</text>
+  <text x="1126" y="1269" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#B45309" text-anchor="middle">MỞ khi cắm USB!</text>
+  <polygon points="1251,1245 1251,1267 1275,1256" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2"/>
+  <line x1="1275" y1="1244" x2="1275" y2="1268" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="1247" y="1241" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626" text-anchor="middle">A</text>
+  <text x="1279" y="1241" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#DC2626" text-anchor="middle">K (vạch)</text>
+  <text x="1265" y="1281" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">D2: 1N5822</text>
+  <text x="1265" y="1295" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">Chống cấp ngược</text>
+  <rect x="1348" y="1232" width="174" height="56" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="1435" y="1252" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#065F46" text-anchor="middle">C2: 470µF/16V</text>
+  <text x="1435" y="1270" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#047857" text-anchor="middle">+ C5: 0.1µF (104) → GND</text>
+  <polyline points="1456,1154 1456,1178 1030,1178 1030,1256 1066,1256" fill="none" stroke="#DC2626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="1186" y1="1256" x2="1251" y2="1256" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+  <line x1="1275" y1="1256" x2="1348" y2="1256" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+  <polyline points="1325,1256 1325,1166 1356,1166 1356,1028 945,1028 945,958 980,958" fill="none" stroke="#DC2626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="1325" cy="1256" r="4.5" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <text x="1145" y="1022" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">5V_ESP_VIN (sau D2 ≈ 4.75V)</text>
+  <polyline points="1496,1154 1496,1168 1554,1168 1554,1318 60,1318 60,899 72,899" fill="none" stroke="#DC2626" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="440" y="1312" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#DC2626" text-anchor="middle">NHÁNH 1: 5V_MOTOR (20AWG) từ DOMINO 5V_BUS → SW_MOTOR</text>
+  <rect x="840" y="1340" width="700" height="104" rx="8" fill="#0F172A" stroke="#0F172A" stroke-width="2"/>
+  <text x="1190" y="1366" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#FACC15" text-anchor="middle">THANH DOMINO STAR GROUND (GND_STAR — MASS CHUNG HÌNH SAO)</text>
+  <text x="1190" y="1390" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#FFFFFF" text-anchor="middle">1. Nhánh CÔNG SUẤT (20AWG): Adapter (-) + D4184 VIN- + 3× SG90 GND + C1/C4 (-) đi thẳng vào đây</text>
+  <text x="1190" y="1412" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#86EFAC" text-anchor="middle">2. Nhánh TÍN HIỆU / ANALOG: ESP32 GND + HX711 GND + OLED GND + 3× IR GND + 3× BTN GND đi riêng về đây</text>
+  <text x="1190" y="1432" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#93C5FD" text-anchor="middle">→ Dòng xung motor/servo KHÔNG chạy qua dây mass HX711 → Chống nhiễu cân 24-bit!</text>
+  <line x1="927" y1="1196" x2="927" y2="1340" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="935" y="1275" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="start">Adapter (-)</text>
+  <polyline points="575,1246 575,1296 792,1296 792,1405 840,1405" fill="none" stroke="#0F172A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="980,916 806,916 806,1365 840,1365" fill="none" stroke="#475569" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="755,496 806,496 806,916" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="755" y1="752" x2="806" y2="752" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="806" cy="752" r="4" fill="#475569" stroke="none" stroke-width="0"/>
+  <circle cx="806" cy="916" r="4" fill="#475569" stroke="none" stroke-width="0"/>
+  <rect x="1585" y="130" width="770" height="315" rx="10" fill="#FDF4FF" stroke="#9333EA" stroke-width="2.2"/>
+  <text x="1605" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#6B21A8" text-anchor="start">KHỐI CÂN ĐỘC LẬP: LOAD CELL 5KG (4 DÂY) + MODULE HX711 (CẤP 3.3V)</text>
+  <text x="1605" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">Đặt trên khung bàn cân RIÊNG (cách ly rung băng chuyền) · Cấp HX711 3.3V để DT ≤ 3.3V an toàn cho ESP32</text>
+  <rect x="1615" y="204" width="240" height="210" rx="8" fill="#FFFFFF" stroke="#9333EA" stroke-width="2.2"/>
+  <rect x="1615" y="204" width="240" height="32" rx="6" fill="#9333EA" stroke="#9333EA" stroke-width="1"/>
+  <text x="1735.0" y="225" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">MODULE HX711 (24-bit)</text>
+  <text x="1735.0" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">Áp: 2.7–5V (dùng 3.3V)</text>
+  <rect x="1615" y="276.0" width="54" height="20" rx="3" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.2"/>
+  <text x="1642.0" y="290.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#9A3412" text-anchor="middle">VCC</text>
+  <circle cx="1615" cy="286" r="3.8" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <rect x="1615" y="308.0" width="54" height="20" rx="3" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.2"/>
+  <text x="1642.0" y="322.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#9D174D" text-anchor="middle">SCK</text>
+  <circle cx="1615" cy="318" r="3.8" fill="#DB2777" stroke="none" stroke-width="0"/>
+  <rect x="1615" y="340.0" width="54" height="20" rx="3" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.2"/>
+  <text x="1642.0" y="354.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#6B21A8" text-anchor="middle">DT</text>
+  <circle cx="1615" cy="350" r="3.8" fill="#9333EA" stroke="none" stroke-width="0"/>
+  <rect x="1615" y="372.0" width="54" height="20" rx="3" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/>
+  <text x="1642.0" y="386.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">GND</text>
+  <circle cx="1615" cy="382" r="3.8" fill="#475569" stroke="none" stroke-width="0"/>
+  <rect x="1809" y="276.0" width="46" height="20" rx="3" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="1832.0" y="290.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">E+</text>
+  <circle cx="1855" cy="286" r="3.8" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <rect x="1809" y="308.0" width="46" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="1832.0" y="322.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">E-</text>
+  <circle cx="1855" cy="318" r="3.8" fill="#0F172A" stroke="none" stroke-width="0"/>
+  <rect x="1809" y="340.0" width="46" height="20" rx="3" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+  <text x="1832.0" y="354.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">A-</text>
+  <circle cx="1855" cy="350" r="3.8" fill="#64748B" stroke="none" stroke-width="0"/>
+  <rect x="1809" y="372.0" width="46" height="20" rx="3" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="1832.0" y="386.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">A+</text>
+  <circle cx="1855" cy="382" r="3.8" fill="#16A34A" stroke="none" stroke-width="0"/>
+  <rect x="2045" y="224" width="285" height="178" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="2.4"/>
+  <text x="2187.5" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">LOAD CELL 5KG (THANH NHÔM)</text>
+  <text x="2187.5" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">4 dây · Gắn bàn cân riêng</text>
+  <text x="2187.5" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">Phải hiệu chuẩn CALIBRATION_FACTOR</text>
+  <text x="2187.5" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">bằng quả cân chuẩn 100g / 200g</text>
+  <text x="2187.5" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8" text-anchor="middle">Mũi tên lực hướng XUỐNG ↓</text>
+  <text x="2187.5" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">(Có ốc chặn quá tải cách 1.5mm)</text>
+  <line x1="1855" y1="286" x2="2045" y2="286" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+  <text x="1950.0" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">ĐỎ (E+ / Excitation+)</text>
+  <line x1="1855" y1="318" x2="2045" y2="318" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+  <text x="1950.0" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A" text-anchor="middle">ĐEN (E- / Excitation-)</text>
+  <line x1="1855" y1="350" x2="2045" y2="350" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+  <text x="1950.0" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle">TRẮNG (A- / Signal-)</text>
+  <line x1="1855" y1="382" x2="2045" y2="382" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+  <text x="1950.0" y="377" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#16A34A" text-anchor="middle">XANH LÁ (A+ / Signal+)</text>
+  <polyline points="1370,370 1440,370 1440,318 1615,318" fill="none" stroke="#DB2777" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="1370,580 1465,580 1465,350 1615,350" fill="none" stroke="#9333EA" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="1585" y="470" width="770" height="220" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.2"/>
+  <text x="1605" y="498" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#166534" text-anchor="start">MÀN HÌNH OLED 0.96" SSD1306 I2C (0x3C · 3.3V NATIVE — KHÔNG CẦN LEVEL SHIFTER)</text>
+  <text x="1605" y="518" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="bold" fill="#B91C1C" text-anchor="start">Đã xác minh tại dientu24hvn.com: chọn đúng biến thể 0.96 inch (52k), trở địa chỉ 0x78 (= 0x3C), KHÔNG chọn 1.3 inch SH1106!</text>
+  <rect x="1615" y="536" width="330" height="134" rx="8" fill="#0F172A" stroke="#16A34A" stroke-width="2.2"/>
+  <rect x="1710" y="550" width="215" height="104" rx="4" fill="#020617" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="1817" y="572" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#38BDF8" text-anchor="middle">MINI SORTER  M:0</text>
+  <text x="1817" y="594" font-family="Consolas, monospace" font-size="12" font-weight="normal" fill="#E0F2FE" text-anchor="middle">W:0.150kg T:0.10</text>
+  <text x="1817" y="616" font-family="Consolas, monospace" font-size="12" font-weight="normal" fill="#4ADE80" text-anchor="middle">NORMAL -&gt; BIN 2</text>
+  <text x="1817" y="638" font-family="Consolas, monospace" font-size="11" font-weight="normal" fill="#94A3B8" text-anchor="middle">State: SORTING</text>
+  <rect x="1615" y="550.0" width="54" height="20" rx="3" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/>
+  <text x="1642.0" y="564.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">GND</text>
+  <circle cx="1615" cy="560" r="3.8" fill="#475569" stroke="none" stroke-width="0"/>
+  <rect x="1615" y="580.0" width="54" height="20" rx="3" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.2"/>
+  <text x="1642.0" y="594.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#9A3412" text-anchor="middle">VCC</text>
+  <circle cx="1615" cy="590" r="3.8" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <rect x="1615" y="610.0" width="54" height="20" rx="3" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.2"/>
+  <text x="1642.0" y="624.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#854D0E" text-anchor="middle">SCL</text>
+  <circle cx="1615" cy="620" r="3.8" fill="#CA8A04" stroke="none" stroke-width="0"/>
+  <rect x="1615" y="640.0" width="54" height="20" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="1642.0" y="654.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E40AF" text-anchor="middle">SDA</text>
+  <circle cx="1615" cy="650" r="3.8" fill="#2563EB" stroke="none" stroke-width="0"/>
+  <text x="1975" y="565" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="start">Thông số đã xác minh:</text>
+  <text x="1975" y="588" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start">• IC điều khiển: SSD1306</text>
+  <text x="1975" y="608" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start">• Độ phân giải: 128 × 64 px</text>
+  <text x="1975" y="628" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start">• Địa chỉ I2C: 0x3C (0x78)</text>
+  <text x="1975" y="648" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start">• Điện áp: 2.2–5.5V (dùng 3.3V)</text>
+  <polyline points="1370,412 1490,412 1490,620 1615,620" fill="none" stroke="#CA8A04" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="1370,538 1515,538 1515,650 1615,650" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="1585" y="715" width="770" height="565" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.2"/>
+  <text x="1605" y="743" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#9A3412" text-anchor="start">NHÁNH CÔNG SUẤT 3 SERVO SG90 180° (CẤP RIÊNG TỪ 5V_BUS + TỤ 1000µF)</text>
+  <text x="1605" y="763" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B91C1C" text-anchor="start">KHÔNG có servo thứ 4 (OVERLOAD rơi cuối băng) · CẤM lấy nguồn V+ từ ESP32 5V hay 3V3!</text>
+  <line x1="2240" y1="790" x2="2240" y2="1255" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+  <line x1="2305" y1="790" x2="2305" y2="1255" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+  <text x="2240" y="783" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626" text-anchor="middle">5V_SERVO</text>
+  <text x="2305" y="783" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">GND_20AWG</text>
+  <rect x="1995" y="1170" width="215" height="92" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="2102" y="1196" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#065F46" text-anchor="middle">LỌC NGUỒN SERVO</text>
+  <text x="2102" y="1218" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle">C1: Tụ hóa 1000µF / 25V</text>
+  <text x="2102" y="1236" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#047857" text-anchor="middle">+ C4: Tụ gốm 0.1µF (104)</text>
+  <text x="2102" y="1253" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">(Hàn sát thanh nguồn 3 SG90)</text>
+  <line x1="2210" y1="1200" x2="2240" y2="1200" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="2240" cy="1200" r="4.5" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <line x1="2210" y1="1235" x2="2305" y2="1235" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="2305" cy="1235" r="4.5" fill="#0F172A" stroke="none" stroke-width="0"/>
+  <rect x="1615" y="800" width="570" height="100" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2"/>
+  <text x="1703" y="828" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">SERVO 1 — FEEDER (SG90 180°)</text>
+  <text x="1703" y="848" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#475569" text-anchor="start">Đẩy hộp từ BÀN CÂN sang băng · 90° nghỉ tách cân, 30° đẩy</text>
+  <text x="1703" y="868" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#9A3412" text-anchor="start">Dây: Cam (PWM) · Đỏ (V+ 5V) · Nâu (GND) · Lưu ý: thử tải hộp mẫu ≤ 300g</text>
+  <rect x="1615" y="840.0" width="60" height="20" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="1645.0" y="854.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">PWM</text>
+  <circle cx="1615" cy="850" r="3.8" fill="#D97706" stroke="none" stroke-width="0"/>
+  <rect x="2111" y="822.0" width="74" height="20" rx="3" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="2148.0" y="836.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">V+ (Đỏ)</text>
+  <circle cx="2185" cy="832" r="3.8" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <rect x="2111" y="860.0" width="74" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="2148.0" y="874.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">GND (Nâu)</text>
+  <circle cx="2185" cy="870" r="3.8" fill="#0F172A" stroke="none" stroke-width="0"/>
+  <line x1="2185" y1="832" x2="2240" y2="832" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="2240" cy="832" r="4.5" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <line x1="2185" y1="870" x2="2305" y2="870" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="2305" cy="870" r="4.5" fill="#0F172A" stroke="none" stroke-width="0"/>
+  <polyline points="1370,622 1440,622 1440,850 1615,850" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="1615" y="920" width="570" height="100" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.2"/>
+  <text x="1703" y="948" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">SERVO 2 — LIGHT (SG90 180°)</text>
+  <text x="1703" y="968" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#475569" text-anchor="start">Gạt bưu kiện NHẸ (30–100g) xuống MÁNG 1 sau khi dừng băng</text>
+  <text x="1703" y="988" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#9A3412" text-anchor="start">Dây: Cam (PWM) · Đỏ (V+ 5V) · Nâu (GND) · Lưu ý: thử tải hộp mẫu ≤ 300g</text>
+  <rect x="1615" y="960.0" width="60" height="20" rx="3" fill="#FEF3C7" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="1645.0" y="974.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">PWM</text>
+  <circle cx="1615" cy="970" r="3.8" fill="#0D9488" stroke="none" stroke-width="0"/>
+  <rect x="2111" y="942.0" width="74" height="20" rx="3" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="2148.0" y="956.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">V+ (Đỏ)</text>
+  <circle cx="2185" cy="952" r="3.8" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <rect x="2111" y="980.0" width="74" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="2148.0" y="994.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">GND (Nâu)</text>
+  <circle cx="2185" cy="990" r="3.8" fill="#0F172A" stroke="none" stroke-width="0"/>
+  <line x1="2185" y1="952" x2="2240" y2="952" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="2240" cy="952" r="4.5" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <line x1="2185" y1="990" x2="2305" y2="990" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="2305" cy="990" r="4.5" fill="#0F172A" stroke="none" stroke-width="0"/>
+  <polyline points="1370,748 1465,748 1465,970 1615,970" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="1615" y="1040" width="570" height="100" rx="8" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.2"/>
+  <text x="1703" y="1068" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">SERVO 3 — NORMAL (SG90 180°)</text>
+  <text x="1703" y="1088" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#475569" text-anchor="start">Gạt bưu kiện THƯỜNG (100–200g) xuống MÁNG 2 sau khi dừng băng</text>
+  <text x="1703" y="1108" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#9A3412" text-anchor="start">Dây: Cam (PWM) · Đỏ (V+ 5V) · Nâu (GND) · Lưu ý: thử tải hộp mẫu ≤ 300g</text>
+  <rect x="1615" y="1080.0" width="60" height="20" rx="3" fill="#FEF3C7" stroke="#E11D48" stroke-width="1.2"/>
+  <text x="1645.0" y="1094.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">PWM</text>
+  <circle cx="1615" cy="1090" r="3.8" fill="#E11D48" stroke="none" stroke-width="0"/>
+  <rect x="2111" y="1062.0" width="74" height="20" rx="3" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="2148.0" y="1076.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">V+ (Đỏ)</text>
+  <circle cx="2185" cy="1072" r="3.8" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <rect x="2111" y="1100.0" width="74" height="20" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="2148.0" y="1114.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">GND (Nâu)</text>
+  <circle cx="2185" cy="1110" r="3.8" fill="#0F172A" stroke="none" stroke-width="0"/>
+  <line x1="2185" y1="1072" x2="2240" y2="1072" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="2240" cy="1072" r="4.5" fill="#DC2626" stroke="none" stroke-width="0"/>
+  <line x1="2185" y1="1110" x2="2305" y2="1110" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="2305" cy="1110" r="4.5" fill="#0F172A" stroke="none" stroke-width="0"/>
+  <polyline points="1370,706 1490,706 1490,1090 1615,1090" fill="none" stroke="#E11D48" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="1540,1124 1568,1124 1568,1300 2240,1300 2240,1255" fill="none" stroke="#DC2626" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="2305,1255 2305,1386 1540,1386" fill="none" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="1370,958 1545,958 1545,286 1615,286" fill="none" stroke="#EA580C" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="1545" y1="590" x2="1615" y2="590" stroke="#EA580C" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="1545" cy="590" r="4.5" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <polyline points="1545,286 1545,118 755,118 755,205" fill="none" stroke="#EA580C" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="1545" cy="286" r="4.5" fill="#EA580C" stroke="none" stroke-width="0"/>
+  <text x="1175" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#EA580C" text-anchor="middle">3.3V LOGIC BUS (tải tổng &lt; 100mA: OLED + HX711 + 3× IR + 3× R 10kΩ)</text>
+  <polyline points="1370,916 1562,916 1562,382 1615,382" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="1562" y1="560" x2="1615" y2="560" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="1562" cy="560" r="4.5" fill="#475569" stroke="none" stroke-width="0"/>
+  <polyline points="1562,916 1562,1360 1540,1360" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="1562" cy="916" r="4.5" fill="#475569" stroke="none" stroke-width="0"/>
+  <rect x="44" y="1480" width="2311" height="160" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+  <text x="64" y="1508" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="start">CHÚ THÍCH MÀU DÂY &amp; QUY TẮC AN TOÀN BẮT BUỘC</text>
+  <line x1="64" y1="1530" x2="106" y2="1530" stroke="#DC2626" stroke-width="4.0" stroke-linecap="round"/>
+  <text x="118" y="1534" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">Đỏ đậm (20AWG): Nguồn 5V công suất (Adapter → F1 → SW_MAIN → Motor / 3× SG90 / D2→VIN)</text>
+  <line x1="64" y1="1558" x2="106" y2="1558" stroke="#EA580C" stroke-width="3.0" stroke-linecap="round"/>
+  <text x="118" y="1562" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">Cam đỏ (Dupont): Nguồn 3.3V logic từ ESP32 3V3 → HX711, OLED 0.96", 3× IR, 3× R 10kΩ pull-up</text>
+  <line x1="64" y1="1586" x2="106" y2="1586" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="118" y="1590" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">Đen dày (20AWG): Power GND (Adapter-, D4184 VIN-, 3× SG90 GND) đi thẳng về STAR GROUND</text>
+  <line x1="64" y1="1614" x2="106" y2="1614" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="118" y="1618" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">Xám đậm (Dupont): Logic GND (ESP32, HX711, OLED, 3× IR, 3× BTN, R4) đi nhánh riêng về STAR GROUND</text>
+  <rect x="1285" y="1496" width="1050" height="128" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <text x="1305" y="1520" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#92400E" text-anchor="start">KIỂM TRA TRƯỚC KHI CẤP ĐIỆN (PRE-POWER CHECKLIST):</text>
+  <text x="1305" y="1543" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#78350F" text-anchor="start">1. Rút J_VIN &amp; TẮT SW_MOTOR trước khi cắm Micro-USB nạp code vào ESP32 (tránh cấp ngược nguồn USB máy tính).</text>
+  <text x="1305" y="1564" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#78350F" text-anchor="start">2. Đo VOM nguồn 5V tại Domino trước khi cắm ESP32 (đạt 4.95–5.15V) và đo chân DO của 3 IR ở trạng thái nghỉ (~3.3V, KHÔNG quá 3.3V).</text>
+  <text x="1305" y="1585" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#78350F" text-anchor="start">3. Kiểm tra cực tính Diode D1 (vạch trắng → VOUT+/M+), D2 (vạch trắng → ESP32 VIN), cực +/- tụ hóa C1 (1000µF) &amp; C2 (470µF).</text>
+  <text x="1305" y="1606" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B91C1C" text-anchor="start">4. Khi chạy mạch thật với IR LM393 (active-LOW): đổi IR_ACTIVE_LEVELS trong src/main.cpp từ {HIGH,HIGH,HIGH} sang {LOW,LOW,LOW} &amp; hiệu chuẩn HX711.</text>
+  </g>
+</svg>

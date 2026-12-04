@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mô Hình Tổng Thể: Đế Fomex + Vị Trí Linh Kiện + Lỗ Hàn 50*70MM — ESP32_BuuKien MINI</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .fomex-part { transition: opacity 0.22s ease, filter 0.22s ease; }
+    .fomex-wire { transition: opacity 0.22s ease, stroke-width 0.22s ease; }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.75)); }
+      50% { filter: drop-shadow(0 0 9px rgba(56, 189, 248, 0.95)); }
+    }
+    .wire-active-glow {
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+  </style>
+<style>:root{--background:#0b1120;--foreground:#f8fafc;--card:#111827;--border:#334155;--muted-foreground:#94a3b8;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#1e293b;--secondary-foreground:#e2e8f0;--link:#60a5fa;}body{font-family:Segoe UI,Arial,sans-serif;}</style></head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-4 m-0">
+  <div class="max-w-[1600px] mx-auto space-y-3.5">
+
+    <!-- ==================== HEADER & 4 MASTER TABS ==================== -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight">
+          Mô Hình Tổng Thể Dự Án: Bố Trí Fomex 50×30cm • Vị Trí Linh Kiện • Sơ Đồ Lắp &amp; Lỗ Hàn 50*70MM
+        </h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          <b>Bấm vào bất kỳ LINH KIỆN nào hoặc bất kỳ SỢI DÂY nào trên Fomex</b> → Dây và linh kiện liên kết <b>phát sáng nhẹ</b>, bung <b>chú thích đầu–cuối</b>, phần còn lại tự <b>mờ nhẹ</b>!
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button id="tabMaster" onclick="switchTab('master')" class="px-3 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          1. Mô Hình Tổng Fomex + Lắp Mạch
+        </button>
+        <button id="tabBoard" onclick="switchTab('board')" class="px-3 py-2 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/50">
+          2. Soi 50 Lỗ Hàn 50*70MM (Lỗ Trống Mờ)
+        </button>
+        <button id="tabPct" onclick="switchTab('pct')" class="px-3 py-2 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+          3. Đấu 2 Cút PCT-223 &amp; Bảng Chân ESP32
+        </button>
+        <button id="tabCut" onclick="switchTab('cut')" class="px-3 py-2 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+          4. Bản Cắt Fomex #2 &amp; Trục 100mm
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: MASTER FOMEX 50x30cm LAYOUT + INTERACTIVE CLICK-TO-GLOW        -->
+    <!-- ===================================================================== -->
+    <div id="viewMaster" class="space-y-3">
+      <!-- Wire Layer Filter Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="masterFilterBar">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Lọc nhanh:</span>
+          <button data-mgrp="all" onclick="setMasterFilter('all')" class="mgrp-btn px-2.5 py-1.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Hiện tất cả (Mặc định)
+          </button>
+          <button data-mgrp="none" onclick="setMasterFilter('none')" class="mgrp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            Ẩn dây (Chỉ xem vị trí Fomex)
+          </button>
+          <button data-mgrp="pwr" onclick="setMasterFilter('pwr')" class="mgrp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            ① Nguồn 5V / 3.3V / PCT-223
+          </button>
+          <button data-mgrp="scale" onclick="setMasterFilter('scale')" class="mgrp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            ② Cân Loadcell + HX711 + OLED
+          </button>
+          <button data-mgrp="ir_sv" onclick="setMasterFilter('ir_sv')" class="mgrp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            ③ 3 Cảm biến IR + 3 Servo SG90
+          </button>
+          <button data-mgrp="mot" onclick="setMasterFilter('mot')" class="mgrp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            ④ Motor Xanh + Chờ D4184
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnClearSel" onclick="clearPartSelection()" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">
+            ✕ Bỏ chọn — Hiện sáng lại tất cả
+          </button>
+          <button onclick="switchTab('board')" class="text-xs font-bold text-emerald-500 underline shrink-0">
+            Mở phóng to 50 lỗ Testboard 50*70MM →
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Inspector Card (Updates live when clicking any part OR any wire!) -->
+      <div id="inspectorBox" class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 text-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div id="masterInfoText" class="leading-relaxed">
+          <b>👆 Bấm trực tiếp vào bất kỳ LINH KIỆN hoặc SỢI DÂY nào trên Fomex</b> (thử bấm nhanh: <button onclick="selectWire('w21')" class="underline text-purple-400 font-semibold">Dây DT Cân</button>, <button onclick="selectWire('w08')" class="underline text-orange-400 font-semibold">Dây 5V Servo</button>, <button onclick="selectPart('hx711')" class="underline text-emerald-400 font-semibold">HX711</button>, <button onclick="selectPart('sg2')" class="underline text-sky-400 font-semibold">SG90 #2</button>, <button onclick="selectPart('board')" class="underline text-green-400 font-semibold">Board 50*70MM</button>) để làm sáng và xem chú thích!
+        </div>
+        <div id="inspectorAction" class="shrink-0"></div>
+      </div>
+
+      <!-- Giant Top-View Master Fomex + Electronics + Wiring + Dynamic Callouts SVG -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 overflow-x-auto">
+        <svg id="masterSvg" viewBox="0 0 1600 945" class="w-full min-w-[1120px] h-auto select-none rounded-lg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fomexSurface" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#e2e8f0"/>
+            </linearGradient>
+            <linearGradient id="beltFabric" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#334155"/>
+              <stop offset="50%" stop-color="#475569"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.28"/>
+            </filter>
+            <!-- Soft luminous glow for active selected wires -->
+            <filter id="softWireGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <!-- Crisp shadow for floating callout badges -->
+            <filter id="badgeShadow" x="-8%" y="-8%" width="116%" height="122%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#020617" flood-opacity="0.55"/>
+            </filter>
+          </defs>
+
+          <!-- Click empty background to clear selection -->
+          <rect x="0" y="0" width="1600" height="945" rx="12" fill="#0b1120" onclick="clearPartSelection()"/>
+
+          <!-- Millimeter Rulers along Top (0..500mm) & Left (0..300mm) -->
+          <g fill="#94a3b8" stroke="#475569" font-size="12" font-family="monospace" pointer-events="none">
+            <line x1="210" y1="48" x2="1560" y2="48" stroke-width="1.5"/>
+            <line x1="210" y1="40" x2="210" y2="56"/><text x="210" y="34" stroke="none" fill="#fde047" font-weight="bold" text-anchor="middle">0mm</text>
+            <line x1="480" y1="42" x2="480" y2="54"/><text x="480" y="34" stroke="none" text-anchor="middle">100mm</text>
+            <line x1="750" y1="42" x2="750" y2="54"/><text x="750" y="34" stroke="none" text-anchor="middle">200mm</text>
+            <line x1="1020" y1="42" x2="1020" y2="54"/><text x="1020" y="34" stroke="none" text-anchor="middle">300mm</text>
+            <line x1="1290" y1="42" x2="1290" y2="54"/><text x="1290" y="34" stroke="none" text-anchor="middle">400mm</text>
+            <line x1="1560" y1="40" x2="1560" y2="56"/><text x="1560" y="34" stroke="none" fill="#fde047" font-weight="bold" text-anchor="middle">500mm (50cm)</text>
+            <text x="885" y="18" stroke="none" fill="#93c5fd" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle">TẤM ĐẾ TỔNG FOMEX SỐ #1 (GIỮ NGUYÊN TẤM 500 × 300 mm — BẤM VÀO LINH KIỆN BẤT KỲ ĐỂ SOI DÂY!)</text>
+
+            <line x1="192" y1="72" x2="192" y2="882" stroke-width="1.5"/>
+            <line x1="185" y1="72" x2="199" y2="72"/><text x="180" y="77" stroke="none" fill="#fde047" font-weight="bold" text-anchor="end">0</text>
+            <line x1="187" y1="342" x2="197" y2="342"/><text x="180" y="346" stroke="none" text-anchor="end">100</text>
+            <line x1="187" y1="612" x2="197" y2="612"/><text x="180" y="616" stroke="none" text-anchor="end">200</text>
+            <line x1="185" y1="882" x2="199" y2="882"/><text x="180" y="886" stroke="none" fill="#fde047" font-weight="bold" text-anchor="end">300mm</text>
+          </g>
+
+          <!-- ==================== MAIN WHITE FOMEX BASEBOARD #1 (Click background resets) ==================== -->
+          <rect x="210" y="72" width="1350" height="810" rx="8" fill="url(#fomexSurface)" stroke="#64748b" stroke-width="3" onclick="clearPartSelection()"/>
+          <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4" pointer-events="none">
+            <line x1="480" y1="72" x2="480" y2="882"/><line x1="750" y1="72" x2="750" y2="882"/>
+            <line x1="1020" y1="72" x2="1020" y2="882"/><line x1="1290" y1="72" x2="1290" y2="882"/>
+            <line x1="210" y1="342" x2="1560" y2="342"/><line x1="210" y1="612" x2="1560" y2="612"/>
+          </g>
+
+          <!-- ==================== INDIVIDUAL CLICKABLE COMPONENTS ==================== -->
+
+          <!-- 1. ADAPTER 5V-5A -->
+          <g class="fomex-part cursor-pointer" data-part="adapter" onclick="event.stopPropagation(); selectPart('adapter')" filter="url(#sh)">
+            <rect x="16" y="102" width="148" height="106" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <circle cx="34" cy="122" r="5" fill="#22c55e"/>
+            <text x="46" y="126" fill="#f8fafc" font-size="12.5" font-weight="bold">ADAPTER 5V-5A</text>
+            <text x="90" y="147" fill="#94a3b8" font-size="11.5" text-anchor="middle">ATS036T-W050U</text>
+            <text x="90" y="168" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">Lõi (+) | Vỏ (-)</text>
+            <text x="90" y="192" fill="#cbd5e1" font-size="11" text-anchor="middle">(Đặt dưới bàn bên trái)</text>
+          </g>
+
+          <!-- 2. RED SWITCH KCD1 -->
+          <g class="fomex-part cursor-pointer" data-part="switch" onclick="event.stopPropagation(); selectPart('switch')" filter="url(#sh)">
+            <rect x="234" y="96" width="76" height="58" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <rect x="244" y="104" width="56" height="30" rx="4" fill="#dc2626" stroke="#fca5a5"/>
+            <text x="272" y="124" fill="#ffffff" font-size="11.5" font-weight="bold" text-anchor="middle">SW ĐỎ</text>
+            <text x="272" y="148" fill="#cbd5e1" font-size="10.5" text-anchor="middle">15×20mm</text>
+          </g>
+
+          <!-- 3A. PCT-223 #1 (+5V) -->
+          <g class="fomex-part cursor-pointer" data-part="pct1" onclick="event.stopPropagation(); selectPart('pct1')" filter="url(#sh)">
+            <rect x="334" y="106" width="92" height="126" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+            <rect x="342" y="114" width="20" height="34" rx="3" fill="#f97316"/><rect x="370" y="114" width="20" height="34" rx="3" fill="#f97316"/><rect x="398" y="114" width="20" height="34" rx="3" fill="#f97316"/>
+            <rect x="338" y="152" width="84" height="30" rx="3" fill="#7c2d12"/>
+            <text x="380" y="171" fill="#fed7aa" font-size="11" font-weight="bold" text-anchor="middle">PCT #1 (+5V)</text>
+            <rect x="342" y="186" width="20" height="34" rx="3" fill="#f97316"/><rect x="370" y="186" width="20" height="34" rx="3" fill="#f97316"/><rect x="398" y="186" width="20" height="34" rx="3" fill="#fbbf24"/>
+          </g>
+
+          <!-- 3B. PCT-223 #2 (GND) -->
+          <g class="fomex-part cursor-pointer" data-part="pct2" onclick="event.stopPropagation(); selectPart('pct2')" filter="url(#sh)">
+            <rect x="442" y="106" width="92" height="126" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+            <rect x="450" y="114" width="20" height="34" rx="3" fill="#f97316"/><rect x="478" y="114" width="20" height="34" rx="3" fill="#f97316"/><rect x="506" y="114" width="20" height="34" rx="3" fill="#f97316"/>
+            <rect x="446" y="152" width="84" height="30" rx="3" fill="#0f172a"/>
+            <text x="488" y="171" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">PCT #2 (GND)</text>
+            <rect x="450" y="186" width="20" height="34" rx="3" fill="#f97316"/><rect x="478" y="186" width="20" height="34" rx="3" fill="#f97316"/><rect x="506" y="186" width="20" height="34" rx="3" fill="#fbbf24"/>
+          </g>
+
+          <!-- 4. HX711 MODULE -->
+          <g class="fomex-part cursor-pointer" data-part="hx711" onclick="event.stopPropagation(); selectPart('hx711')" filter="url(#sh)">
+            <rect x="556" y="158" width="112" height="68" rx="6" fill="#15803d" stroke="#4ade80" stroke-width="2"/>
+            <rect x="592" y="178" width="40" height="24" rx="2" fill="#090f1d"/>
+            <text x="612" y="194" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">HX711</text>
+            <text x="612" y="172" fill="#dcfce7" font-size="10.5" font-weight="bold" text-anchor="middle">Đặt gần Bàn Cân</text>
+            <text x="612" y="218" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">E+ E- A- A+ | DT SCK</text>
+          </g>
+
+          <!-- 5. REAL-HOLE 50*70MM TESTBOARD (Single click highlights connections; button/double-click zooms Tab 2!) -->
+          <g class="fomex-part cursor-pointer" data-part="board" onclick="event.stopPropagation(); selectPart('board')" ondblclick="switchTab('board')" filter="url(#sh)">
+            <rect x="695" y="88" width="152" height="204" rx="8" fill="#0f4c28" stroke="#16a34a" stroke-width="2.5"/>
+            <text x="771" y="103" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">BOARD HÀN 50*70MM</text>
+            <g id="miniBoardHoles"></g>
+            <rect x="703" y="271" width="136" height="17" rx="4" fill="#064e3b"/>
+            <text x="771" y="283" fill="#6ee7b7" font-size="10.2" font-weight="bold" text-anchor="middle">Bấm soi dây / Đúp mở lỗ</text>
+          </g>
+
+          <!-- 6. ESP32 30P -->
+          <g class="fomex-part cursor-pointer" data-part="esp32" onclick="event.stopPropagation(); selectPart('esp32')" filter="url(#sh)">
+            <rect x="888" y="106" width="112" height="182" rx="8" fill="#111827" stroke="#475569" stroke-width="2"/>
+            <rect x="926" y="98" width="36" height="14" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+            <text x="944" y="94" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">USB (COM7)</text>
+            <rect x="910" y="204" width="68" height="58" rx="4" fill="#cbd5e1" stroke="#64748b"/>
+            <text x="944" y="230" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">ESP32</text>
+            <text x="944" y="246" fill="#334155" font-size="10.5" font-weight="bold" text-anchor="middle">30 CHÂN</text>
+            <rect x="893" y="118" width="7" height="156" rx="2" fill="#facc15"/>
+            <rect x="988" y="118" width="7" height="156" rx="2" fill="#facc15"/>
+            <text x="944" y="148" fill="#93c5fd" font-size="10.5" font-weight="bold" text-anchor="middle">Cắm Dupont</text>
+            <text x="944" y="164" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">Trái: VIN..EN</text>
+            <text x="944" y="180" fill="#86efac" font-size="10.5" font-weight="bold" text-anchor="middle">Phải: 3V3..D23</text>
+          </g>
+
+          <!-- 7. OLED 0.96" I2C -->
+          <g class="fomex-part cursor-pointer" data-part="oled" onclick="event.stopPropagation(); selectPart('oled')" filter="url(#sh)">
+            <rect x="1032" y="112" width="136" height="96" rx="8" fill="#1e40af" stroke="#60a5fa" stroke-width="2"/>
+            <rect x="1044" y="132" width="112" height="62" rx="3" fill="#020617"/>
+            <text x="1100" y="151" fill="#fde047" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">MINI SORTER</text>
+            <text x="1100" y="168" fill="#38bdf8" font-family="monospace" font-size="10.5" text-anchor="middle">W: 0.150 kg</text>
+            <text x="1100" y="184" fill="#4ade80" font-family="monospace" font-size="10.5" text-anchor="middle">BIN 2 NORMAL</text>
+            <text x="1100" y="126" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">OLED 0.96" (0x3C)</text>
+            <text x="1100" y="224" fill="#1e3a8a" font-size="11.5" font-weight="bold" text-anchor="middle">Giá Fomex nghiêng 45°</text>
+          </g>
+
+          <!-- 8A. MOTOR XANH 1:90 + COUPLER -->
+          <g class="fomex-part cursor-pointer" data-part="motor" onclick="event.stopPropagation(); selectPart('motor')" filter="url(#sh)">
+            <rect x="1265" y="114" width="60" height="108" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+            <rect x="1268" y="182" width="54" height="44" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>
+            <text x="1295" y="146" fill="#ffffff" font-size="11.5" font-weight="bold" text-anchor="middle">MOTOR</text>
+            <text x="1295" y="162" fill="#bfdbfe" font-size="11" font-weight="bold" text-anchor="middle">XANH 1:90</text>
+            <circle cx="1295" cy="102" r="9.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+            <text x="1295" y="106" fill="#0f172a" font-size="9.2" font-weight="bold" text-anchor="middle">104</text>
+            <text x="1212" y="104" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="end">FR207(vạch→M+) →</text>
+            <rect x="1277" y="228" width="36" height="42" rx="5" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+            <text x="1295" y="253" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">Khớp</text>
+          </g>
+
+          <!-- 8B. MOSFET D4184 -->
+          <g class="fomex-part cursor-pointer" data-part="d4184" onclick="event.stopPropagation(); selectPart('d4184')" filter="url(#sh)">
+            <rect x="1366" y="116" width="128" height="104" rx="8" fill="#1e3a8a" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,3"/>
+            <rect x="1374" y="122" width="112" height="20" rx="4" fill="#f59e0b"/>
+            <text x="1430" y="136" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">ĐỢI SHIP: D4184</text>
+            <text x="1430" y="162" fill="#dbeafe" font-size="11.5" font-weight="bold" text-anchor="middle">MOSFET D4184</text>
+            <rect x="1376" y="174" width="50" height="20" rx="3" fill="#16a34a"/><text x="1401" y="188" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">VIN±</text>
+            <rect x="1434" y="174" width="50" height="20" rx="3" fill="#16a34a"/><text x="1459" y="188" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">OUT±</text>
+            <text x="1430" y="212" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">TRIG(D13) | GND</text>
+          </g>
+
+          <!-- 9. WEIGHING SCALE FOMEX + LOAD CELL 5kg -->
+          <g class="fomex-part cursor-pointer" data-part="scale" onclick="event.stopPropagation(); selectPart('scale')" filter="url(#sh)">
+            <rect x="236" y="382" width="212" height="182" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2" stroke-dasharray="6,3"/>
+            <text x="256" y="472" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle" transform="rotate(-90 256 472)">Đế cân 105×65mm</text>
+            <rect x="252" y="454" width="188" height="36" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <rect x="278" y="385" width="175" height="175" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <rect x="305" y="412" width="121" height="121" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="365" y="458" fill="#7c2d12" font-size="13" font-weight="bold" text-anchor="middle">BÀN CÂN FOMEX</text>
+            <text x="365" y="477" fill="#9a3412" font-size="12" font-weight="bold" text-anchor="middle">65 × 65 mm</text>
+            <text x="365" y="496" fill="#b45309" font-size="11" text-anchor="middle">(Loadcell 5kg ở dưới)</text>
+            <text x="365" y="516" fill="#c2410c" font-size="11" font-weight="bold" text-anchor="middle">Ổn định 1s → Gạt!</text>
+          </g>
+
+          <!-- 10. SG90 #1 FEEDER -->
+          <g class="fomex-part cursor-pointer" data-part="feeder" onclick="event.stopPropagation(); selectPart('feeder')" filter="url(#sh)">
+            <rect x="314" y="302" width="104" height="64" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+            <rect x="328" y="312" width="76" height="38" rx="5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.8"/>
+            <text x="366" y="330" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">SG90 #1</text>
+            <text x="366" y="344" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">FEEDER (D18)</text>
+            <rect x="358" y="350" width="16" height="44" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+          </g>
+
+          <!-- 4mm Air Gap marker -->
+          <g pointer-events="none">
+            <rect x="453" y="376" width="11" height="194" fill="#fee2e2" opacity="0.7"/>
+            <line x1="458.5" y1="368" x2="458.5" y2="584" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="458" y="602" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">Khe hở 4mm (Cách ly rung!)</text>
+          </g>
+
+          <!-- 11. CONVEYOR FRAME + BELT -->
+          <g class="fomex-part cursor-pointer" data-part="conveyor" onclick="event.stopPropagation(); selectPart('conveyor')" filter="url(#sh)">
+            <rect x="464" y="369" width="891" height="14" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>
+            <rect x="464" y="563" width="891" height="14" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>
+            <rect x="626" y="563" width="202" height="14" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+            <rect x="910" y="563" width="202" height="14" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+
+            <rect x="492" y="356" width="62" height="13" fill="#fde047" stroke="#b45309"/>
+            <rect x="492" y="577" width="62" height="13" fill="#fde047" stroke="#b45309"/>
+            <line x1="523" y1="352" x2="523" y2="594" stroke="#94a3b8" stroke-width="8"/>
+            <rect x="496" y="390" width="54" height="166" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+
+            <rect x="1264" y="356" width="62" height="13" fill="#fde047" stroke="#b45309"/>
+            <rect x="1264" y="577" width="62" height="13" fill="#fde047" stroke="#b45309"/>
+            <line x1="1295" y1="268" x2="1295" y2="594" stroke="#cbd5e1" stroke-width="9"/>
+            <rect x="1268" y="390" width="54" height="166" rx="8" fill="#334155" stroke="#0284c7" stroke-width="2"/>
+
+            <rect x="506" y="392" width="808" height="162" rx="6" fill="url(#beltFabric)" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M580,473 L1230,473" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10,8"/>
+            <text x="905" y="456" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">BĂNG CHUYỀN FOMEX DÀI 330mm × LỌT LÒNG 67mm</text>
+            <text x="905" y="494" fill="#fde047" font-size="12.5" font-weight="bold" text-anchor="middle">Dây vải áo cũ rộng 60mm bọc băng keo trong  •  2 Con lăn chai nhựa dài 62mm  ➔</text>
+          </g>
+
+          <!-- 12A. IR_BIN1 -->
+          <g class="fomex-part cursor-pointer" data-part="ir1" onclick="event.stopPropagation(); selectPart('ir1')" filter="url(#sh)">
+            <rect x="652" y="314" width="54" height="52" rx="5" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.8"/>
+            <text x="679" y="338" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">IR_BIN1</text>
+            <text x="679" y="354" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">(D34)</text>
+          </g>
+
+          <!-- 12B. SG90 #2 LIGHT -->
+          <g class="fomex-part cursor-pointer" data-part="sg2" onclick="event.stopPropagation(); selectPart('sg2')" filter="url(#sh)">
+            <rect x="714" y="304" width="88" height="62" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+            <rect x="724" y="314" width="68" height="38" rx="4" fill="#2563eb"/>
+            <text x="758" y="331" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">SG90 #2</text>
+            <text x="758" y="346" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">LIGHT(RX2)</text>
+          </g>
+
+          <!-- 13A. IR_BIN2 -->
+          <g class="fomex-part cursor-pointer" data-part="ir2" onclick="event.stopPropagation(); selectPart('ir2')" filter="url(#sh)">
+            <rect x="936" y="314" width="54" height="52" rx="5" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.8"/>
+            <text x="963" y="338" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">IR_BIN2</text>
+            <text x="963" y="354" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">(D35)</text>
+          </g>
+
+          <!-- 13B. SG90 #3 NORMAL -->
+          <g class="fomex-part cursor-pointer" data-part="sg3" onclick="event.stopPropagation(); selectPart('sg3')" filter="url(#sh)">
+            <rect x="998" y="304" width="88" height="62" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+            <rect x="1008" y="314" width="68" height="38" rx="4" fill="#2563eb"/>
+            <text x="1042" y="331" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">SG90 #3</text>
+            <text x="1042" y="346" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">NORM(TX2)</text>
+          </g>
+
+          <!-- 14. IR_BIN3 -->
+          <g class="fomex-part cursor-pointer" data-part="ir3" onclick="event.stopPropagation(); selectPart('ir3')" filter="url(#sh)">
+            <rect x="1194" y="314" width="58" height="52" rx="5" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+            <text x="1223" y="338" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">IR_BIN3</text>
+            <text x="1223" y="354" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">(VP)</text>
+          </g>
+
+          <!-- 15A. CHUTE 1 (LIGHT) -->
+          <g class="fomex-part cursor-pointer" data-part="chute1" onclick="event.stopPropagation(); selectPart('chute1')" filter="url(#sh)">
+            <rect x="626" y="577" width="202" height="278" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2"/>
+            <rect x="626" y="577" width="14" height="245" fill="#fda4af"/><rect x="814" y="577" width="14" height="245" fill="#fda4af"/>
+            <text x="727" y="696" fill="#9f1239" font-size="15" font-weight="bold" text-anchor="middle">MÁNG 1 — LIGHT</text>
+            <text x="727" y="718" fill="#be123c" font-size="12.5" font-weight="bold" text-anchor="middle">(0.03 – 0.10 kg)</text>
+            <text x="727" y="740" fill="#881337" font-size="11.5" text-anchor="middle">Fomex 75×103mm (dốc 15°)</text>
+          </g>
+
+          <!-- 15B. CHUTE 2 (NORMAL) -->
+          <g class="fomex-part cursor-pointer" data-part="chute2" onclick="event.stopPropagation(); selectPart('chute2')" filter="url(#sh)">
+            <rect x="910" y="577" width="202" height="278" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2"/>
+            <rect x="910" y="577" width="14" height="245" fill="#fda4af"/><rect x="1098" y="577" width="14" height="245" fill="#fda4af"/>
+            <text x="1011" y="696" fill="#9f1239" font-size="15" font-weight="bold" text-anchor="middle">MÁNG 2 — NORMAL</text>
+            <text x="1011" y="718" fill="#be123c" font-size="12.5" font-weight="bold" text-anchor="middle">(0.11 – 0.20 kg)</text>
+            <text x="1011" y="740" fill="#881337" font-size="11.5" text-anchor="middle">Fomex 75×103mm (dốc 15°)</text>
+          </g>
+
+          <!-- 15C. CHUTE 3 (OVERLOAD) -->
+          <g class="fomex-part cursor-pointer" data-part="chute3" onclick="event.stopPropagation(); selectPart('chute3')" filter="url(#sh)">
+            <rect x="1355" y="372" width="192" height="202" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2"/>
+            <rect x="1355" y="372" width="180" height="14" fill="#fda4af"/><rect x="1355" y="560" width="180" height="14" fill="#fda4af"/>
+            <text x="1451" y="462" fill="#9f1239" font-size="14.5" font-weight="bold" text-anchor="middle">MÁNG 3</text>
+            <text x="1451" y="484" fill="#be123c" font-size="13" font-weight="bold" text-anchor="middle">OVERLOAD</text>
+            <text x="1451" y="505" fill="#be123c" font-size="12" font-weight="bold" text-anchor="middle">(0.21 – 0.30 kg)</text>
+            <text x="1451" y="526" fill="#881337" font-size="11" text-anchor="middle">Rơi tự do cuối băng</text>
+          </g>
+
+          <!-- Summary Card on Front-Left Fomex (dimmed when inspecting a part so callouts pop!) -->
+          <g id="summaryNoteCard" class="fomex-part" data-part="__note" pointer-events="none">
+            <rect x="236" y="636" width="356" height="218" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+            <text x="254" y="662" fill="#0f172a" font-size="13" font-weight="bold">MẸO TƯƠNG TÁC TRÊN MÔ HÌNH FOMEX:</text>
+            <text x="254" y="686" fill="#334155" font-size="11.8">• Bấm vào bất kỳ linh kiện nào để làm sáng riêng dây nối!</text>
+            <text x="254" y="708" fill="#334155" font-size="11.8">• Bàn cân (65×65mm) cách đầu băng chuyền khe 4mm.</text>
+            <text x="254" y="730" fill="#334155" font-size="11.8">• SG90 #1 (FEEDER) gắn trên Đế Tổng (tách rời mặt cân).</text>
+            <text x="254" y="752" fill="#334155" font-size="11.8">• Motor Xanh 1:90 gắn thẳng trục phải kéo mặt băng căng.</text>
+            <text x="254" y="774" fill="#334155" font-size="11.8">• 3 Nút nhấn (PLUS/SET/MINUS) hàn trên Board 50*70MM.</text>
+            <text x="254" y="798" fill="#15803d" font-size="11.8" font-weight="bold">• Nháy đúp vào Board 50*70MM để mở phóng to 50 lỗ hàn!</text>
+            <text x="254" y="822" fill="#b91c1c" font-size="11.5" font-weight="bold">• Bấm nền trắng Fomex để hiện sáng trở lại toàn bộ!</text>
+          </g>
+
+          <!-- ==================== TAGGED WIRES (Each wire has data-wire ID + auto-generated wide click hit-corridor!) ==================== -->
+          <g id="wireVisualLayer" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+            <!-- Power & PCT-223 -->
+            <path class="fomex-wire" data-wire="w01" data-mgrp="pwr" data-basew="4.5" data-owners="adapter,switch" d="M164,132 L234,132" stroke="#ef4444" stroke-width="4.5"/>
+            <path class="fomex-wire" data-wire="w02" data-mgrp="pwr" data-basew="4.5" data-owners="switch,pct1" d="M310,120 L352,120" stroke="#f97316" stroke-width="4.5"/>
+            <path class="fomex-wire" data-wire="w03" data-mgrp="pwr" data-basew="3.5" data-owners="pct1" d="M354,106 C354,86 380,86 380,106" stroke="#ef4444" stroke-width="3.5"/>
+            <path class="fomex-wire" data-wire="w04" data-mgrp="pwr" data-basew="3.5" data-owners="pct1" d="M382,106 C382,86 408,86 408,106" stroke="#ef4444" stroke-width="3.5"/>
+
+            <path class="fomex-wire" data-wire="w05" data-mgrp="pwr" data-basew="4.5" data-owners="adapter,pct2" d="M164,162 L222,162 L222,90 L460,90 L460,106" stroke="#475569" stroke-width="4.5"/>
+            <path class="fomex-wire" data-wire="w06" data-mgrp="pwr" data-basew="3.5" data-owners="pct2" d="M462,106 C462,86 488,86 488,106" stroke="#64748b" stroke-width="3.5"/>
+            <path class="fomex-wire" data-wire="w07" data-mgrp="pwr" data-basew="3.5" data-owners="pct2" d="M490,106 C490,86 516,86 516,106" stroke="#64748b" stroke-width="3.5"/>
+
+            <path class="fomex-wire" data-wire="w08" data-mgrp="pwr" data-basew="4" data-owners="pct1,board,feeder,sg2,sg3" d="M352,232 L352,276 L695,276" stroke="#f97316" stroke-width="4"/>
+            <path class="fomex-wire" data-wire="w09" data-mgrp="pwr" data-basew="3.5" data-owners="pct1,board,esp32" d="M380,232 L380,264 L695,264" stroke="#ef4444" stroke-width="3.5"/>
+            <path class="fomex-wire" data-wire="w10" data-mgrp="pwr" data-basew="4" data-owners="pct2,board,feeder,sg2,sg3" d="M460,232 L460,284 L695,284" stroke="#475569" stroke-width="4"/>
+            <path class="fomex-wire" data-wire="w11" data-mgrp="pwr" data-basew="3.5" data-owners="pct2,board,esp32" d="M488,232 L488,118 L695,118" stroke="#64748b" stroke-width="3.5"/>
+
+            <path class="fomex-wire" data-wire="w12" data-mgrp="pwr" data-basew="3.5" data-owners="board,esp32" d="M847,232 L888,232" stroke="#ef4444" stroke-width="3.5"/>
+            <path class="fomex-wire" data-wire="w13" data-mgrp="pwr" data-basew="3.2" data-owners="board,esp32" d="M847,118 L888,118" stroke="#475569" stroke-width="3.2"/>
+            <path class="fomex-wire" data-wire="w14" data-mgrp="pwr" data-basew="3.2" data-owners="board,esp32,oled" d="M847,108 L1012,108 L1012,262 L1000,262" stroke="#dc2626" stroke-width="3.2"/>
+
+            <!-- Scale + HX711 + OLED -->
+            <path class="fomex-wire" data-wire="w15" data-mgrp="scale" data-basew="2.6" data-owners="scale,hx711" d="M440,462 L448,462 L448,178 L556,178" stroke="#ef4444" stroke-width="2.6"/>
+            <path class="fomex-wire" data-wire="w16" data-mgrp="scale" data-basew="2.6" data-owners="scale,hx711" d="M440,468 L451,468 L451,186 L556,186" stroke="#0f172a" stroke-width="2.6"/>
+            <path class="fomex-wire" data-wire="w17" data-mgrp="scale" data-basew="2.6" data-owners="scale,hx711" d="M440,474 L454,474 L454,194 L556,194" stroke="#94a3b8" stroke-width="2.6"/>
+            <path class="fomex-wire" data-wire="w18" data-mgrp="scale" data-basew="2.6" data-owners="scale,hx711" d="M440,480 L457,480 L457,202 L556,202" stroke="#16a34a" stroke-width="2.6"/>
+
+            <path class="fomex-wire" data-wire="w19" data-mgrp="scale" data-basew="2.6" data-owners="hx711,board" d="M668,176 L695,176" stroke="#ef4444" stroke-width="2.6"/>
+            <path class="fomex-wire" data-wire="w20" data-mgrp="scale" data-basew="2.8" data-owners="hx711,esp32" d="M668,190 L682,190 L682,78 L1018,78 L1018,128 L1000,128" stroke="#db2777" stroke-width="2.8"/>
+            <path class="fomex-wire" data-wire="w21" data-mgrp="scale" data-basew="2.8" data-owners="hx711,esp32" d="M668,202 L686,202 L686,82 L1024,82 L1024,172 L1000,172" stroke="#7c3aed" stroke-width="2.8"/>
+
+            <path class="fomex-wire" data-wire="w22" data-mgrp="scale" data-basew="2.8" data-owners="oled,esp32" d="M1032,144 L1000,144" stroke="#eab308" stroke-width="2.8"/>
+            <path class="fomex-wire" data-wire="w23" data-mgrp="scale" data-basew="2.8" data-owners="oled,esp32" d="M1032,158 L1000,158" stroke="#2563eb" stroke-width="2.8"/>
+            <path class="fomex-wire" data-wire="w24" data-mgrp="scale" data-basew="2.4" data-owners="oled,board" d="M1032,126 L1012,126 L1012,108 L847,108" stroke="#ef4444" stroke-width="2.4"/>
+
+            <!-- 3x IR Sensors -->
+            <path class="fomex-wire" data-wire="w25" data-mgrp="ir_sv" data-basew="2.8" data-owners="ir1,board" d="M679,314 L679,296 L728,296 L728,288" stroke="#0891b2" stroke-width="2.8"/>
+            <path class="fomex-wire" data-wire="w26" data-mgrp="ir_sv" data-basew="2.8" data-owners="ir1,board,esp32" d="M847,148 L888,148" stroke="#0891b2" stroke-width="2.8"/>
+
+            <path class="fomex-wire" data-wire="w27" data-mgrp="ir_sv" data-basew="2.8" data-owners="ir2,board" d="M963,314 L963,296 L770,296 L770,288" stroke="#0284c7" stroke-width="2.8"/>
+            <path class="fomex-wire" data-wire="w28" data-mgrp="ir_sv" data-basew="2.8" data-owners="ir2,board,esp32" d="M847,158 L888,158" stroke="#0284c7" stroke-width="2.8"/>
+
+            <path class="fomex-wire" data-wire="w29" data-mgrp="ir_sv" data-basew="2.8" data-owners="ir3,board" d="M1223,314 L1223,296 L812,296 L812,288" stroke="#4f46e5" stroke-width="2.8"/>
+            <path class="fomex-wire" data-wire="w30" data-mgrp="ir_sv" data-basew="2.8" data-owners="ir3,board,esp32" d="M847,132 L888,132" stroke="#4f46e5" stroke-width="2.8"/>
+
+            <!-- 3x SG90 Servos -->
+            <path class="fomex-wire" data-wire="w31" data-mgrp="ir_sv" data-basew="2.8" data-owners="feeder,board" d="M366,302 L366,292 L795,292 L795,288" stroke="#ea580c" stroke-width="2.8"/>
+            <path class="fomex-wire" data-wire="w32" data-mgrp="ir_sv" data-basew="2.8" data-owners="feeder,esp32" d="M382,302 L382,300 L1008,300 L1008,180 L1000,180" stroke="#d97706" stroke-width="2.8"/>
+
+            <path class="fomex-wire" data-wire="w33" data-mgrp="ir_sv" data-basew="2.8" data-owners="sg2,board" d="M758,304 L758,288" stroke="#ea580c" stroke-width="2.8"/>
+            <path class="fomex-wire" data-wire="w34" data-mgrp="ir_sv" data-basew="2.8" data-owners="sg2,esp32" d="M776,304 L776,300 L1008,300 L1008,208 L1000,208" stroke="#0d9488" stroke-width="2.8"/>
+
+            <path class="fomex-wire" data-wire="w35" data-mgrp="ir_sv" data-basew="2.8" data-owners="sg3,board" d="M1042,304 L1042,292 L832,292 L832,288" stroke="#ea580c" stroke-width="2.8"/>
+            <path class="fomex-wire" data-wire="w36" data-mgrp="ir_sv" data-basew="2.8" data-owners="sg3,esp32" d="M1056,304 L1056,196 L1000,196" stroke="#e11d48" stroke-width="2.8"/>
+
+            <!-- Motor + D4184 -->
+            <path class="fomex-wire" data-wire="w37" data-mgrp="mot" data-basew="3" data-owners="esp32,board,d4184,motor" d="M888,218 L847,218" stroke="#2563eb" stroke-width="3"/>
+            <path class="fomex-wire" data-wire="w38" data-mgrp="mot" data-basew="2.8" data-owners="board,d4184,motor" d="M847,224 L868,224 L868,78 L1430,78 L1430,116" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="6,4"/>
+            <path class="fomex-wire" data-wire="w39" data-mgrp="mot" data-basew="3" data-owners="pct1,d4184" d="M408,232 L408,248 L1392,248 L1392,220" stroke="#f97316" stroke-width="3" stroke-dasharray="6,4"/>
+            <path class="fomex-wire" data-wire="w40" data-mgrp="mot" data-basew="3" data-owners="pct2,d4184" d="M516,232 L516,256 L1408,256 L1408,220" stroke="#475569" stroke-width="3" stroke-dasharray="6,4"/>
+            <path class="fomex-wire" data-wire="w41" data-mgrp="mot" data-basew="3" data-owners="d4184,motor" d="M1459,220 L1459,236 L1338,236 L1338,142 L1325,142" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/>
+          </g>
+
+          <!-- Transparent 14px-wide clickable hit corridors over every wire -->
+          <g id="wireHitLayer" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+
+          <!-- ==================== DYNAMIC FLOATING CALLOUT PILLS LAYER ==================== -->
+          <g id="calloutLayer" pointer-events="none"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: GIANT 50*70MM REAL-HOLE TESTBOARD (UNUSED HOLES DIMMED!)       -->
+    <!-- ===================================================================== -->
+    <div id="viewBoard" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnTopSide" onclick="setSide('top')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">
+              Mặt Trên — Xỏ Chân Linh Kiện (Cột A → R)
+            </button>
+            <button id="btnBotSide" onclick="setSide('bottom')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              Lật Úp Mặt Dưới — Hàn Thiếc (Đảo Gương R ← A)
+            </button>
+          </div>
+          <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+            <input id="chkShowComp" type="checkbox" checked onchange="renderBoard()" class="accent-emerald-500 w-4 h-4" />
+            <span>Hiện bóng mờ thân linh kiện trên lỗ</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Lọc từng bước hàn:</span>
+          <button data-step="all" onclick="setStep('all')" class="stp-btn px-2.5 py-1.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Hiện đủ 50 lỗ dùng</button>
+          <button data-step="s1" onclick="setStep('s1')" class="stp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Bước 1: 4 Điện trở 10kΩ</button>
+          <button data-step="s2" onclick="setStep('s2')" class="stp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Bước 2: Diode 1N5819 + 4 Tụ</button>
+          <button data-step="s3" onclick="setStep('s3')" class="stp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Bước 3: 3 Nút nhấn 2 chân</button>
+          <button data-step="s4" onclick="setStep('s4')" class="stp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Bước 4: 4 Dây nguồn Cút PCT</button>
+          <button data-step="s5" onclick="setStep('s5')" class="stp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Bước 5: Dây ra ESP32, IR, Servo</button>
+        </div>
+      </div>
+
+      <div id="stepBanner" class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-xs leading-relaxed"></div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+        <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 sm:p-3 overflow-x-auto">
+          <svg id="pcbSvg" viewBox="0 0 980 1175" class="w-full min-w-[720px] h-auto select-none rounded-lg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="xl:col-span-4 space-y-3">
+          <div class="bg-[var(--card)] border-2 border-emerald-500/60 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-500">Soi Từng Lỗ (Bấm Vào Lỗ)</span>
+              <span id="selBadge" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400">Sẵn sàng</span>
+            </div>
+            <div id="selTitle" class="text-base font-bold">Bấm hoặc rê chuột vào bất kỳ lỗ sáng nào</div>
+            <div id="selDetail" class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+              382 lỗ mờ nhạt là lỗ trống không dùng — bạn chỉ cần đếm ô và cắm đúng vào 50 lỗ phát sáng!
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5 text-xs leading-relaxed">
+            <div class="font-bold text-sm">Tóm tắt tọa độ trên tấm 50*70MM:</div>
+            <div><b class="text-red-400">• Hàng 01 (B01 → Q01 = Thanh 3.3V):</b> <span class="font-mono">B01</span>(3V3), <span class="font-mono">C01</span>(IR1+), <span class="font-mono">D01</span>(R1), <span class="font-mono">H01</span>(IR2+), <span class="font-mono">I01</span>(R2), <span class="font-mono">M01</span>(IR3+), <span class="font-mono">N01</span>(R3), <span class="font-mono">P01</span>(OLED+), <span class="font-mono">Q01</span>(HX+).</div>
+            <div><b class="text-slate-300">• Hàng 02 (A02 → R02 = Thanh GND Logic):</b> <span class="font-mono">A02</span>(ESP G), <span class="font-mono">B02</span>(PCT#2), <span class="font-mono">C02</span>(IR1-), <span class="font-mono">H02</span>(IR2-), <span class="font-mono">K02</span>(R4), <span class="font-mono">L02</span>(D4184-), <span class="font-mono">M02</span>(IR3-), <span class="font-mono">P02</span>(OLED-), <span class="font-mono">Q02</span>(HX-), <span class="font-mono">R02</span>(Cầu G).</div>
+            <div><b class="text-cyan-400">• Hàng 05 &amp; 07 (4 cụm 3 lỗ cách nhau 2 lỗ mờ):</b> IR1(<span class="font-mono">C05–E05</span>), IR2(<span class="font-mono">H05–J05</span>), IR3(<span class="font-mono">M05–O05</span>), Motor(<span class="font-mono">J07–L07</span>).</div>
+            <div><b class="text-purple-400">• Hàng 10–12 (3 Nút nhấn):</b> PLUS(<span class="font-mono">C11–E11</span>, dây <span class="font-mono">C10</span>→D32), SET(<span class="font-mono">I11–K11</span>, dây <span class="font-mono">I10</span>→D14), MINUS(<span class="font-mono">N11–P11</span>, dây <span class="font-mono">N10</span>→D33).</div>
+            <div><b class="text-orange-400">• Hàng 16–18 (VIN) &amp; Hàng 21–23 (3 Servo):</b> <span class="font-mono">B16–C16</span>(PCT#1), <span class="font-mono">E16–F16</span>(J_VIN), <span class="font-mono">J16–P16</span>(Vạch bạc 1N5819 → C2+ → VIN). Hàng 21(<span class="font-mono">B21→P21</span> = 5V_SERVO), Hàng 23(<span class="font-mono">B23→P23</span> = GND_SERVO).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: PCT-223 CLOSE-UP + ESP32 30P COMPLETE WIRING TABLE             -->
+    <!-- ===================================================================== -->
+    <div id="viewPct" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="text-sm font-bold">Cách Cắm 2 Cục Cút Nối Xám PCT-223 (6 Cần Gạt Cam, 3 Rãnh Dọc L – ⏚ – N):</div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 920 460" class="w-full min-w-[640px] max-w-[900px] mx-auto h-auto rounded-lg" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="920" height="460" rx="12" fill="#0f172a"/>
+            <g transform="translate(55, 32)">
+              <text x="155" y="16" fill="#fdba74" font-size="15" font-weight="bold" text-anchor="middle">CỤC PCT-223 #1 — CHỈ CẮM DÂY ĐỎ (+5V)</text>
+              <path d="M15,42 L70,42 L70,115" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+              <text x="15" y="34" fill="#fde047" font-size="12" font-weight="bold">+5V từ Công tắc Đỏ</text>
+              <path d="M82,115 C82,52 148,52 148,115" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+              <path d="M164,115 C164,52 238,52 238,115" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+              <text x="165" y="56" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">2 cầu chữ U nối 1 ↔ 2 ↔ 3</text>
+              <rect x="30" y="110" width="250" height="235" rx="16" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2.5"/>
+              <rect x="52" y="128" width="48" height="58" rx="6" fill="#f97316"/><text x="76" y="162" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 1</text>
+              <rect x="131" y="128" width="48" height="58" rx="6" fill="#f97316"/><text x="155" y="162" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 2</text>
+              <rect x="210" y="128" width="48" height="58" rx="6" fill="#f97316"/><text x="234" y="162" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 3</text>
+              <rect x="36" y="196" width="238" height="52" rx="4" fill="#cbd5e1"/><text x="155" y="227" fill="#7c2d12" font-size="13" font-weight="bold" text-anchor="middle">PCT-223 #1 (L – ⏚ – N)</text>
+              <rect x="52" y="260" width="48" height="58" rx="6" fill="#f97316"/><text x="76" y="294" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 1'</text>
+              <rect x="131" y="260" width="48" height="58" rx="6" fill="#f97316"/><text x="155" y="294" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 2'</text>
+              <rect x="210" y="260" width="48" height="58" rx="6" fill="#fbbf24"/><text x="234" y="294" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Gạt 3'</text>
+              <line x1="76" y1="345" x2="76" y2="385" stroke="#f97316" stroke-width="6.5"/><text x="76" y="405" fill="#fdba74" font-size="12" font-weight="bold" text-anchor="middle">Vào Lỗ B21 (Servo)</text>
+              <line x1="155" y1="345" x2="155" y2="385" stroke="#ef4444" stroke-width="6.5"/><text x="155" y="405" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">Vào Lỗ B16 (VIN)</text>
+              <line x1="234" y1="345" x2="234" y2="385" stroke="#fbbf24" stroke-width="5.5" stroke-dasharray="6,4"/><text x="234" y="405" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">Chờ D4184+</text>
+            </g>
+            <g transform="translate(525, 32)">
+              <text x="155" y="16" fill="#e2e8f0" font-size="15" font-weight="bold" text-anchor="middle">CỤC PCT-223 #2 — CHỈ CẮM DÂY ĐEN (GND)</text>
+              <path d="M15,42 L70,42 L70,115" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+              <text x="15" y="34" fill="#cbd5e1" font-size="12" font-weight="bold">GND (-) từ Adapter 5V-5A</text>
+              <path d="M82,115 C82,52 148,52 148,115" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+              <path d="M164,115 C164,52 238,52 238,115" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+              <text x="165" y="56" fill="#cbd5e1" font-size="12" font-weight="bold" text-anchor="middle">2 cầu chữ U nối 1 ↔ 2 ↔ 3</text>
+              <rect x="30" y="110" width="250" height="235" rx="16" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2.5"/>
+              <rect x="52" y="128" width="48" height="58" rx="6" fill="#f97316"/><text x="76" y="162" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 1</text>
+              <rect x="131" y="128" width="48" height="58" rx="6" fill="#f97316"/><text x="155" y="162" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 2</text>
+              <rect x="210" y="128" width="48" height="58" rx="6" fill="#f97316"/><text x="234" y="162" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 3</text>
+              <rect x="36" y="196" width="238" height="52" rx="4" fill="#cbd5e1"/><text x="155" y="227" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">PCT-223 #2 (MASS SAO)</text>
+              <rect x="52" y="260" width="48" height="58" rx="6" fill="#f97316"/><text x="76" y="294" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 1'</text>
+              <rect x="131" y="260" width="48" height="58" rx="6" fill="#f97316"/><text x="155" y="294" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Gạt 2'</text>
+              <rect x="210" y="260" width="48" height="58" rx="6" fill="#fbbf24"/><text x="234" y="294" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Gạt 3'</text>
+              <line x1="76" y1="345" x2="76" y2="385" stroke="#64748b" stroke-width="6.5"/><text x="76" y="405" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">Vào Lỗ B23 (Servo-)</text>
+              <line x1="155" y1="345" x2="155" y2="385" stroke="#94a3b8" stroke-width="6.5"/><text x="155" y="405" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">Vào Lỗ B02 (Logic-)</text>
+              <line x1="234" y1="345" x2="234" y2="385" stroke="#fbbf24" stroke-width="5.5" stroke-dasharray="6,4"/><text x="234" y="405" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">Chờ D4184-</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="space-y-1.5">
+          <div class="font-bold text-sm text-emerald-500">15 Chân Bên Trái ESP32 30P (Nếu cổng USB quay xuống dưới):</div>
+          <p>• <b>VP</b> ← Lỗ <b class="font-mono text-cyan-400">O05</b> (IR_BIN3 OUT)</p>
+          <p>• <b>D34</b> ← Lỗ <b class="font-mono text-cyan-400">E05</b> (IR_BIN1 OUT)</p>
+          <p>• <b>D35</b> ← Lỗ <b class="font-mono text-cyan-400">J05</b> (IR_BIN2 OUT)</p>
+          <p>• <b>D32</b> ← Lỗ <b class="font-mono text-purple-400">C10</b> (Nút PLUS +)</p>
+          <p>• <b>D33</b> ← Lỗ <b class="font-mono text-pink-400">N10</b> (Nút MINUS -)</p>
+          <p>• <b>D14</b> ← Lỗ <b class="font-mono text-amber-400">I10</b> (Nút SET)</p>
+          <p>• <b>D13</b> → Lỗ <b class="font-mono text-blue-400">J07</b> (Motor PWM + R4)</p>
+          <p>• <b>GND</b> → Lỗ <b class="font-mono text-slate-300">A02</b> (GND Logic)</p>
+          <p>• <b>VIN</b> ← Lỗ <b class="font-mono text-red-400">P16</b> (Sau Diode 1N5819)</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-bold text-sm text-amber-400">15 Chân Bên Phải ESP32 30P (Cắm thẳng Dupont Cái-Cái):</div>
+          <p>• <b>D23</b> → <b>HX711: SCK</b>  |  <b>D19</b> ← <b>HX711: DT</b></p>
+          <p>• <b>D22</b> → <b>OLED: SCL</b>   |  <b>D21</b> ↔ <b>OLED: SDA</b></p>
+          <p>• <b>D18</b> → <b>SG90 #1 (FEEDER): Dây Cam</b></p>
+          <p>• <b>RX2</b> → <b>SG90 #2 (LIGHT): Dây Cam</b></p>
+          <p>• <b>TX2</b> → <b>SG90 #3 (NORMAL): Dây Cam</b></p>
+          <p>• <b>3V3</b> → Lỗ <b class="font-mono text-red-400">B01</b> (Cấp nguồn 3.3V cho Hàng 01)</p>
+          <p class="text-red-400 font-semibold pt-1">• 4 dây Loadcell vào HX711: Đỏ=E+ | Đen=E- | Trắng=A- | Xanh lá=A+</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: FOMEX SHEET #2 CUTTING PLAN & 100mm SHAFT ASSEMBLY             -->
+    <!-- ===================================================================== -->
+    <div id="viewCut" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs leading-relaxed">
+      <div class="text-sm font-bold">Bản Pha Cắt Tấm Fomex Số #2 (500 × 300 mm) &amp; Khớp Trục Inox 100mm:</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="border border-[var(--border)] rounded-lg p-3.5 space-y-2">
+          <div class="font-bold text-emerald-500">Kẻ 3 đường ngang suốt trên Tấm #2 (ở mốc 65mm – 130mm – 197mm):</div>
+          <p>• <b>Dải 1 (cao 65mm):</b> Thành sau băng chuyền (<b>330×65mm</b>) + Mặt bàn cân (<b>65×65mm</b>) + Đế cân độc lập (<b>105×65mm</b>).</p>
+          <p>• <b>Dải 2 (cao 65mm):</b> Thành trước băng chuyền (<b>330×65mm</b>, hạ mép 6mm ở cửa Máng 1 &amp; 2) + <b>8 đĩa tròn</b> nhét 2 đầu chai nhựa.</p>
+          <p>• <b>Dải 3 (cao 67mm = đúng lọt lòng băng!):</b> Tấm đỡ mặt dưới dây vải (<b>240×67mm</b>) + 3 vách ngang (<b>35×67mm</b>) + 3 trụ Servo SG90 (<b>50×67mm</b>).</p>
+          <p>• <b>Dải 4 (cao 103mm):</b> 3 Đáy máng trượt (<b>75×103mm</b>) + 4 miếng ốp bi 608ZZ (<b>45×45mm</b>) + 6 gờ chắn thành máng (<b>90×19mm</b>) + 3 tay gạt Servo.</p>
+        </div>
+        <div class="border border-[var(--border)] rounded-lg p-3.5 space-y-2">
+          <div class="font-bold text-amber-400">Thông số chuẩn cho Trục Inox 100mm + Chai nhựa + Vải áo:</div>
+          <p>• <b>Con lăn chai nhựa cứng / lọ C sủi:</b> Cắt dài đúng <b>62 mm</b>.</p>
+          <p>• <b>Cộng chiều dài trục 100mm:</b> 14mm (khớp nối) + 10mm (thành sau + ốp bi) + 2.5mm + <b>62mm (con lăn)</b> + 2.5mm + 9mm (bi trước) = <b>vừa khít 100 mm</b>!</p>
+          <p>• <b>Dây băng vải áo sơ mi/kaki (không co giãn):</b> Rộng <b>60 mm</b>, mặt trên dán kín băng keo trong cho hộp trượt ngọt, con lăn phải quấn băng keo điện chống trượt.</p>
+          <p>• <b>Hộp bưu kiện mẫu:</b> Làm hộp bìa <b>45 × 45 × 45 mm</b> (60g LIGHT, 150g NORMAL, 250g OVERLOAD, 350g test lỗi).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLS = Array.from({ length: 18 }, (_, i) => String.fromCharCode(65 + i));
+    let side = 'top';
+    let curStep = 'all';
+    let selectedHole = null;
+    let activePart = null;
+
+    // =========================================================================
+    // INTERACTIVE PART GRAPH: PEERS, DESCRIPTION & FLOATING CALLOUT PILLS
+    // callouts: [pillCenterX, pillCenterY, targetX, targetY, badgeTitle, wireSubtext, borderColor]
+    // =========================================================================
+    const PART_GRAPH = {
+      adapter: {
+        title: 'Nguồn Adapter 5V ⎓ 5A (ATS036T-W050U)',
+        peers: ['switch', 'pct2'],
+        desc: 'Cấp nguồn tổng 5V–5A (25W) bằng dây đôi 22AWG chập đôi: <b>Lõi (+) Đỏ → Công tắc Đỏ KCD1</b>; <b>Vỏ (-) Đen → Lỗ trên 1 của Cút PCT-223 #2 (Mass gốc)</b>.',
+        callouts: [
+          [90, 242, 90, 208, '★ ADAPTER 5V–5A (Đang chọn)', 'Dây 22AWG chập đôi cho khỏe', '#22c55e'],
+          [272, 62, 272, 96, 'Công tắc Đỏ KCD1', 'Nhận dây Đỏ (+5V) từ lõi Adapter', '#ef4444'],
+          [488, 62, 460, 106, 'Cút PCT-223 #2 (GND)', 'Nhận dây Đen (-) vào Gạt trên #1', '#94a3b8']
+        ]
+      },
+      switch: {
+        title: 'Công tắc nguồn tổng Đỏ KCD1 (15×20mm)',
+        peers: ['adapter', 'pct1'],
+        desc: 'Đóng/ngắt đường Dương +5V tổng trước khi vào Cút PCT #1. <b>Lưu ý:</b> Chỉ bật/tắt khi băng chuyền đang đứng yên không tải.',
+        callouts: [
+          [272, 60, 272, 96, '★ CÔNG TẮC ĐỎ KCD1', 'Ngắt cực Dương +5V toàn mạch', '#ef4444'],
+          [95, 242, 164, 132, 'Adapter 5V–5A', 'Cực (+) cấp vào chân 1 Công tắc', '#f97316'],
+          [395, 60, 352, 114, 'Cút PCT-223 #1 (+5V)', 'Chân 2 Công tắc → Gạt trên #1', '#f97316']
+        ]
+      },
+      pct1: {
+        title: 'Cút nối nhanh PCT-223 #1 — Trạm Chia Dương +5V',
+        peers: ['switch', 'board', 'd4184'],
+        desc: '3 lỗ trên bắc <b>2 vòng dây Đỏ chữ U</b> nối thông Rãnh 1–2–3. 3 lỗ dưới chia riêng: <b>Gạt 1\' → Lỗ B21 (5V Servo)</b>, <b>Gạt 2\' → Lỗ B16 (J_VIN)</b>, <b>Gạt 3\' → Chờ D4184 VIN+</b>.',
+        callouts: [
+          [370, 58, 375, 102, '★ CÚT PCT-223 #1 (+5V)', 'Đầu trên: 2 cầu chữ U nối 1↔2↔3', '#f97316'],
+          [245, 195, 272, 154, 'Công tắc Đỏ', '+5V cấp vào Gạt trên #1', '#ef4444'],
+          [610, 326, 695, 272, 'Board Hàn 50*70MM', 'Gạt 1\'→Lỗ B21 (Servo) • Gạt 2\'→Lỗ B16 (VIN)', '#f97316'],
+          [1425, 66, 1392, 116, 'MOSFET D4184 (Đợi ship)', 'Gạt 3\' → Chờ cắm cọc VIN+', '#fbbf24']
+        ]
+      },
+      pct2: {
+        title: 'Cút nối nhanh PCT-223 #2 — Trạm Mass Hình Sao (STAR GROUND)',
+        peers: ['adapter', 'board', 'd4184'],
+        desc: 'Điểm hội tụ Mass duy nhất chống nhiễu cân HX711! 3 lỗ trên bắc <b>2 cầu chữ U Đen</b>; 3 lỗ dưới ra: <b>Gạt 1\' → Lỗ B23 (GND Servo)</b>, <b>Gạt 2\' → Lỗ B02 (GND Logic)</b>, <b>Gạt 3\' → Chờ D4184 VIN-</b>.',
+        callouts: [
+          [495, 58, 488, 102, '★ CÚT PCT-223 #2 (STAR GND)', 'Đầu trên: 2 cầu chữ U nối 1↔2↔3', '#94a3b8'],
+          [95, 242, 164, 162, 'Adapter 5V–5A', 'Dây Âm (-) vào thẳng Gạt trên #1', '#64748b'],
+          [615, 326, 695, 284, 'Board Hàn 50*70MM', 'Gạt 1\'→B23 (Servo-) • Gạt 2\'→B02 (Logic-)', '#cbd5e1'],
+          [1425, 66, 1408, 116, 'MOSFET D4184 (Đợi ship)', 'Gạt 3\' → Chờ cắm cọc VIN-', '#fbbf24']
+        ]
+      },
+      board: {
+        title: 'Tấm Testboard Hàn 2 Mặt 50*70MM (Trung tâm phân phối nguồn & trở kéo)',
+        peers: ['pct1', 'pct2', 'esp32', 'hx711', 'oled', 'feeder', 'ir1', 'sg2', 'ir2', 'sg3', 'ir3', 'd4184'],
+        desc: 'Chứa <b>4 điện trở 10kΩ (R1–R4)</b>, <b>3 Nút nhấn (PLUS/SET/MINUS)</b>, <b>J_VIN + Diode 1N5819 + Tụ 470µF</b> và <b>Thanh 5V_SERVO + Tụ 1000µF</b>. Bấm nút bên phải để soi từng lỗ!',
+        actionBtn: true,
+        callouts: [
+          [771, 56, 771, 88, '★ BOARD HÀN 50*70MM (50 lỗ dùng)', 'Có sẵn 3 Nút nhấn + 4 Trở 10k + Tụ/Diode', '#22c55e'],
+          [415, 265, 534, 210, '2 Cút PCT-223 (#1 & #2)', 'Cấp +5V/GND vào B21, B16, B23, B02', '#f97316'],
+          [1095, 265, 998, 220, 'ESP32 30 Chân', 'Nhận VIN(P16), cấp 3V3(B01) & đọc IR/Nút', '#60a5fa'],
+          [565, 345, 758, 290, '3 IR + 3 Servo SG90', 'IR lấy 3.3V+trở kéo • Servo lấy 5V+tụ 1000µF', '#fde047']
+        ]
+      },
+      esp32: {
+        title: 'Vi điều khiển ESP32 WROOM-32 (30 Chân • CP2102 • COM7)',
+        peers: ['board', 'hx711', 'oled', 'feeder', 'ir1', 'sg2', 'ir2', 'sg3', 'ir3', 'd4184'],
+        desc: '<b>Cắm bằng dây Dupont Cái (KHÔNG hàn chết lên board!)</b>. Cổng USB quay ra mép sau dễ nạp code (nhớ rút dây J_VIN trên board trước khi cắm USB!).',
+        callouts: [
+          [944, 56, 944, 98, '★ ESP32 30 CHÂN (Đang chọn)', 'Rút J_VIN trước khi cắm cáp USB COM7!', '#60a5fa'],
+          [605, 125, 668, 185, 'HX711 (Cân 24-bit)', 'DT → Chân D19  |  SCK → Chân D23', '#c084fc'],
+          [1145, 72, 1100, 112, 'OLED 0.96" I2C', 'SDA → D21  |  SCL → D22 (3.3V)', '#fde047'],
+          [745, 340, 847, 232, 'Board 50*70MM', 'VIN←P16 • 3V3→B01 • IR→D34/D35/VP • Nút→D32/14/33', '#4ade80'],
+          [1135, 272, 1004, 196, '3 Servo + Motor PWM', 'FEEDER→D18 • LIGHT→RX2 • NORM→TX2 • Motor→D13', '#fb7185']
+        ]
+      },
+      hx711: {
+        title: 'Mạch Khuếch Đại Cân 24-Bit HX711 (Chạy nguồn sạch 3.3V)',
+        peers: ['scale', 'board', 'esp32'],
+        desc: 'Đặt sát ngay sau Bàn Cân để 4 dây mảnh của Loadcell ngắn nhất! <b>Cấp đúng 3.3V từ Lỗ Q01</b> (cấm cấp 5V kẻo cháy chân D19 của ESP32).',
+        callouts: [
+          [612, 124, 612, 158, '★ MẠCH CÂN HX711 (Đang chọn)', 'Đặt sát cân chống nhiễu tín hiệu µV', '#4ade80'],
+          [365, 355, 440, 468, 'Load Cell 5kg (Dưới bàn cân)', 'Đỏ→E+ • Đen→E- • Trắng→A- • Xanh lá→A+', '#fde047'],
+          [771, 326, 695, 176, 'Board Hàn 50*70MM', 'VCC → Lỗ Q01 (3.3V)  |  GND → Lỗ Q02', '#ef4444'],
+          [1065, 64, 1000, 148, 'ESP32 30 Chân', 'DT → Chân D19  |  SCK → Chân D23', '#db2777']
+        ]
+      },
+      scale: {
+        title: 'Cụm Bàn Cân Fomex Độc Lập (65×65mm) + Thanh Nhôm Load Cell 5kg',
+        peers: ['hx711', 'feeder'],
+        desc: 'Đế dưới 105×65mm dán 4 chân cao su, mũi tên Loadcell hướng <b>XUỐNG</b>. Đặt cách đầu băng chuyền <b>khe hở 4mm</b>; khi bưu kiện nằm ổn định đủ <b>1.0 giây</b> mới báo SG90 #1 gạt!',
+        callouts: [
+          [350, 618, 365, 560, '★ BÀN CÂN FOMEX + LOAD CELL 5kg', 'Cao hơn mặt băng 1.5mm • Hở băng 4mm', '#f59e0b'],
+          [612, 124, 556, 190, 'Mạch HX711', '4 dây cân: Đỏ(E+) • Đen(E-) • Trắng(A-) • Xanh(A+)', '#4ade80'],
+          [366, 268, 366, 302, 'SG90 #1 FEEDER', 'Đứng chờ ở 90° (tách cân), đủ 1s quét 30° đẩy hộp', '#60a5fa']
+        ]
+      },
+      oled: {
+        title: 'Màn Hình OLED 0.96" I2C SSD1306 (Địa chỉ 0x3C)',
+        peers: ['esp32', 'board'],
+        desc: 'Hiển thị trạng thái cân thực tế, khối lượng (kg), phân loại và báo lỗi trực tiếp. Chạy nguồn 3.3V sạch từ Board 50*70MM.',
+        callouts: [
+          [1140, 72, 1100, 112, '★ MÀN HÌNH OLED 0.96" I2C', 'Thứ tự 4 chân: GND - VCC - SCL - SDA', '#60a5fa'],
+          [944, 62, 1000, 150, 'ESP32 30 Chân', 'SCL → Chân D22  |  SDA → Chân D21', '#fde047'],
+          [771, 62, 847, 108, 'Board Hàn 50*70MM', 'VCC → Lỗ P01 (3.3V)  |  GND → Lỗ P02', '#ef4444']
+        ]
+      },
+      feeder: {
+        title: 'Servo SG90 #1 — FEEDER (Cần Gạt Bưu Kiện Khỏi Bàn Cân)',
+        peers: ['scale', 'board', 'esp32'],
+        desc: 'Trụ gắn cố định trên <b>Đế Tổng Fomex</b> (KHÔNG chạm mặt bàn cân!). Lúc đang cân đứng yên ở 90°, cân ổn định đủ 1 giây mới gạt sang 30° đẩy hộp sang băng chuyền.',
+        callouts: [
+          [295, 264, 350, 302, '★ SERVO SG90 #1 — FEEDER', 'Gắn trên Đế Tổng, tay gạt lơ lửng trên mặt cân', '#f97316'],
+          [750, 336, 795, 288, 'Board Hàn 50*70MM', 'Dây Đỏ(V+) → Lỗ J21 (5V)  |  Nâu(GND) → Lỗ J23', '#fb923c'],
+          [1105, 255, 1000, 180, 'ESP32 30 Chân', 'Dây Cam (PWM) → Cắm thẳng chân D18', '#fde047']
+        ]
+      },
+      ir1: {
+        title: 'Cảm Biến Hồng Ngoại IR_BIN1 (LM393 — Đón Cửa Máng 1 LIGHT)',
+        peers: ['board', 'esp32', 'sg2', 'chute1'],
+        desc: 'Gắn tại x_băng = 95mm. Dùng nguồn <b>3.3V</b>, chân OUT đi qua cụm lỗ <b>C05–D05–E05</b> (có trở R1=10kΩ kéo lên 3.3V) rồi vào chân <b>D34</b> của ESP32.',
+        callouts: [
+          [565, 338, 652, 338, '★ CẢM BIẾN IR_BIN1 (3.3V)', 'Phát hiện hộp LIGHT đến cửa Máng 1', '#22d3ee'],
+          [605, 122, 728, 288, 'Board Hàn 50*70MM', 'VCC→C01(3.3V) • GND→C02 • OUT→C05 (R1 kéo lên)', '#fde047'],
+          [1065, 138, 888, 148, 'ESP32 30 Chân', 'Từ lỗ E05 → Cắm chân D34 (Input-Only)', '#38bdf8']
+        ]
+      },
+      sg2: {
+        title: 'Servo SG90 #2 — LIGHT (Gạt Kiện Hàng Nhẹ 30–100g Vào Máng 1)',
+        peers: ['board', 'esp32', 'ir1', 'chute1'],
+        desc: 'Khi IR_BIN1 bắt được hộp LIGHT, băng chuyền dừng 250ms rồi SG90 #2 quay sang 30° đẩy hộp lọt xuống Máng 1.',
+        callouts: [
+          [758, 416, 758, 366, '★ SERVO SG90 #2 — LIGHT', 'Dừng băng 250ms rồi gạt hộp vào Máng 1', '#2dd4bf'],
+          [600, 122, 758, 288, 'Board Hàn 50*70MM', 'Dây Đỏ(V+) → Lỗ M21 (5V)  |  Nâu(GND) → Lỗ M23', '#f97316'],
+          [1115, 245, 1000, 208, 'ESP32 30 Chân', 'Dây Cam (PWM) → Cắm thẳng chân RX2 (GPIO16)', '#2dd4bf']
+        ]
+      },
+      ir2: {
+        title: 'Cảm Biến Hồng Ngoại IR_BIN2 (LM393 — Đón Cửa Máng 2 NORMAL)',
+        peers: ['board', 'esp32', 'sg3', 'chute2'],
+        desc: 'Gắn tại x_băng = 200mm. Dùng nguồn <b>3.3V</b>, chân OUT đi qua cụm lỗ <b>H05–I05–J05</b> (có trở R2=10kΩ kéo lên 3.3V) rồi vào chân <b>D35</b> của ESP32.',
+        callouts: [
+          [945, 416, 963, 366, '★ CẢM BIẾN IR_BIN2 (3.3V)', 'Phát hiện hộp NORMAL đến cửa Máng 2', '#38bdf8'],
+          [605, 122, 770, 288, 'Board Hàn 50*70MM', 'VCC→H01(3.3V) • GND→H02 • OUT→H05 (R2 kéo lên)', '#fde047'],
+          [1085, 158, 888, 158, 'ESP32 30 Chân', 'Từ lỗ J05 → Cắm chân D35 (Input-Only)', '#38bdf8']
+        ]
+      },
+      sg3: {
+        title: 'Servo SG90 #3 — NORMAL (Gạt Kiện Hàng Thường 101–200g Vào Máng 2)',
+        peers: ['board', 'esp32', 'ir2', 'chute2'],
+        desc: 'Hộp NORMAL đi lướt qua IR_BIN1 (bỏ qua), đến IR_BIN2 thì dừng băng 250ms và SG90 #3 gạt hộp xuống Máng 2.',
+        callouts: [
+          [1042, 416, 1042, 366, '★ SERVO SG90 #3 — NORMAL', 'Gạt kiện hàng 101–200g xuống Máng 2', '#fb7185'],
+          [605, 122, 832, 288, 'Board Hàn 50*70MM', 'Dây Đỏ(V+) → Lỗ P21 (5V)  |  Nâu(GND) → Lỗ P23', '#f97316'],
+          [1125, 232, 1000, 196, 'ESP32 30 Chân', 'Dây Cam (PWM) → Cắm thẳng chân TX2 (GPIO17)', '#fb7185']
+        ]
+      },
+      ir3: {
+        title: 'Cảm Biến Hồng Ngoại IR_BIN3 (LM393 — Xác Nhận Cuối Băng Vào Máng 3)',
+        peers: ['board', 'esp32', 'chute3'],
+        desc: 'Gắn tại x_băng = 285mm ngay trước con lăn cuối (không cần servo thứ 4!). Khi hộp OVERLOAD đi qua hết mắt IR_BIN3, motor chạy thêm 200ms cho hộp rơi gọn vào Máng 3 rồi tắt.',
+        callouts: [
+          [1215, 416, 1223, 366, '★ CẢM BIẾN IR_BIN3 (3.3V)', 'Bắt kiện OVERLOAD rơi xuống Máng 3 cuối băng', '#818cf8'],
+          [605, 122, 812, 288, 'Board Hàn 50*70MM', 'VCC→M01(3.3V) • GND→M02 • OUT→M05 (R3 kéo lên)', '#fde047'],
+          [1075, 122, 888, 132, 'ESP32 30 Chân', 'Từ lỗ O05 → Cắm chân VP (GPIO36)', '#818cf8']
+        ]
+      },
+      motor: {
+        title: 'Động Cơ Giảm Tốc Xanh 1:90 (110 RPM) + Khớp Nối Trục Con Lăn Phải',
+        peers: ['d4184', 'conveyor', 'board', 'esp32'],
+        desc: 'Bánh răng kim loại khỏe, gắn đồng tâm vào đầu trục Inox 100mm của con lăn phải. <b>Hôm nay hàn sẵn tụ gốm 104</b> vào 2 tai motor; khi FR207 về hàn chồng thêm (vạch trắng quay về M+).',
+        callouts: [
+          [1150, 165, 1265, 165, '★ MOTOR XANH 1:90 + KHỚP NỐI', 'Hàn tụ 104 + Diode FR207 (vạch trắng về M+)', '#60a5fa'],
+          [1430, 66, 1459, 116, 'Module MOSFET D4184', 'Cọc OUT+ → Cực M+  |  Cọc OUT- → Cực M-', '#ef4444'],
+          [771, 62, 847, 220, 'ESP32 D13 & Board (R4)', 'Chân D13 qua R4(10k↓GND) kích chạy/dừng Motor', '#38bdf8']
+        ]
+      },
+      d4184: {
+        title: 'Module Công Suất MOSFET D4184 PWM (Đang Đợi Ship Về)',
+        peers: ['motor', 'pct1', 'pct2', 'board', 'esp32'],
+        desc: 'Mở bão hòa ngọt ở mức logic 3.3V của ESP32! Hôm nay bạn đã chừa sẵn Gạt #3 trên hai cút PCT-223 và dây chờ L07/L02 trên Board — hàng về vặn vít 5 phút là chạy!',
+        callouts: [
+          [1425, 66, 1430, 116, '★ MODULE MOSFET D4184', 'Đóng cắt Low-side cho Motor Xanh 1:90', '#f59e0b'],
+          [435, 62, 460, 186, '2 Cút PCT-223 (#1 & #2)', 'Gạt dưới #3: Cấp +5V vào VIN+ & GND vào VIN-', '#f97316'],
+          [771, 62, 847, 224, 'Board 50*70MM & ESP32 D13', 'Lỗ L07 (D13+R4) → TRIG/PWM  |  Lỗ L02 → GND', '#60a5fa'],
+          [1160, 195, 1265, 180, 'Motor Xanh 1:90', 'OUT+ → M+ (cùng vạch trắng FR207) • OUT- → M-', '#ef4444']
+        ]
+      },
+      conveyor: {
+        title: 'Khung Băng Chuyền Fomex (Dài 330mm × Lọt Lòng 67mm)',
+        peers: ['motor', 'feeder', 'ir1', 'sg2', 'ir2', 'sg3', 'ir3', 'chute1', 'chute2', 'chute3'],
+        desc: '2 thành Fomex 330×65mm + 4 ốp bi 45×45mm ôm 4 vòng bi 608ZZ + tấm đỡ 240×67mm + 2 con lăn chai nhựa dài 62mm + dải vải áo rộng 60mm dán băng keo trong.',
+        callouts: [
+          [905, 616, 905, 563, '★ KHUNG BĂNG CHUYỀN FOMEX 330×67mm', 'Trục trái rãnh 28×22mm căng vải • Trục phải nối Motor', '#38bdf8']
+        ]
+      },
+      chute1: {
+        title: 'Máng Phân Loại Số 1 — LIGHT (0.03 – 0.10 kg)',
+        peers: ['ir1', 'sg2', 'conveyor'],
+        desc: 'Làm từ tấm Đáy Fomex 75×103mm + 2 gờ chắn 90×19mm, đặt dốc ~15° ngay đối diện SG90 #2 LIGHT.',
+        callouts: [
+          [727, 635, 727, 590, '★ MÁNG 1 — LIGHT (30–100g)', 'Đón kiện nhẹ do IR_BIN1 + SG90 #2 gạt xuống', '#fb7185']
+        ]
+      },
+      chute2: {
+        title: 'Máng Phân Loại Số 2 — NORMAL (0.11 – 0.20 kg)',
+        peers: ['ir2', 'sg3', 'conveyor'],
+        desc: 'Làm từ tấm Đáy Fomex 75×103mm + 2 gờ chắn 90×19mm, đặt dốc ~15° ngay đối diện SG90 #3 NORMAL.',
+        callouts: [
+          [1011, 635, 1011, 590, '★ MÁNG 2 — NORMAL (101–200g)', 'Đón kiện thường do IR_BIN2 + SG90 #3 gạt xuống', '#fb7185']
+        ]
+      },
+      chute3: {
+        title: 'Máng Phân Loại Số 3 — OVERLOAD (0.21 – 0.30 kg)',
+        peers: ['ir3', 'conveyor'],
+        desc: 'Đặt ngay đầu ra cuối băng chuyền bên phải. Hộp nặng 201–300g đi thẳng qua hết IR_BIN3 và rơi tự do vào Máng 3 (quá >300g thì cân báo lỗi ngay từ đầu không chạy băng!).',
+        callouts: [
+          [1445, 618, 1451, 574, '★ MÁNG 3 — OVERLOAD (201–300g)', 'Đón kiện nặng đi thẳng qua IR_BIN3 cuối băng', '#fb7185']
+        ]
+      }
+    };
+
+    // =========================================================================
+    // INTERACTIVE WIRE GRAPH: ALL 41 WIRES WITH ENDPOINT PARTS & CALLOUT PILLS
+    // =========================================================================
+    let activeWire = null;
+    let curMasterGrp = 'all';
+
+    const WIRE_GRAPH = {
+      w01: {
+        title: 'Dây Nguồn Tổng Dương +5V (22AWG chập đôi — Đỏ)',
+        parts: ['adapter', 'switch'],
+        desc: 'Dẫn nguồn chính +5V (tối đa 5A) từ <b>Lõi giữa (+) của Adapter 5V–5A</b> vào <b>Chân 1 của Công tắc Đỏ KCD1</b>.',
+        callouts: [
+          [199, 64, 199, 132, '⚡ DÂY DƯƠNG TỔNG +5V (22AWG chập đôi)', 'Từ Adapter (+) sang Công tắc Đỏ', '#ef4444'],
+          [90, 244, 160, 132, 'Đầu 1: Adapter 5V–5A', 'Lõi giữa (+) của giắc DC', '#22c55e'],
+          [272, 192, 240, 132, 'Đầu 2: Công tắc Đỏ KCD1', 'Hàn chắc vào chân số 1', '#f97316']
+        ]
+      },
+      w02: {
+        title: 'Dây Dương +5V Sau Công Tắc (22AWG chập đôi — Cam/Đỏ)',
+        parts: ['switch', 'pct1'],
+        desc: 'Từ <b>Chân 2 Công tắc Đỏ</b> cấp điện +5V tổng vào <b>Lỗ trên #1 của Cút nối nhanh PCT-223 #1</b>.',
+        callouts: [
+          [330, 56, 331, 120, '⚡ DÂY +5V VÀO CÚT PCT #1', '22AWG chập đôi, tuốt đầu đồng 10mm', '#f97316'],
+          [255, 192, 305, 120, 'Đầu 1: Công tắc Đỏ', 'Chân ra số 2 (khi bật ON)', '#ef4444'],
+          [405, 268, 354, 118, 'Đầu 2: Cút PCT-223 #1 (+5V)', 'Kẹp vào Gạt cam trên #1', '#f97316']
+        ]
+      },
+      w03: {
+        title: '2 Đoạn Dây Đỏ Uốn Chữ U Bắc Cầu Trên Cút PCT-223 #1',
+        parts: ['pct1'],
+        siblings: ['w03', 'w04'],
+        desc: 'Cắt 2 đoạn dây Đỏ ngắn ~4cm, tuốt 10mm mỗi đầu uốn chữ U cắm nối <b>Gạt trên 1 ↔ Gạt trên 2 ↔ Gạt trên 3</b> để cả 3 thanh đồng dọc đều có điện +5V!',
+        callouts: [
+          [380, 52, 380, 92, '⚡ 2 CẦU DÂY ĐỎ CHỮ U (Nối 1 ↔ 2 ↔ 3)', 'Biến 3 rãnh rời thành trạm chia 1 ra 3!', '#ef4444'],
+          [380, 268, 380, 152, 'Cút nối PCT-223 #1 (+5V)', 'Chỉ cắm dây Đỏ — cấm cắm nhầm dây Đen!', '#f97316']
+        ]
+      },
+      w04: {
+        title: '2 Đoạn Dây Đỏ Uốn Chữ U Bắc Cầu Trên Cút PCT-223 #1',
+        parts: ['pct1'],
+        siblings: ['w03', 'w04'],
+        desc: 'Cắt 2 đoạn dây Đỏ ngắn ~4cm, tuốt 10mm mỗi đầu uốn chữ U cắm nối <b>Gạt trên 1 ↔ Gạt trên 2 ↔ Gạt trên 3</b> để cả 3 thanh đồng dọc đều có điện +5V!',
+        callouts: [
+          [380, 52, 395, 92, '⚡ 2 CẦU DÂY ĐỎ CHỮ U (Nối 1 ↔ 2 ↔ 3)', 'Biến 3 rãnh rời thành trạm chia 1 ra 3!', '#ef4444'],
+          [380, 268, 380, 152, 'Cút nối PCT-223 #1 (+5V)', 'Chỉ cắm dây Đỏ — cấm cắm nhầm dây Đen!', '#f97316']
+        ]
+      },
+      w05: {
+        title: 'Dây Nguồn Tổng Âm GND (22AWG chập đôi — Đen)',
+        parts: ['adapter', 'pct2'],
+        desc: 'Dẫn Mass gốc (-) từ <b>Vỏ ngoài giắc Adapter 5V–5A</b> đi thẳng vào <b>Gạt trên #1 của Cút PCT-223 #2 (Star Ground)</b>.',
+        callouts: [
+          [340, 52, 340, 90, '⚡ DÂY ÂM GỐC GND (22AWG chập đôi)', 'Đi thẳng từ Adapter (-) vào PCT #2', '#94a3b8'],
+          [90, 244, 164, 162, 'Đầu 1: Adapter 5V–5A', 'Vỏ ngoài (-) của nguồn 5V', '#64748b'],
+          [495, 268, 460, 114, 'Đầu 2: Cút PCT-223 #2 (GND)', 'Kẹp vào Gạt cam trên #1', '#cbd5e1']
+        ]
+      },
+      w06: {
+        title: '2 Đoạn Dây Đen Uốn Chữ U Bắc Cầu Trên Cút PCT-223 #2',
+        parts: ['pct2'],
+        siblings: ['w06', 'w07'],
+        desc: 'Uốn 2 đoạn dây Đen chữ U nối thông <b>Gạt trên 1 ↔ Gạt trên 2 ↔ Gạt trên 3</b> của PCT #2 tạo thành trạm <b>Mass Hình Sao (Star Ground)</b> chống nhiễu cân!',
+        callouts: [
+          [488, 52, 475, 92, '⚡ 2 CẦU DÂY ĐEN CHỮ U (Mass Hình Sao)', 'Nối thông Rãnh 1 ↔ 2 ↔ 3 cho GND', '#cbd5e1'],
+          [488, 268, 488, 152, 'Cút nối PCT-223 #2 (STAR GND)', 'Chia 3 nhánh Mass riêng: Servo, Logic, Motor', '#94a3b8']
+        ]
+      },
+      w07: {
+        title: '2 Đoạn Dây Đen Uốn Chữ U Bắc Cầu Trên Cút PCT-223 #2',
+        parts: ['pct2'],
+        siblings: ['w06', 'w07'],
+        desc: 'Uốn 2 đoạn dây Đen chữ U nối thông <b>Gạt trên 1 ↔ Gạt trên 2 ↔ Gạt trên 3</b> của PCT #2 tạo thành trạm <b>Mass Hình Sao (Star Ground)</b> chống nhiễu cân!',
+        callouts: [
+          [488, 52, 503, 92, '⚡ 2 CẦU DÂY ĐEN CHỮ U (Mass Hình Sao)', 'Nối thông Rãnh 1 ↔ 2 ↔ 3 cho GND', '#cbd5e1'],
+          [488, 268, 488, 152, 'Cút nối PCT-223 #2 (STAR GND)', 'Chia 3 nhánh Mass riêng: Servo, Logic, Motor', '#94a3b8']
+        ]
+      },
+      w08: {
+        title: 'Dây Cấp Nguồn Công Suất +5V_SERVO (22AWG — Cam/Đỏ)',
+        parts: ['pct1', 'board'],
+        desc: 'Từ <b>Gạt dưới 1\' của PCT-223 #1</b> hàn vào <b>Lỗ B21 trên Board 50*70MM</b> (thanh Hàng 21 có Tụ 1000µF/35V nuôi riêng 3 con Servo SG90).',
+        callouts: [
+          [520, 336, 520, 276, '⚡ DÂY NGUỒN +5V NUÔI 3 SERVO', 'Tách riêng khỏi ESP32 chống sụt áp reset!', '#f97316'],
+          [375, 60, 352, 224, 'Đầu 1: PCT-223 #1 (+5V)', 'Lấy từ Gạt cam dưới #1\'', '#f97316'],
+          [771, 58, 695, 276, 'Đầu 2: Board 50*70MM (Lỗ B21)', 'Nối vào thanh Hàng 21 (+ Tụ 1000µF)', '#fde047']
+        ]
+      },
+      w09: {
+        title: 'Dây Nhánh +5V Nuôi Mạch ESP32 Qua J_VIN & Diode 1N5819',
+        parts: ['pct1', 'board'],
+        desc: 'Từ <b>Gạt dưới 2\' của PCT-223 #1</b> hàn vào <b>Lỗ B16 trên Board 50*70MM</b> (đi qua dây rút J_VIN → Diode 1N5819 → Tụ 470µF trước khi vào ESP32 VIN).',
+        callouts: [
+          [525, 336, 525, 264, '⚡ DÂY NHÁNH +5V VÀO MẠCH LỌC VIN', 'Đi qua J_VIN & Diode chống xông ngược USB', '#ef4444'],
+          [380, 60, 380, 224, 'Đầu 1: PCT-223 #1 (+5V)', 'Lấy từ Gạt cam dưới #2\'', '#f97316'],
+          [771, 58, 695, 264, 'Đầu 2: Board 50*70MM (Lỗ B16)', 'Hàn sang C16 (dây rút J_VIN)', '#fde047']
+        ]
+      },
+      w10: {
+        title: 'Dây Mass Công Suất GND_SERVO (22AWG — Đen)',
+        parts: ['pct2', 'board'],
+        desc: 'Từ <b>Lỗ B23 trên Board 50*70MM</b> (thanh mass của 3 Servo + chân âm Tụ 1000µF) chạy thẳng về <b>Gạt dưới 1\' của PCT-223 #2</b>.',
+        callouts: [
+          [545, 340, 545, 284, '⚡ DÂY MASS RIÊNG CỦA 3 SERVO', 'Xả thẳng dòng giật servo về Star Ground!', '#94a3b8'],
+          [488, 60, 460, 224, 'Đầu 1: PCT-223 #2 (GND)', 'Kẹp vào Gạt cam dưới #1\'', '#cbd5e1'],
+          [771, 58, 695, 284, 'Đầu 2: Board 50*70MM (Lỗ B23)', 'Thanh Hàng 23 (Nâu Servo + C1 âm)', '#94a3b8']
+        ]
+      },
+      w11: {
+        title: 'Dây Mass Sạch GND_LOGIC (Đen)',
+        parts: ['pct2', 'board'],
+        desc: 'Nhánh Mass sạch dành riêng cho vi điều khiển & cảm biến: từ <b>Gạt dưới 2\' của PCT-223 #2</b> hàn vào <b>Lỗ B02 trên Board 50*70MM</b> (thanh GND Hàng 02).',
+        callouts: [
+          [585, 62, 585, 118, '⚡ DÂY MASS SẠCH LOGIC (GND_LOGIC)', 'Cách ly nhiễu xung khỏi cân HX711 24-bit!', '#cbd5e1'],
+          [488, 272, 488, 224, 'Đầu 1: PCT-223 #2 (GND)', 'Lấy từ Gạt cam dưới #2\'', '#94a3b8'],
+          [771, 332, 695, 118, 'Đầu 2: Board 50*70MM (Lỗ B02)', 'Nuôi thanh GND Hàng 02 (A02→R02)', '#4ade80']
+        ]
+      },
+      w12: {
+        title: 'Dây Cấp Nguồn Đã Lọc (~4.65V) Vào Chân ESP32: VIN',
+        parts: ['board', 'esp32'],
+        desc: 'Từ <b>Lỗ P16 trên Board 50*70MM</b> (sau vạch bạc Diode 1N5819 & Tụ 470µF) cắm bằng đầu Dupont Cái vào <b>Chân VIN của ESP32</b>.',
+        callouts: [
+          [868, 336, 868, 232, '⚡ DÂY NGUỒN ~4.65V VÀO ESP32 VIN', 'Đã qua Diode 1N5819 + Tụ lọc 470µF êm phẳng', '#ef4444'],
+          [735, 58, 847, 232, 'Đầu 1: Board 50*70MM (Lỗ P16)', 'Hàn đầu dây vào lỗ P16', '#fde047'],
+          [1075, 255, 893, 232, 'Đầu 2: ESP32 30P (Chân VIN)', 'Cắm đầu Dupont Cái vào chân VIN (Trái)', '#f97316']
+        ]
+      },
+      w13: {
+        title: 'Dây Mass GND Cho ESP32 30P (Đen)',
+        parts: ['board', 'esp32'],
+        desc: 'Từ <b>Lỗ A02 trên Board 50*70MM</b> (thanh GND Logic Hàng 02) cắm đầu Dupont Cái vào <b>Chân GND bên trái của ESP32</b>.',
+        callouts: [
+          [868, 56, 868, 118, '⚡ DÂY GND CHO ESP32', 'Nối từ Lỗ A02 sang chân GND của ESP32', '#94a3b8'],
+          [735, 332, 847, 118, 'Đầu 1: Board 50*70MM (Lỗ A02)', 'Thanh GND Logic Hàng 02', '#cbd5e1'],
+          [1075, 255, 893, 118, 'Đầu 2: ESP32 30P (Chân GND)', 'Chân GND sát cạnh chân VIN', '#60a5fa']
+        ]
+      },
+      w14: {
+        title: 'Dây Nguồn Logic Chuẩn 3.3V Từ ESP32 Cấp Ra Board (Đỏ)',
+        parts: ['esp32', 'board'],
+        desc: 'Lấy điện áp <b>3.3V ổn áp</b> từ <b>Chân 3V3 của ESP32</b> cấp vào <b>Lỗ B01 trên Board 50*70MM</b> để nuôi 3 cảm biến IR, OLED, HX711 và 3 trở kéo R1–R3!',
+        callouts: [
+          [950, 52, 950, 108, '⚡ ĐƯỜNG NGUỒN CHUẨN 3.3V LOGIC', 'Tổng dòng < 50mA — an toàn tuyệt đối cho ESP32!', '#dc2626'],
+          [1110, 268, 996, 262, 'Đầu 1: ESP32 30P (Chân 3V3)', 'Chân 3V3 ở góc phải', '#ef4444'],
+          [735, 332, 847, 108, 'Đầu 2: Board 50*70MM (Lỗ B01)', 'Cấp cho toàn bộ Hàng 01 (B01→Q01)', '#fde047']
+        ]
+      },
+      w15: {
+        title: 'Dây Đỏ Của Thanh Load Cell 5kg → Chân E+ (Excitation +)',
+        parts: ['scale', 'hx711'],
+        desc: '1 trong 4 sợi dây mảnh từ thanh nhôm Load Cell 5kg: <b>Dây màu ĐỎ hàn vào lỗ E+</b> trên mạch xanh lá HX711 (để dây uốn chùng tự nhiên, không kéo căng!).',
+        callouts: [
+          [450, 326, 448, 290, '⚡ DÂY ĐỎ LOAD CELL → HX711: E+', 'Để chùng chữ U tự nhiên, cấm kéo căng!', '#ef4444'],
+          [365, 616, 440, 462, 'Đầu 1: Thanh Load Cell 5kg', 'Dây màu Đỏ (Nguồn nuôi cầu điện trở +)', '#f59e0b'],
+          [612, 118, 556, 178, 'Đầu 2: Mạch HX711', 'Hàn vào lỗ ký hiệu E+', '#4ade80']
+        ]
+      },
+      w16: {
+        title: 'Dây Đen Của Thanh Load Cell 5kg → Chân E- (Excitation -)',
+        parts: ['scale', 'hx711'],
+        desc: '1 trong 4 sợi dây mảnh từ thanh nhôm Load Cell 5kg: <b>Dây màu ĐEN hàn vào lỗ E-</b> trên mạch xanh lá HX711.',
+        callouts: [
+          [450, 326, 451, 290, '⚡ DÂY ĐEN LOAD CELL → HX711: E-', 'Mass cầu điện trở Wheatstone', '#cbd5e1'],
+          [365, 616, 440, 468, 'Đầu 1: Thanh Load Cell 5kg', 'Dây màu Đen (Excitation -)', '#f59e0b'],
+          [612, 118, 556, 186, 'Đầu 2: Mạch HX711', 'Hàn vào lỗ ký hiệu E-', '#4ade80']
+        ]
+      },
+      w17: {
+        title: 'Dây Trắng Của Thanh Load Cell 5kg → Chân A- (Signal -)',
+        parts: ['scale', 'hx711'],
+        desc: 'Tín hiệu vi sai âm từ Load Cell: <b>Dây màu TRẮNG hàn vào lỗ A-</b> trên HX711. (Mẹo: nếu ấn tay xuống cân mà số bị âm thì chỉ cần đổi chỗ dây Trắng A- và Xanh lá A+!).',
+        callouts: [
+          [450, 326, 454, 290, '⚡ DÂY TRẮNG LOAD CELL → HX711: A-', 'Tín hiệu vi sai âm kênh A (mV)', '#f8fafc'],
+          [365, 616, 440, 474, 'Đầu 1: Thanh Load Cell 5kg', 'Dây màu Trắng (Signal -)', '#f59e0b'],
+          [612, 118, 556, 194, 'Đầu 2: Mạch HX711', 'Hàn vào lỗ ký hiệu A-', '#4ade80']
+        ]
+      },
+      w18: {
+        title: 'Dây Xanh Lá Của Thanh Load Cell 5kg → Chân A+ (Signal +)',
+        parts: ['scale', 'hx711'],
+        desc: 'Tín hiệu vi sai dương từ Load Cell: <b>Dây màu XANH LÁ hàn vào lỗ A+</b> trên mạch HX711.',
+        callouts: [
+          [450, 326, 457, 290, '⚡ DÂY XANH LÁ LOAD CELL → HX711: A+', 'Tín hiệu vi sai dương kênh A (mV)', '#4ade80'],
+          [365, 616, 440, 480, 'Đầu 1: Thanh Load Cell 5kg', 'Dây màu Xanh lá (Signal +)', '#f59e0b'],
+          [612, 118, 556, 202, 'Đầu 2: Mạch HX711', 'Hàn vào lỗ ký hiệu A+', '#4ade80']
+        ]
+      },
+      w19: {
+        title: 'Cặp Dây Nguồn 3.3V & GND Cho Mạch HX711',
+        parts: ['hx711', 'board'],
+        desc: 'Cấp nguồn sạch <b>3.3V từ Lỗ Q01</b> và <b>GND từ Lỗ Q02</b> trên Board 50*70MM sang chân VCC & GND của HX711 (TUYỆT ĐỐI không cấp 5V cho HX711!).',
+        callouts: [
+          [645, 114, 681, 176, '⚡ CẶP DÂY NGUỒN 3.3V & GND CHO HX711', 'Bắt buộc nuôi bằng 3.3V để chân DT ≤ 3.3V!', '#ef4444'],
+          [580, 265, 612, 226, 'Đầu 1: Mạch HX711', 'Chân VCC và chân GND', '#4ade80'],
+          [780, 332, 695, 176, 'Đầu 2: Board 50*70MM', 'VCC → Lỗ Q01 (3.3V) | GND → Lỗ Q02', '#fde047']
+        ]
+      },
+      w20: {
+        title: 'Dây Xung Nhịp HX711: SCK ← ESP32: Chân D23 (Dupont Cái–Cái)',
+        parts: ['hx711', 'esp32'],
+        desc: 'Cắm thẳng 1 sợi dây <b>Dupont Cái–Cái</b> từ <b>Chân D23 của ESP32</b> sang <b>Chân SCK của HX711</b> (không cần qua board hàn trung gian để sạch nhiễu!).',
+        callouts: [
+          [850, 46, 850, 78, '⚡ DÂY CLOCK CÂN: HX711 SCK ← ESP32 D23', 'Cắm thẳng dây Dupont Cái–Cái (Mức áp 3.3V)', '#f472b6'],
+          [600, 265, 668, 190, 'Đầu 1: Mạch HX711', 'Chân SCK (Serial Clock)', '#4ade80'],
+          [1120, 74, 1000, 128, 'Đầu 2: ESP32 30P', 'Chân D23 (Hàng phải)', '#60a5fa']
+        ]
+      },
+      w21: {
+        title: 'Dây Dữ Liệu Cân 24-Bit HX711: DT → ESP32: Chân D19 (Dupont Cái–Cái)',
+        parts: ['hx711', 'esp32'],
+        desc: 'Cắm thẳng 1 sợi dây <b>Dupont Cái–Cái</b> từ <b>Chân DT (DOUT) của HX711</b> về <b>Chân D19 của ESP32</b> để đọc khối lượng bưu kiện 10 lần/giây.',
+        callouts: [
+          [850, 46, 850, 82, '⚡ DÂY DATA CÂN: HX711 DT → ESP32 D19', 'Cắm thẳng dây Dupont Cái–Cái (24-bit ADC)', '#c084fc'],
+          [600, 265, 668, 202, 'Đầu 1: Mạch HX711', 'Chân DT / DOUT', '#4ade80'],
+          [1120, 255, 1000, 172, 'Đầu 2: ESP32 30P', 'Chân D19 (Hàng phải)', '#60a5fa']
+        ]
+      },
+      w22: {
+        title: 'Dây Xung Nhịp I2C OLED: SCL ← ESP32: Chân D22 (Dupont Cái–Cái)',
+        parts: ['oled', 'esp32'],
+        desc: 'Cắm thẳng dây <b>Dupont Cái–Cái</b> nối <b>Chân D22 của ESP32</b> sang <b>Chân SCL của màn hình OLED 0.96"</b>.',
+        callouts: [
+          [1045, 64, 1016, 144, '⚡ DÂY I2C CLOCK: OLED SCL ← ESP32 D22', 'Cắm thẳng dây Dupont Cái–Cái', '#fde047'],
+          [1140, 260, 1032, 144, 'Đầu 1: OLED 0.96" I2C', 'Chân SCL (Chân thứ 3)', '#60a5fa'],
+          [910, 62, 1000, 144, 'Đầu 2: ESP32 30P', 'Chân D22 (Hàng phải)', '#4ade80']
+        ]
+      },
+      w23: {
+        title: 'Dây Dữ Liệu I2C OLED: SDA ↔ ESP32: Chân D21 (Dupont Cái–Cái)',
+        parts: ['oled', 'esp32'],
+        desc: 'Cắm thẳng dây <b>Dupont Cái–Cái</b> nối <b>Chân D21 của ESP32</b> sang <b>Chân SDA của màn hình OLED 0.96"</b> (địa chỉ I2C 0x3C).',
+        callouts: [
+          [1045, 64, 1016, 158, '⚡ DÂY I2C DATA: OLED SDA ↔ ESP32 D21', 'Cắm thẳng dây Dupont Cái–Cái', '#60a5fa'],
+          [1140, 260, 1032, 158, 'Đầu 1: OLED 0.96" I2C', 'Chân SDA (Chân thứ 4)', '#fde047'],
+          [910, 62, 1000, 158, 'Đầu 2: ESP32 30P', 'Chân D21 (Hàng phải)', '#4ade80']
+        ]
+      },
+      w24: {
+        title: 'Cặp Dây Nguồn 3.3V & GND Cho Màn Hình OLED 0.96"',
+        parts: ['oled', 'board'],
+        desc: 'Từ <b>Lỗ P01 (3.3V)</b> và <b>Lỗ P02 (GND)</b> trên Board 50*70MM cấp vào chân VCC & GND của OLED 0.96" (chú ý kiểm tra đúng thứ tự chữ GND – VCC in trên viền OLED!).',
+        callouts: [
+          [955, 52, 1012, 116, '⚡ CẶP DÂY NGUỒN 3.3V & GND CHO OLED', 'Nhìn kỹ chữ GND - VCC trên mạch OLED trước khi cắm!', '#ef4444'],
+          [1140, 260, 1032, 126, 'Đầu 1: OLED 0.96" I2C', 'Chân VCC (3.3V) & Chân GND', '#60a5fa'],
+          [750, 332, 847, 108, 'Đầu 2: Board 50*70MM', 'VCC → Lỗ P01 | GND → Lỗ P02', '#fde047']
+        ]
+      },
+      w25: {
+        title: 'Bó 3 Dây Từ Cảm Biến IR_BIN1 Lên Board 50*70MM (Cột C)',
+        parts: ['ir1', 'board'],
+        desc: '3 sợi dây của <b>IR_BIN1</b> đi thẳng vào cùng <b>Cột C</b> trên Board 50*70MM: <b>VCC → Lỗ C01 (3.3V)</b>, <b>GND → Lỗ C02</b>, <b>OUT → Lỗ C05</b> (hàn chập với chân dưới trở kéo R1 ở D05!).',
+        callouts: [
+          [545, 336, 679, 300, '⚡ CÁP 3 DÂY TỪ IR_BIN1 VÀO CỘT C BOARD', 'Cấp 3.3V + kéo trở R1 (10kΩ) lên 3.3V!', '#22d3ee'],
+          [679, 418, 679, 366, 'Đầu 1: Cảm biến IR_BIN1', '3 chân: VCC • GND • OUT(DO)', '#38bdf8'],
+          [605, 118, 728, 288, 'Đầu 2: Board 50*70MM', 'C01(VCC) • C02(GND) • C05(OUT nối R1)', '#fde047']
+        ]
+      },
+      w26: {
+        title: 'Dây Tín Hiệu IR_BIN1 (Đã Có Trở Kéo 3.3V) → ESP32: Chân D34',
+        parts: ['board', 'esp32', 'ir1'],
+        desc: 'Từ <b>Lỗ E05</b> (thuộc cụm 3 lỗ C05–D05–E05 đã có trở R1=10kΩ kéo lên 3.3V) cắm đầu Dupont Cái vào <b>Chân D34 của ESP32</b> (vì chân D34 không có điện trở kéo nội!).',
+        callouts: [
+          [868, 54, 868, 148, '⚡ TÍN HIỆU IR_BIN1: LỖ E05 → ESP32 D34', 'Mức bình thường 3.3V, có hộp chắn tụt xuống 0V (LOW)', '#22d3ee'],
+          [615, 118, 847, 148, 'Đầu 1: Board 50*70MM (Lỗ E05)', 'Cụm hàn C05–D05(R1)–E05', '#fde047'],
+          [1080, 255, 893, 148, 'Đầu 2: ESP32 30P (Chân D34)', 'Chân Input-Only bên trái', '#38bdf8']
+        ]
+      },
+      w27: {
+        title: 'Bó 3 Dây Từ Cảm Biến IR_BIN2 Lên Board 50*70MM (Cột H)',
+        parts: ['ir2', 'board'],
+        desc: '3 sợi dây của <b>IR_BIN2</b> đi thẳng vào cùng <b>Cột H</b> trên Board: <b>VCC → Lỗ H01 (3.3V)</b>, <b>GND → Lỗ H02</b>, <b>OUT → Lỗ H05</b> (hàn chập với trở kéo R2 ở I05!).',
+        callouts: [
+          [865, 344, 865, 296, '⚡ CÁP 3 DÂY TỪ IR_BIN2 VÀO CỘT H BOARD', 'Cấp 3.3V + kéo trở R2 (10kΩ) lên 3.3V!', '#38bdf8'],
+          [963, 418, 963, 366, 'Đầu 1: Cảm biến IR_BIN2', '3 chân: VCC • GND • OUT(DO)', '#60a5fa'],
+          [605, 118, 770, 288, 'Đầu 2: Board 50*70MM', 'H01(VCC) • H02(GND) • H05(OUT nối R2)', '#fde047']
+        ]
+      },
+      w28: {
+        title: 'Dây Tín Hiệu IR_BIN2 (Đã Có Trở Kéo 3.3V) → ESP32: Chân D35',
+        parts: ['board', 'esp32', 'ir2'],
+        desc: 'Từ <b>Lỗ J05</b> (cụm H05–I05–J05 có trở R2=10kΩ kéo lên 3.3V) cắm đầu Dupont Cái vào <b>Chân D35 của ESP32</b>.',
+        callouts: [
+          [868, 54, 868, 158, '⚡ TÍN HIỆU IR_BIN2: LỖ J05 → ESP32 D35', 'Báo hộp NORMAL đã tới cửa Máng 2', '#38bdf8'],
+          [615, 118, 847, 158, 'Đầu 1: Board 50*70MM (Lỗ J05)', 'Cụm hàn H05–I05(R2)–J05', '#fde047'],
+          [1080, 255, 893, 158, 'Đầu 2: ESP32 30P (Chân D35)', 'Chân Input-Only bên trái', '#60a5fa']
+        ]
+      },
+      w29: {
+        title: 'Bó 3 Dây Từ Cảm Biến IR_BIN3 Lên Board 50*70MM (Cột M)',
+        parts: ['ir3', 'board'],
+        desc: '3 sợi dây của <b>IR_BIN3</b> (cuối băng) đi vào <b>Cột M</b> trên Board: <b>VCC → Lỗ M01 (3.3V)</b>, <b>GND → Lỗ M02</b>, <b>OUT → Lỗ M05</b> (hàn chập với trở kéo R3 ở N05!).',
+        callouts: [
+          [1035, 344, 1035, 296, '⚡ CÁP 3 DÂY TỪ IR_BIN3 VÀO CỘT M BOARD', 'Cấp 3.3V + kéo trở R3 (10kΩ) lên 3.3V!', '#818cf8'],
+          [1223, 418, 1223, 366, 'Đầu 1: Cảm biến IR_BIN3', 'Đặt cuối băng trước Máng 3 OVERLOAD', '#60a5fa'],
+          [605, 118, 812, 288, 'Đầu 2: Board 50*70MM', 'M01(VCC) • M02(GND) • M05(OUT nối R3)', '#fde047']
+        ]
+      },
+      w30: {
+        title: 'Dây Tín Hiệu IR_BIN3 (Đã Có Trở Kéo 3.3V) → ESP32: Chân VP',
+        parts: ['board', 'esp32', 'ir3'],
+        desc: 'Từ <b>Lỗ O05</b> (cụm M05–N05–O05 có trở R3=10kΩ kéo lên 3.3V) cắm đầu Dupont Cái vào <b>Chân VP (GPIO36) của ESP32</b>.',
+        callouts: [
+          [868, 54, 868, 132, '⚡ TÍN HIỆU IR_BIN3: LỖ O05 → ESP32 VP', 'Xác nhận kiện OVERLOAD đi qua cuối băng', '#818cf8'],
+          [615, 118, 847, 132, 'Đầu 1: Board 50*70MM (Lỗ O05)', 'Cụm hàn M05–N05(R3)–O05', '#fde047'],
+          [1080, 255, 893, 132, 'Đầu 2: ESP32 30P (Chân VP)', 'Chân VP = GPIO36 bên trái', '#c084fc']
+        ]
+      },
+      w31: {
+        title: 'Cặp Dây Nguồn +5V & GND Cho Servo SG90 #1 (FEEDER)',
+        parts: ['feeder', 'board'],
+        desc: 'Dây <b>Đỏ (V+)</b> hàn/cắm vào <b>Lỗ J21 (5V_SERVO)</b> và dây <b>Nâu (GND)</b> vào <b>Lỗ J23 (GND_SERVO)</b> trên Board 50*70MM (được Tụ 1000µF bù dòng tức thời!).',
+        callouts: [
+          [550, 248, 550, 292, '⚡ NGUỒN 5V & GND CỦA SG90 #1 FEEDER', 'Lấy từ thanh 5V_SERVO có Tụ 1000µF/35V!', '#f97316'],
+          [305, 415, 366, 366, 'Đầu 1: Servo SG90 #1 FEEDER', 'Dây Đỏ (V+) & Dây Nâu (GND)', '#fb923c'],
+          [771, 56, 795, 288, 'Đầu 2: Board 50*70MM', 'Đỏ → Lỗ J21  |  Nâu → Lỗ J23', '#fde047']
+        ]
+      },
+      w32: {
+        title: 'Dây Xung Điều Khiển PWM Của SG90 #1 FEEDER → ESP32: Chân D18',
+        parts: ['feeder', 'esp32'],
+        desc: 'Dây màu <b>Cam (PWM 50Hz)</b> của SG90 #1 FEEDER cắm thẳng vào <b>Chân D18 của ESP32</b> (90° đứng nghỉ, 30° gạt hộp khỏi cân sau khi ổn định 1 giây).',
+        callouts: [
+          [620, 248, 620, 300, '⚡ DÂY CAM PWM SG90 #1 → ESP32 D18', 'Xung 50Hz: 90° nghỉ tách cân, 30° đẩy hộp!', '#fde047'],
+          [305, 415, 382, 302, 'Đầu 1: Servo SG90 #1 FEEDER', 'Dây màu Cam (Tín hiệu PWM)', '#f97316'],
+          [1115, 255, 1000, 180, 'Đầu 2: ESP32 30P', 'Cắm thẳng chân D18 (Hàng phải)', '#60a5fa']
+        ]
+      },
+      w33: {
+        title: 'Cặp Dây Nguồn +5V & GND Cho Servo SG90 #2 (LIGHT)',
+        parts: ['sg2', 'board'],
+        desc: 'Dây <b>Đỏ (V+)</b> vào <b>Lỗ M21 (5V_SERVO)</b> và dây <b>Nâu (GND)</b> vào <b>Lỗ M23 (GND_SERVO)</b> trên Board 50*70MM.',
+        callouts: [
+          [590, 248, 758, 296, '⚡ NGUỒN 5V & GND CỦA SG90 #2 LIGHT', 'Ăn thanh công suất 5V_SERVO trên Board', '#f97316'],
+          [758, 418, 758, 366, 'Đầu 1: Servo SG90 #2 LIGHT', 'Dây Đỏ (V+) & Dây Nâu (GND)', '#2dd4bf'],
+          [771, 56, 758, 288, 'Đầu 2: Board 50*70MM', 'Đỏ → Lỗ M21  |  Nâu → Lỗ M23', '#fde047']
+        ]
+      },
+      w34: {
+        title: 'Dây Xung Điều Khiển PWM Của SG90 #2 LIGHT → ESP32: Chân RX2',
+        parts: ['sg2', 'esp32'],
+        desc: 'Dây màu <b>Cam (PWM)</b> của SG90 #2 LIGHT cắm thẳng vào <b>Chân RX2 (tức GPIO16) trên ESP32 30P</b>.',
+        callouts: [
+          [900, 252, 900, 300, '⚡ DÂY CAM PWM SG90 #2 → ESP32 RX2', 'RX2 trên bo 30 chân chính là GPIO16!', '#2dd4bf'],
+          [758, 418, 776, 304, 'Đầu 1: Servo SG90 #2 LIGHT', 'Dây màu Cam (Tín hiệu PWM)', '#f97316'],
+          [1115, 255, 1000, 208, 'Đầu 2: ESP32 30P', 'Cắm chân khắc chữ RX2 (Hàng phải)', '#fde047']
+        ]
+      },
+      w35: {
+        title: 'Cặp Dây Nguồn +5V & GND Cho Servo SG90 #3 (NORMAL)',
+        parts: ['sg3', 'board'],
+        desc: 'Dây <b>Đỏ (V+)</b> vào <b>Lỗ P21 (5V_SERVO)</b> và dây <b>Nâu (GND)</b> vào <b>Lỗ P23 (GND_SERVO)</b> trên Board 50*70MM.',
+        callouts: [
+          [910, 248, 910, 292, '⚡ NGUỒN 5V & GND CỦA SG90 #3 NORMAL', 'Ăn thanh công suất 5V_SERVO trên Board', '#f97316'],
+          [1042, 418, 1042, 366, 'Đầu 1: Servo SG90 #3 NORMAL', 'Dây Đỏ (V+) & Dây Nâu (GND)', '#fb7185'],
+          [771, 56, 832, 288, 'Đầu 2: Board 50*70MM', 'Đỏ → Lỗ P21  |  Nâu → Lỗ P23', '#fde047']
+        ]
+      },
+      w36: {
+        title: 'Dây Xung Điều Khiển PWM Của SG90 #3 NORMAL → ESP32: Chân TX2',
+        parts: ['sg3', 'esp32'],
+        desc: 'Dây màu <b>Cam (PWM)</b> của SG90 #3 NORMAL cắm thẳng vào <b>Chân TX2 (tức GPIO17) trên ESP32 30P</b>.',
+        callouts: [
+          [1160, 252, 1056, 250, '⚡ DÂY CAM PWM SG90 #3 → ESP32 TX2', 'TX2 trên bo 30 chân chính là GPIO17!', '#fb7185'],
+          [1042, 418, 1056, 304, 'Đầu 1: Servo SG90 #3 NORMAL', 'Dây màu Cam (Tín hiệu PWM)', '#f97316'],
+          [944, 60, 1000, 196, 'Đầu 2: ESP32 30P', 'Cắm chân khắc chữ TX2 (Hàng phải)', '#fde047']
+        ]
+      },
+      w37: {
+        title: 'Dây Lệnh Điều Khiển Motor Từ ESP32: D13 → Board Lỗ J07 (Có Trở R4)',
+        parts: ['esp32', 'board'],
+        desc: 'Hàn ngay hôm nay! Từ <b>Chân D13 của ESP32</b> vào <b>Lỗ J07 trên Board 50*70MM</b> (nối chung với điện trở R4=10kΩ kéo xuống GND để Motor không bao giờ tự vọt chạy lúc mới cấp điện).',
+        callouts: [
+          [868, 336, 868, 218, '⚡ TÍN HIỆU MOTOR: ESP32 D13 → LỖ J07', 'Có trở R4=10kΩ kéo xuống GND an toàn lúc boot!', '#60a5fa'],
+          [1080, 255, 893, 218, 'Đầu 1: ESP32 30P (Chân D13)', 'Mức HIGH (3.3V) = Chạy, LOW (0V) = Dừng', '#38bdf8'],
+          [735, 58, 847, 218, 'Đầu 2: Board 50*70MM (Lỗ J07)', 'Hàn chập cụm J07–K07(R4)–L07(TRIG)', '#fde047']
+        ]
+      },
+      w38: {
+        title: 'Cặp Dây Chờ Kích MOSFET D4184: Lỗ L07 (TRIG) & L02 (GND) [Đợi Ship]',
+        parts: ['board', 'd4184'],
+        desc: 'Hôm nay bạn hàn sẵn 2 sợi dây Dupont Cái chờ ở <b>Lỗ L07 (tín hiệu D13)</b> và <b>Lỗ L02 (GND Logic)</b>; khi mạch D4184 ship tới chỉ việc rút ra cắm vào chân <b>TRIG/PWM & GND</b> của D4184!',
+        callouts: [
+          [1150, 46, 1150, 78, '⚡ CẶP DÂY CHỜ KÍCH MODULE D4184 (3.3V)', 'Hàn chờ sẵn hôm nay — hàng về cắm 10 giây xong!', '#60a5fa'],
+          [735, 332, 847, 224, 'Đầu 1: Board 50*70MM', 'Lỗ L07 (TRIG/D13)  &  Lỗ L02 (GND)', '#fde047'],
+          [1430, 268, 1430, 220, 'Đầu 2: MOSFET D4184 (Đợi ship)', 'Cắm vào header J1: TRIG/PWM & GND', '#f59e0b']
+        ]
+      },
+      w39: {
+        title: 'Dây Cấp Nguồn Công Suất +5V Cho D4184: VIN+ [Đợi Ship]',
+        parts: ['pct1', 'd4184'],
+        desc: 'Khi D4184 về: bật <b>Gạt cam dưới #3\' của Cút PCT-223 #1 (+5V)</b> kẹp dây 22AWG nối thẳng sang cọc vít xanh <b>VIN+ của D4184</b>.',
+        callouts: [
+          [920, 286, 920, 248, '⚡ DÂY NGUỒN +5V MOTOR (Đợi D4184 về)', 'Dùng dây 22AWG từ Gạt #3\' của PCT #1', '#f97316'],
+          [380, 60, 408, 232, 'Đầu 1: PCT-223 #1 (+5V)', 'Gạt cam dưới #3\' đang chừa sẵn!', '#ef4444'],
+          [1430, 62, 1392, 220, 'Đầu 2: MOSFET D4184', 'Vặn chặt vào domino xanh VIN+', '#fbbf24']
+        ]
+      },
+      w40: {
+        title: 'Dây Mass Công Suất GND Cho D4184: VIN- [Đợi Ship]',
+        parts: ['pct2', 'd4184'],
+        desc: 'Khi D4184 về: bật <b>Gạt cam dưới #3\' của Cút PCT-223 #2 (GND)</b> kẹp dây 22AWG nối thẳng sang cọc vít xanh <b>VIN- của D4184</b> (dòng motor về thẳng Star Ground!).',
+        callouts: [
+          [950, 294, 950, 256, '⚡ DÂY MASS MOTOR VỀ THẲNG STAR GROUND', 'Không đi vòng qua ESP32 nên không bao giờ nhiễu!', '#94a3b8'],
+          [495, 60, 516, 232, 'Đầu 1: PCT-223 #2 (GND)', 'Gạt cam dưới #3\' đang chừa sẵn!', '#cbd5e1'],
+          [1430, 62, 1408, 220, 'Đầu 2: MOSFET D4184', 'Vặn chặt vào domino xanh VIN-', '#fbbf24']
+        ]
+      },
+      w41: {
+        title: 'Cặp Dây Ra Tải Motor: D4184 (OUT+/OUT-) → Motor Xanh 1:90 [Đợi Ship]',
+        parts: ['d4184', 'motor'],
+        desc: 'Từ domino <b>OUT+ / OUT- của D4184</b> hàn vào 2 cực <b>M+ / M- của Motor Xanh 1:90</b>. Chú ý: <b>vạch trắng của Diode FR207 bắt buộc nằm cùng bên cực M+ (OUT+)</b>!',
+        callouts: [
+          [1390, 282, 1390, 236, '⚡ CẶP DÂY RA MOTOR XANH 1:90', 'Nếu băng chạy ngược chiều: đảo M+/M- trước FR207!', '#ef4444'],
+          [1430, 62, 1459, 220, 'Đầu 1: MOSFET D4184', 'Domino vít xanh VOUT+ và VOUT-', '#f59e0b'],
+          [1155, 165, 1265, 165, 'Đầu 2: Motor Xanh 1:90', 'Cực M+ (vạch trắng FR207) & Cực M- (+ tụ 104)', '#60a5fa']
+        ]
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderCallouts(callouts) {
+      const layer = document.getElementById('calloutLayer');
+      let svgHtml = [];
+      (callouts || []).forEach(([cx, cy, tx, ty, head, sub, col]) => {
+        const w = Math.max(head.length, sub.length) * 6.7 + 28;
+        const h = 44;
+        const rx = Math.max(14, Math.min(1586 - w, cx - w / 2));
+        const ry = Math.max(10, Math.min(935 - h, cy - h / 2));
+        const anchorX = rx + w / 2;
+        const anchorY = cy < ty ? ry + h : ry;
+        svgHtml.push(
+          `<g filter="url(#badgeShadow)">` +
+          `<line x1="${anchorX.toFixed(1)}" y1="${anchorY.toFixed(1)}" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="2.3" stroke-dasharray="4,3"/>` +
+          `<circle cx="${tx}" cy="${ty}" r="5" fill="${col}" stroke="#0f172a" stroke-width="1.5"/>` +
+          `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="8" fill="#0f172a" fill-opacity="0.95" stroke="${col}" stroke-width="2"/>` +
+          `<text x="${(rx + w / 2).toFixed(1)}" y="${(ry + 18).toFixed(1)}" fill="${col}" font-size="11.8" font-weight="bold" text-anchor="middle">${escapeHtml(head)}</text>` +
+          `<text x="${(rx + w / 2).toFixed(1)}" y="${(ry + 35).toFixed(1)}" fill="#f8fafc" font-size="11" text-anchor="middle">${escapeHtml(sub)}</text>` +
+          `</g>`
+        );
+      });
+      layer.innerHTML = svgHtml.join('');
+    }
+
+    function hoverWire(wireId, enter) {
+      if (activePart || activeWire || curMasterGrp === 'none') return;
+      const wInfo = WIRE_GRAPH[wireId];
+      const targets = new Set(wInfo && wInfo.siblings ? wInfo.siblings : [wireId]);
+      document.querySelectorAll('.fomex-wire').forEach(w => {
+        if (targets.has(w.dataset.wire)) {
+          const bw = parseFloat(w.dataset.basew || '3');
+          w.setAttribute('stroke-width', enter ? String(bw + 2.2) : String(bw));
+          if (enter) w.setAttribute('filter', 'url(#softWireGlow)');
+          else w.removeAttribute('filter');
+        }
+      });
+    }
+
+    function selectWire(wireId) {
+      if (activeWire === wireId) {
+        clearPartSelection();
+        return;
+      }
+      activePart = null;
+      activeWire = wireId;
+      const wInfo = WIRE_GRAPH[wireId];
+      if (!wInfo) return;
+
+      document.getElementById('btnClearSel').classList.remove('hidden');
+
+      const partChips = wInfo.parts.map(p => {
+        const lbl = PART_GRAPH[p] ? PART_GRAPH[p].title.split(' (')[0].split(' —')[0] : p;
+        return `<button onclick="selectPart('${p}')" class="inline-block px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 font-semibold mr-1 mb-1 transition">${lbl} ↗</button>`;
+      }).join('');
+
+      document.getElementById('masterInfoText').innerHTML =
+        `<div class="font-bold text-sm text-cyan-300 mb-0.5">⚡ Đang soi dây: ${wInfo.title}</div>` +
+        `<div class="mb-1">${wInfo.desc}</div>` +
+        `<div><span class="text-[var(--muted-foreground)] font-semibold mr-1">2 đầu dây gắn với:</span>${partChips}</div>`;
+
+      document.getElementById('inspectorAction').innerHTML = wInfo.parts.includes('board')
+        ? `<button onclick="switchTab('board')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">🔍 Soi lỗ hàn trên Board →</button>`
+        : `<button onclick="clearPartSelection()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Hiện lại toàn bộ</button>`;
+
+      // 1. Highlight ONLY the linked endpoint components, dim the rest softly!
+      const keepParts = new Set(wInfo.parts);
+      document.querySelectorAll('.fomex-part').forEach(el => {
+        const pid = el.dataset.part;
+        if (keepParts.has(pid)) {
+          el.style.opacity = '1';
+          el.style.filter = 'drop-shadow(0 0 10px rgba(56, 189, 248, 0.85))';
+        } else {
+          el.style.opacity = '0.24';
+          el.style.filter = 'none';
+        }
+      });
+
+      // 2. Softly glow THIS wire (and sibling U-jumper if paired), dim all other wires!
+      const glowWires = new Set(wInfo.siblings || [wireId]);
+      document.querySelectorAll('.fomex-wire').forEach(w => {
+        const baseW = parseFloat(w.dataset.basew || '3');
+        if (glowWires.has(w.dataset.wire)) {
+          w.style.opacity = '1';
+          w.setAttribute('stroke-width', String(baseW + 2.4));
+          w.setAttribute('filter', 'url(#softWireGlow)');
+          w.classList.add('wire-active-glow');
+        } else {
+          w.style.opacity = '0.07';
+          w.setAttribute('stroke-width', String(baseW));
+          w.removeAttribute('filter');
+          w.classList.remove('wire-active-glow');
+        }
+      });
+
+      // 3. Render floating callouts for the wire & its two endpoints!
+      renderCallouts(wInfo.callouts);
+    }
+
+    function initWireHitTargets() {
+      const hitLayer = document.getElementById('wireHitLayer');
+      let hits = [];
+      document.querySelectorAll('.fomex-wire').forEach(w => {
+        const wid = w.dataset.wire;
+        const d = w.getAttribute('d');
+        if (wid && d) {
+          hits.push(
+            `<path d="${d}" stroke="transparent" stroke-width="14" pointer-events="stroke" class="cursor-pointer" ` +
+            `onclick="event.stopPropagation(); selectWire('${wid}')" ` +
+            `onmouseenter="hoverWire('${wid}', true)" onmouseleave="hoverWire('${wid}', false)"/>`
+          );
+        }
+      });
+      hitLayer.innerHTML = hits.join('');
+    }
+
+    function selectPart(partId) {
+      if (activePart === partId) {
+        clearPartSelection();
+        return;
+      }
+      activeWire = null;
+      activePart = partId;
+      const info = PART_GRAPH[partId];
+      if (!info) return;
+
+      document.getElementById('btnClearSel').classList.remove('hidden');
+
+      const peerChips = info.peers.map(p => {
+        const lbl = PART_GRAPH[p] ? PART_GRAPH[p].title.split(' (')[0].split(' —')[0] : p;
+        return `<button onclick="selectPart('${p}')" class="inline-block px-2 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 font-semibold mr-1 mb-1 transition">${lbl} ↗</button>`;
+      }).join('');
+      document.getElementById('masterInfoText').innerHTML =
+        `<div class="font-bold text-sm text-amber-400 mb-0.5">★ Đang soi linh kiện: ${info.title}</div>` +
+        `<div class="mb-1">${info.desc}</div>` +
+        `<div><span class="text-[var(--muted-foreground)] font-semibold mr-1">Nối trực tiếp với:</span>${peerChips}</div>`;
+
+      document.getElementById('inspectorAction').innerHTML = info.actionBtn
+        ? `<button onclick="switchTab('board')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">🔍 Mở Phóng To 50 Lỗ Hàn →</button>`
+        : `<button onclick="clearPartSelection()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Hiện lại toàn bộ</button>`;
+
+      const keepSet = new Set([partId, ...info.peers]);
+      document.querySelectorAll('.fomex-part').forEach(el => {
+        const pid = el.dataset.part;
+        if (pid === partId) {
+          el.style.opacity = '1';
+          el.style.filter = 'drop-shadow(0 0 10px rgba(250, 204, 21, 0.85))';
+        } else if (keepSet.has(pid)) {
+          el.style.opacity = '0.96';
+          el.style.filter = 'drop-shadow(0 0 6px rgba(56, 189, 248, 0.55))';
+        } else {
+          el.style.opacity = '0.24';
+          el.style.filter = 'none';
+        }
+      });
+
+      document.querySelectorAll('.fomex-wire').forEach(w => {
+        const owners = (w.dataset.owners || '').split(',');
+        const baseW = parseFloat(w.dataset.basew || '3');
+        if (owners.includes(partId)) {
+          w.style.opacity = '1';
+          w.setAttribute('stroke-width', String(baseW + 1.6));
+          w.setAttribute('filter', 'url(#softWireGlow)');
+          w.classList.add('wire-active-glow');
+        } else {
+          w.style.opacity = '0.07';
+          w.setAttribute('stroke-width', String(baseW));
+          w.removeAttribute('filter');
+          w.classList.remove('wire-active-glow');
+        }
+      });
+
+      renderCallouts(info.callouts);
+    }
+
+    function clearPartSelection() {
+      activePart = null;
+      activeWire = null;
+      document.getElementById('btnClearSel').classList.add('hidden');
+      document.getElementById('calloutLayer').innerHTML = '';
+      document.getElementById('inspectorAction').innerHTML = '';
+      document.getElementById('masterInfoText').innerHTML =
+        `<b>👆 Bấm trực tiếp vào bất kỳ LINH KIỆN hoặc SỢI DÂY nào trên Fomex</b> (thử bấm nhanh: <button onclick="selectWire('w21')" class="underline text-purple-400 font-semibold">Dây DT Cân</button>, <button onclick="selectWire('w08')" class="underline text-orange-400 font-semibold">Dây 5V Servo</button>, <button onclick="selectPart('hx711')" class="underline text-emerald-400 font-semibold">HX711</button>, <button onclick="selectPart('sg2')" class="underline text-sky-400 font-semibold">SG90 #2</button>, <button onclick="selectPart('board')" class="underline text-green-400 font-semibold">Board 50*70MM</button>) để làm sáng và xem chú thích!`;
+
+      document.querySelectorAll('.fomex-part').forEach(el => {
+        el.style.opacity = '1';
+        el.style.filter = 'url(#sh)';
+      });
+      document.querySelectorAll('.fomex-wire').forEach(w => {
+        const baseW = w.dataset.basew || '3';
+        if (curMasterGrp === 'none') w.style.opacity = '0';
+        else if (curMasterGrp === 'all') w.style.opacity = '0.92';
+        else w.style.opacity = (w.dataset.mgrp === curMasterGrp) ? '1' : '0.08';
+        w.setAttribute('stroke-width', baseW);
+        w.removeAttribute('filter');
+        w.classList.remove('wire-active-glow');
+      });
+    }
+
+    function setMasterFilter(grp) {
+      curMasterGrp = grp;
+      clearPartSelection();
+      document.getElementById('wireHitLayer').style.display = (grp === 'none') ? 'none' : 'block';
+      document.querySelectorAll('.mgrp-btn').forEach(b => {
+        b.className = b.dataset.mgrp === grp
+          ? 'mgrp-btn px-2.5 py-1.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'mgrp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+      });
+    }
+
+    // =========================================================================
+    // TAB 2: 50*70MM HOLE-BY-HOLE DATA & RENDERER
+    // =========================================================================
+    const STEP_TEXT = {
+      all: '<b>Đang hiện toàn bộ 50 lỗ ĐƯỢC DÙNG (sáng rực) trên tổng số 432 lỗ:</b> Toàn bộ <b>382 lỗ KHÔNG DÙNG đã được làm mờ chìm hẳn</b> để bạn đếm ô dễ như bàn cờ!',
+      s1: '<b>Bước 1 — Cắm 4 con Điện trở 10kΩ:</b> <b>R1 (D01–D05)</b>, <b>R2 (I01–I05)</b>, <b>R3 (N01–N05)</b> kéo lên Hàng 01 (3.3V); riêng <b>R4 (K02–K07)</b> kéo xuống Hàng 02 (GND).',
+      s2: '<b>Bước 2 — Cắm Diode 1N5819 &amp; 4 Tụ điện:</b> <b>1N5819 (F16→J16, vạch bạc ở J16)</b>, <b>Tụ 470µF (dài+ L16, sọc trắng- L18)</b>, <b>Tụ 104 (N16–N18)</b>, <b>Tụ 1000µF (dài+ D21, sọc trắng- D23)</b>, <b>Tụ 104 (G21–G23)</b>.',
+      s3: '<b>Bước 3 — Cắm 3 Nút nhấn 2 chân:</b> <b>PLUS (C11–E11)</b>, <b>SET (I11–K11)</b>, <b>MINUS (N11–P11)</b>.',
+      s4: '<b>Bước 4 — Hàn 4 dây nguồn từ Cút PCT-223 vào Cột B:</b> <b>B02</b> &amp; <b>B23</b> (từ PCT#2 GND); <b>B16</b> &amp; <b>B21</b> (từ PCT#1 +5V); dây rút <b>J_VIN (C16↔E16)</b>.',
+      s5: '<b>Bước 5 — Hàn dây Dupont ra ESP32, 3 IR, OLED, HX711 &amp; 3 Servo</b> theo nhãn chữ trên từng lỗ sáng rồi lật sang Mặt Dưới kéo thiếc!'
+    };
+
+    const USED = {
+      B01: ['ESP 3V3', '#ef4444', 's5', 'Nối dây sang chân 3V3 của ESP32 (cấp nguồn 3.3V cho Hàng 01).'],
+      C01: ['IR1+', '#ef4444', 's5', 'Nối dây sang chân VCC của IR_BIN1 (3.3V).'],
+      D01: ['R1↑', '#fde047', 's1', 'Chân trên Điện trở R1 (10kΩ) — hàn dính vào thanh 3.3V (B01→Q01).'],
+      H01: ['IR2+', '#ef4444', 's5', 'Nối dây sang chân VCC của IR_BIN2 (3.3V).'],
+      I01: ['R2↑', '#fde047', 's1', 'Chân trên Điện trở R2 (10kΩ) — hàn dính vào thanh 3.3V (B01→Q01).'],
+      M01: ['IR3+', '#ef4444', 's5', 'Nối dây sang chân VCC của IR_BIN3 (3.3V).'],
+      N01: ['R3↑', '#fde047', 's1', 'Chân trên Điện trở R3 (10kΩ) — hàn dính vào thanh 3.3V (B01→Q01).'],
+      P01: ['OLED+', '#ef4444', 's5', 'Nối dây sang chân VCC của OLED 0.96" (3.3V).'],
+      Q01: ['HX+', '#ef4444', 's5', 'Nối dây sang chân VCC của HX711 (3.3V).'],
+
+      A02: ['ESP G', '#94a3b8', 's5', 'Nối dây sang chân GND bên trái của ESP32.'],
+      B02: ['PCT#2', '#94a3b8', 's4', 'Hàn dây Đen từ Rãnh 2 dưới của Cút PCT-223 #2 (GND Logic gốc).'],
+      C02: ['IR1-', '#94a3b8', 's5', 'Nối dây sang chân GND của IR_BIN1.'],
+      H02: ['IR2-', '#94a3b8', 's5', 'Nối dây sang chân GND của IR_BIN2.'],
+      K02: ['R4↑', '#fde047', 's1', 'Chân trên Điện trở R4 (10kΩ) — HÀN VÀO HÀNG 02 (GND)!'],
+      L02: ['D4184-', '#fbbf24', 's5', 'Dây chờ GND cho mạch MOSFET D4184 khi hàng về.'],
+      M02: ['IR3-', '#94a3b8', 's5', 'Nối dây sang chân GND của IR_BIN3.'],
+      P02: ['OLED-', '#94a3b8', 's5', 'Nối dây sang chân GND của OLED 0.96".'],
+      Q02: ['HX-', '#94a3b8', 's5', 'Nối dây sang chân GND của HX711.'],
+      R02: ['Cầu G', '#94a3b8', 's4', 'Đầu trên đường GND dọc Cột R (R02 ↔ R12 ↔ R18).'],
+
+      C05: ['IR1 DO', '#22d3ee', 's5', 'Dây từ IR_BIN1: OUT vào. Hàn chập 3 lỗ C05–D05–E05!'],
+      D05: ['R1↓', '#fde047', 's1', 'Chân dưới R1 (10kΩ). Hàn chập 3 lỗ C05–D05–E05!'],
+      E05: ['→D34', '#22d3ee', 's5', 'Dây ra ESP32: D34. Hàn chập C05–D05–E05!'],
+
+      H05: ['IR2 DO', '#38bdf8', 's5', 'Dây từ IR_BIN2: OUT vào. Hàn chập 3 lỗ H05–I05–J05!'],
+      I05: ['R2↓', '#fde047', 's1', 'Chân dưới R2 (10kΩ). Hàn chập 3 lỗ H05–I05–J05!'],
+      J05: ['→D35', '#38bdf8', 's5', 'Dây ra ESP32: D35. Hàn chập H05–I05–J05!'],
+
+      M05: ['IR3 DO', '#818cf8', 's5', 'Dây từ IR_BIN3: OUT vào. Hàn chập 3 lỗ M05–N05–O05!'],
+      N05: ['R3↓', '#fde047', 's1', 'Chân dưới R3 (10kΩ). Hàn chập 3 lỗ M05–N05–O05!'],
+      O05: ['→VP', '#818cf8', 's5', 'Dây ra ESP32: VP (GPIO36). Hàn chập M05–N05–O05!'],
+
+      J07: ['→D13', '#60a5fa', 's5', 'Dây ra ESP32: D13 (Motor PWM). Hàn chập J07–K07–L07!'],
+      K07: ['R4↓', '#fde047', 's1', 'Chân dưới R4 (10kΩ kéo D13 xuống GND). Hàn chập J07–K07–L07!'],
+      L07: ['TRIG', '#fbbf24', 's5', 'Dây chờ chân TRIG/PWM của mạch D4184.'],
+
+      C10: ['→D32', '#c084fc', 's5', 'Dây ra ESP32: D32 (Nút PLUS). Hàn xuống C11!'],
+      C11: ['Nút+ 1', '#c084fc', 's3', 'Chân trái Nút PLUS (+). Hàn lên C10!'],
+      E11: ['Nút+ 2', '#94a3b8', 's3', 'Chân phải Nút PLUS (+). Hàn xuống E12 (GND)!'],
+      E12: ['G-Nút', '#94a3b8', 's3', 'Đường GND chung 3 nút (E12→R12).'],
+
+      I10: ['→D14', '#facc15', 's5', 'Dây ra ESP32: D14 (Nút SET). Hàn xuống I11!'],
+      I11: ['SET 1', '#facc15', 's3', 'Chân trái Nút SET. Hàn lên I10!'],
+      K11: ['SET 2', '#94a3b8', 's3', 'Chân phải Nút SET. Hàn xuống K12 (GND)!'],
+      K12: ['G-Nút', '#94a3b8', 's3', 'Đường GND chung 3 nút (E12→R12).'],
+
+      N10: ['→D33', '#f472b6', 's5', 'Dây ra ESP32: D33 (Nút MINUS). Hàn xuống N11!'],
+      N11: ['Nút- 1', '#f472b6', 's3', 'Chân trái Nút MINUS (-). Hàn lên N10!'],
+      P11: ['Nút- 2', '#94a3b8', 's3', 'Chân phải Nút MINUS (-). Hàn xuống P12 (GND)!'],
+      P12: ['G-Nút', '#94a3b8', 's3', 'Đường GND chung 3 nút (E12→R12).'],
+      R12: ['Cầu G', '#94a3b8', 's4', 'Ngã ba đường GND dọc Cột R (R02↔R12↔R18).'],
+
+      B16: ['PCT#1', '#f97316', 's4', 'Dây Đỏ +5V từ Rãnh 2 dưới PCT-223 #1 vào. Hàn sang C16!'],
+      C16: ['J_VIN1', '#facc15', 's4', 'Đầu trái dây rút J_VIN (RÚT RA KHI CẮM CÁP USB!).'],
+      E16: ['J_VIN2', '#facc15', 's4', 'Đầu phải dây rút J_VIN. Hàn sang F16!'],
+      F16: ['D2 Đen', '#fde047', 's2', 'Chân Anode (đầu đen) Diode 1N5819. Hàn sang E16!'],
+      J16: ['D2 Bạc', '#ef4444', 's2', 'Chân Cathode (VẠCH BẠC) Diode 1N5819! Nối ngang J16→P16.'],
+      L16: ['470µF+', '#fde047', 's2', 'Chân DÀI (+) Tụ hóa C2 (470µF/35V). Hàn vào J16→P16!'],
+      N16: ['104', '#fde047', 's2', 'Chân 1 Tụ gốm C5 (104). Hàn vào J16→P16!'],
+      P16: ['→VIN', '#ef4444', 's5', 'Dây Đỏ cấp vào chân ESP32: VIN (~4.65V)!'],
+
+      L18: ['470µF-', '#94a3b8', 's2', 'Chân NGẮN SỌC TRẮNG (-) Tụ C2 (470µF). Hàn ngang L18→R18!'],
+      N18: ['104', '#94a3b8', 's2', 'Chân 2 Tụ gốm C5 (104). Hàn vào L18→R18!'],
+      R18: ['Cầu G', '#94a3b8', 's4', 'Cuối đường GND dọc Cột R lên R02.'],
+
+      B21: ['PCT#1+', '#f97316', 's4', 'Dây Đỏ +5V từ Rãnh 1 dưới PCT-223 #1 nuôi 3 Servo. Kéo thiếc dày B21→P21!'],
+      D21: ['1000µ+', '#fde047', 's2', 'Chân DÀI (+) Tụ hóa C1 (1000µF/35V).'],
+      G21: ['104', '#fde047', 's2', 'Chân 1 Tụ gốm C4 (104).'],
+      J21: ['SV1 Đỏ', '#f97316', 's5', 'SG90 #1 (FEEDER): Dây Đỏ V+.'],
+      M21: ['SV2 Đỏ', '#f97316', 's5', 'SG90 #2 (LIGHT): Dây Đỏ V+.'],
+      P21: ['SV3 Đỏ', '#f97316', 's5', 'SG90 #3 (NORMAL): Dây Đỏ V+.'],
+
+      B23: ['PCT#2-', '#94a3b8', 's4', 'Dây Đen về thẳng Rãnh 1 dưới PCT-223 #2 (GND_SERVO). Kéo thiếc dày B23→P23!'],
+      D23: ['1000µ-', '#94a3b8', 's2', 'Chân NGẮN SỌC TRẮNG (-) Tụ hóa C1 (1000µF/35V).'],
+      G23: ['104', '#94a3b8', 's2', 'Chân 2 Tụ gốm C4 (104).'],
+      J23: ['SV1 Nâu', '#94a3b8', 's5', 'SG90 #1 (FEEDER): Dây Nâu GND.'],
+      M23: ['SV2 Nâu', '#94a3b8', 's5', 'SG90 #2 (LIGHT): Dây Nâu GND.'],
+      P23: ['SV3 Nâu', '#94a3b8', 's5', 'SG90 #3 (NORMAL): Dây Nâu GND.']
+    };
+
+    const BRIDGES_H = [
+      ['B', 'Q', 1, '#ef4444'], ['A', 'R', 2, '#94a3b8'],
+      ['C', 'E', 5, '#22d3ee'], ['H', 'J', 5, '#38bdf8'], ['M', 'O', 5, '#818cf8'],
+      ['J', 'L', 7, '#60a5fa'], ['E', 'R', 12, '#94a3b8'],
+      ['B', 'C', 16, '#f97316'], ['E', 'F', 16, '#f97316'], ['J', 'P', 16, '#ef4444'],
+      ['L', 'R', 18, '#94a3b8'], ['B', 'P', 21, '#f97316'], ['B', 'P', 23, '#94a3b8']
+    ];
+    const BRIDGES_V = [
+      ['C', 10, 11, '#c084fc'], ['E', 11, 12, '#94a3b8'],
+      ['I', 10, 11, '#facc15'], ['K', 11, 12, '#94a3b8'],
+      ['N', 10, 11, '#f472b6'], ['P', 11, 12, '#94a3b8'],
+      ['R', 2, 18, '#94a3b8']
+    ];
+
+    function padKey(c, r) { return c + String(r).padStart(2, '0'); }
+    function cxOf(c) {
+      const idx = c.charCodeAt(0) - 65;
+      return 118 + (side === 'top' ? idx : (17 - idx)) * 44;
+    }
+    function cyOf(r) { return 120 + (r - 1) * 40; }
+
+    function switchTab(t) {
+      ['master', 'board', 'pct', 'cut'].forEach(id => {
+        const cap = id.charAt(0).toUpperCase() + id.slice(1);
+        document.getElementById('view' + cap).classList.toggle('hidden', id !== t);
+        const btn = document.getElementById('tab' + cap);
+        if (id === t) {
+          btn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]';
+        } else if (id === 'board') {
+          btn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/50';
+        } else {
+          btn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+        }
+      });
+      if (t === 'board') renderBoard();
+    }
+
+    function renderMiniBoardOnFomex() {
+      const g = document.getElementById('miniBoardHoles');
+      let m = [];
+      for (let r = 1; r <= 24; r++) {
+        const my = 110 + (r - 1) * 6.5;
+        COLS.forEach((c, idx) => {
+          const mx = 706 + idx * 7.6;
+          const u = USED[padKey(c, r)];
+          if (u) {
+            m.push(`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="2.5" fill="${u[1]}"/>`);
+          } else {
+            m.push(`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="1.4" fill="#cbd5e1" opacity="0.18"/>`);
+          }
+        });
+      }
+      g.innerHTML = m.join('');
+    }
+
+    function setSide(s) {
+      side = s;
+      const isTop = s === 'top';
+      document.getElementById('btnTopSide').className = isTop
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+      document.getElementById('btnBotSide').className = !isTop
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+      renderBoard();
+    }
+
+    function setStep(st) {
+      curStep = st;
+      document.querySelectorAll('.stp-btn').forEach(b => {
+        b.className = b.dataset.step === st
+          ? 'stp-btn px-2.5 py-1.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'stp-btn px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+      });
+      document.getElementById('stepBanner').innerHTML = STEP_TEXT[st];
+      renderBoard();
+    }
+
+    function selectHole(key) {
+      selectedHole = key;
+      const u = USED[key];
+      const badge = document.getElementById('selBadge');
+      const title = document.getElementById('selTitle');
+      const detail = document.getElementById('selDetail');
+      if (u) {
+        badge.textContent = 'LỖ ĐƯỢC DÙNG';
+        badge.className = 'px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400';
+        title.textContent = `Lỗ ${key} — ${u[0]}`;
+        detail.innerHTML = u[3];
+      } else {
+        badge.textContent = 'LỖ BỎ TRỐNG';
+        badge.className = 'px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-500/20 text-slate-400';
+        title.textContent = `Lỗ ${key} — KHÔNG SỬ DỤNG`;
+        detail.textContent = 'Lỗ mờ nhạt này để trống cách ly hoàn toàn, KHÔNG cắm chân và KHÔNG chấm thiếc.';
+      }
+      renderBoard();
+    }
+
+    function renderBoard() {
+      const svg = document.getElementById('pcbSvg');
+      const isBot = side === 'bottom';
+      const showComp = document.getElementById('chkShowComp').checked;
+      let o = [];
+
+      o.push(`<rect x="0" y="0" width="980" height="1175" rx="14" fill="#090f1d"/>`);
+      o.push(`<text x="490" y="20" fill="#fde047" font-size="13.5" font-weight="bold" text-anchor="middle">${
+        isBot
+          ? 'ĐANG LẬT ÚP MẶT DƯỚI ĐỂ HÀN THIẾC (CHÚ Ý CỘT BỊ ĐẢO GƯƠNG: R BÊN TRÁI ← A BÊN PHẢI!)'
+          : 'MẶT TRÊN CẮM LINH KIỆN — ĐẶT DỌC BOARD 50*70MM (CỘT A BÊN TRÁI → CỘT R BÊN PHẢI)'
+      }</text>`);
+      o.push(`<rect x="44" y="30" width="892" height="1122" rx="16" fill="${isBot ? '#0b3d20' : '#0f4c28'}" stroke="#22c55e" stroke-width="2.5"/>`);
+
+      [[74, 54], [906, 54], [74, 1124], [906, 1124]].forEach(([mx, my]) => {
+        o.push(`<circle cx="${mx}" cy="${my}" r="11" fill="#334155" opacity="0.45"/><circle cx="${mx}" cy="${my}" r="6" fill="#090f1d"/>`);
+      });
+      for (let i = 1; i <= 16; i++) {
+        const ox = cxOf(COLS[i]);
+        o.push(`<rect x="${ox - 12}" y="40" width="24" height="28" rx="11" fill="#cbd5e1" opacity="0.16"/>`);
+        o.push(`<rect x="${ox - 12}" y="1108" width="24" height="28" rx="11" fill="#cbd5e1" opacity="0.16"/>`);
+      }
+      o.push(`<text x="922" y="580" fill="#86efac" opacity="0.45" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle" transform="rotate(-90 922 580)">50*70MM</text>`);
+
+      COLS.forEach(c => {
+        const x = cxOf(c);
+        o.push(`<text x="${x}" y="88" fill="#fde047" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">${c}</text>`);
+        o.push(`<text x="${x}" y="1092" fill="#fde047" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">${c}</text>`);
+      });
+      for (let r = 1; r <= 24; r++) {
+        const y = cyOf(r);
+        const rs = String(r).padStart(2, '0');
+        o.push(`<text x="74" y="${y + 5}" fill="#fde047" font-size="13" font-family="monospace" font-weight="bold" text-anchor="middle">${rs}</text>`);
+        o.push(`<text x="904" y="${y + 5}" fill="#fde047" font-size="13" font-family="monospace" font-weight="bold" text-anchor="middle">${rs}</text>`);
+      }
+
+      const bridgeOpacity = curStep === 'all' || curStep === 's4' || curStep === 's5' ? (isBot ? '0.92' : '0.52') : '0.22';
+      BRIDGES_H.forEach(([c1, c2, r, col]) => {
+        const x1 = cxOf(c1), x2 = cxOf(c2), y = cyOf(r);
+        if (isBot) {
+          o.push(`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" opacity="${bridgeOpacity}"/>`);
+          o.push(`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="${bridgeOpacity}"/>`);
+        } else {
+          o.push(`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="10" stroke-linecap="round" opacity="${bridgeOpacity}"/>`);
+        }
+      });
+      BRIDGES_V.forEach(([c, r1, r2, col]) => {
+        const x = cxOf(c), y1 = cyOf(r1), y2 = cyOf(r2);
+        if (isBot) {
+          o.push(`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" opacity="${bridgeOpacity}"/>`);
+          o.push(`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${col}" stroke-width="3.5" stroke-linecap="round" opacity="${bridgeOpacity}"/>`);
+        } else {
+          o.push(`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${col}" stroke-width="9" stroke-linecap="round" opacity="${bridgeOpacity}"/>`);
+        }
+      });
+
+      if (showComp) {
+        const co = isBot ? '0.22' : '0.85';
+        [['D', 1, 5, 'R1', 's1'], ['I', 1, 5, 'R2', 's1'], ['N', 1, 5, 'R3', 's1'], ['K', 2, 7, 'R4', 's1']].forEach(([c, r1, r2, lbl, st]) => {
+          const op = (curStep === 'all' || curStep === st) ? co : '0.12';
+          const x = cxOf(c), y1 = cyOf(r1), y2 = cyOf(r2), ym = (y1 + y2) / 2;
+          o.push(`<g opacity="${op}" pointer-events="none"><line x1="${x}" y1="${y1 + 9}" x2="${x}" y2="${y2 - 9}" stroke="#fde68a" stroke-width="3.2"/><rect x="${x - 13}" y="${ym - 24}" width="26" height="48" rx="7" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="2"/><text x="${x}" y="${ym + 4}" fill="#78350f" font-size="11" font-weight="bold" text-anchor="middle">${lbl}</text></g>`);
+        });
+        [['C', 'E', 11, 'PLUS', 's3'], ['I', 'K', 11, 'SET', 's3'], ['N', 'P', 11, 'MINUS', 's3']].forEach(([c1, c2, r, lbl, st]) => {
+          const op = (curStep === 'all' || curStep === st) ? co : '0.12';
+          const x1 = cxOf(c1), x2 = cxOf(c2), xm = (x1 + x2) / 2, y = cyOf(r);
+          const left = Math.min(x1, x2) + 12, w = Math.abs(x2 - x1) - 24;
+          o.push(`<g opacity="${op}" pointer-events="none"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="4,3"/><rect x="${left}" y="${y - 16}" width="${w}" height="32" rx="6" fill="#1e293b" fill-opacity="0.9" stroke="#cbd5e1" stroke-width="1.6"/><text x="${xm}" y="${y + 4}" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">${lbl}</text></g>`);
+        });
+        {
+          const op = (curStep === 'all' || curStep === 's4') ? co : '0.12';
+          const x1 = cxOf('C'), x2 = cxOf('E'), xm = (x1 + x2) / 2, y = cyOf(16);
+          o.push(`<g opacity="${op}" pointer-events="none"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#facc15" stroke-width="4" stroke-dasharray="5,3"/><rect x="${xm - 18}" y="${y - 11}" width="36" height="22" rx="4" fill="#facc15"/><text x="${xm}" y="${y + 4}" fill="#0f172a" font-size="9.8" font-weight="bold" text-anchor="middle">J_VIN</text></g>`);
+        }
+        {
+          const op = (curStep === 'all' || curStep === 's2') ? co : '0.12';
+          const xf = cxOf('F'), xj = cxOf('J'), xm = (xf + xj) / 2, y = cyOf(16);
+          const bandX = isBot ? (xm - 28) : (xm + 18);
+          o.push(`<g opacity="${op}" pointer-events="none"><line x1="${xf}" y1="${y}" x2="${xj}" y2="${y}" stroke="#e2e8f0" stroke-width="3"/><rect x="${xm - 30}" y="${y - 13}" width="60" height="26" rx="4" fill="#090f1d" stroke="#cbd5e1" stroke-width="1.6"/><rect x="${bandX}" y="${y - 13}" width="10" height="26" fill="#ffffff"/><text x="${xm - 4}" y="${y + 4}" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">1N5819</text></g>`);
+        }
+        [['L', 16, 18, '470µF'], ['D', 21, 23, '1000µF']].forEach(([c, r1, r2, lbl]) => {
+          const op = (curStep === 'all' || curStep === 's2') ? co : '0.12';
+          const x = cxOf(c), ym = (cyOf(r1) + cyOf(r2)) / 2;
+          o.push(`<g opacity="${op}" pointer-events="none"><circle cx="${x}" cy="${ym}" r="18" fill="#1e3a8a" fill-opacity="0.88" stroke="#93c5fd" stroke-width="2"/><rect x="${x - 14}" y="${ym + 5}" width="28" height="8" rx="2" fill="#e2e8f0"/><text x="${x}" y="${ym}" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">${lbl}</text></g>`);
+        });
+        [['N', 16, 18], ['G', 21, 23]].forEach(([c, r1, r2]) => {
+          const op = (curStep === 'all' || curStep === 's2') ? co : '0.12';
+          const x = cxOf(c), ym = (cyOf(r1) + cyOf(r2)) / 2;
+          o.push(`<g opacity="${op}" pointer-events="none"><ellipse cx="${x}" cy="${ym}" rx="14" ry="11" fill="#f59e0b" stroke="#78350f" stroke-width="1.6"/><text x="${x}" y="${ym + 4}" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">104</text></g>`);
+        });
+      }
+
+      for (let r = 1; r <= 24; r++) {
+        COLS.forEach(c => {
+          const k = padKey(c, r);
+          const x = cxOf(c), y = cyOf(r);
+          const u = USED[k];
+          const isSel = selectedHole === k;
+          if (!u) {
+            o.push(`<g class="cursor-pointer" onclick="selectHole('${k}')" onmouseenter="selectHole('${k}')"><circle cx="${x}" cy="${y}" r="6.2" fill="#cbd5e1" opacity="${isSel ? '0.55' : '0.15'}"/><circle cx="${x}" cy="${y}" r="2.8" fill="#072914" opacity="${isSel ? '0.9' : '0.55'}"/></g>`);
+          } else {
+            const activeStep = (curStep === 'all' || u[2] === curStep);
+            const holeOp = activeStep ? '1' : '0.25';
+            if (isSel) o.push(`<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="3,2"/>`);
+            o.push(`<g class="cursor-pointer" opacity="${holeOp}" onclick="selectHole('${k}')" onmouseenter="selectHole('${k}')"><circle cx="${x}" cy="${y}" r="9.5" fill="${u[1]}" stroke="${isSel ? '#ffffff' : '#090f1d'}" stroke-width="${isSel ? '3.2' : '2'}"/><circle cx="${x}" cy="${y}" r="3.4" fill="#090f1d"/></g>`);
+            if (activeStep) {
+              const aboveRows = [1, 10, 16, 21];
+              const dy = aboveRows.includes(r) ? -13 : 20;
+              o.push(`<text x="${x}" y="${y + dy}" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle" pointer-events="none">${u[0]}</text>`);
+            }
+          }
+        });
+      }
+      svg.innerHTML = o.join('');
+    }
+
+    // Boot
+    renderMiniBoardOnFomex();
+    initWireHitTargets();
+    document.getElementById('stepBanner').innerHTML = STEP_TEXT.all;
+  </script>
+</body>
+</html>

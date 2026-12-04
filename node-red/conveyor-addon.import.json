@@ -1,0 +1,115 @@
+[
+  {
+    "id": "f7ef611dc6fb246a",
+    "type": "mqtt in",
+    "z": "98f6968674d3a2c3",
+    "name": "Conveyor visual MQTT",
+    "x": 210,
+    "y": 1420,
+    "wires": [
+      [
+        "91a0febacdd7d157"
+      ]
+    ],
+    "topic": "group19/parcel/visual",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "7629640650e342a3",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "91a0febacdd7d157",
+    "type": "function",
+    "z": "98f6968674d3a2c3",
+    "name": "Conveyor stream guard",
+    "x": 640,
+    "y": 1420,
+    "wires": [
+      [
+        "81c5ac412011c453"
+      ]
+    ],
+    "func": "// Read-only visual stream. Never writes counters/CSV, never publishes MQTT.\nconst now = Date.now();\nlet s = context.get('conveyorStream') || {\n    boot: '', seq: 0, retired: [], lastAt: 0, awaitSnapshot: true, stale: false, broker: false\n};\nfunction save() { context.set('conveyorStream', s); }\nfunction link(reason) {\n    save();\n    return { payload: { kind: 'link', synced: false, broker_connected: s.broker,\n        reason, received_at: now } };\n}\nif (msg.status) {\n    s.broker = msg.status.fill === 'green';\n    s.awaitSnapshot = true;\n    return link(s.broker ? 'MQTT connected; waiting for ESP32 snapshot' : 'MQTT disconnected: animation frozen');\n}\nif (msg._visual_tick) {\n    if (s.lastAt && now - s.lastAt > 7000 && !s.stale) {\n        s.stale = true;\n        s.awaitSnapshot = true;\n        return link('No ESP32 heartbeat for 7s: synchronization lost');\n    }\n    return null;\n}\nif (msg.topic !== 'group19/parcel/visual') return null;\nif (msg.retain === true) return null; // Never animate an old retained parcel.\ntry {\n    let e = msg.payload;\n    if (Buffer.isBuffer(e)) e = e.toString('utf8');\n    if (typeof e === 'string') e = JSON.parse(e);\n    const events = ['IR_IN', 'CLASSIFIED', 'BIN_ARRIVED', 'SERVO_PUSH', 'SERVO_RETURN',\n        'SORTED', 'ERROR', 'IDLE', 'SNAPSHOT', 'IR_PASS'];\n    const stages = ['IDLE', 'IR_IN', 'CLASSIFIED', 'BIN_ARRIVED', 'SERVO_PUSH',\n        'SERVO_RETURN', 'SORTED', 'ERROR', 'RECOVERING'];\n    const classes = { EMPTY: 1, MEDIUM: 2, HEAVY: 3, OVERLOAD: 4, UNKNOWN: 0 };\n    const id = v => typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$/.test(v);\n    if (!e || typeof e !== 'object' || !events.includes(e.event) || !stages.includes(e.stage) ||\n        !['IDLE', 'WEIGHING', 'MOVING', 'SORTED', 'ERROR'].includes(e.state) || !id(e.boot_id) ||\n        !(e.parcel_id === '' || id(e.parcel_id)) ||\n        (e.parcel_id && !e.parcel_id.startsWith(e.boot_id + '-')) ||\n        !Number.isInteger(e.seq) || e.seq < 1 || e.seq > 0xffffffff ||\n        !Number.isInteger(e.uptime_ms) || e.uptime_ms < 0 ||\n        !Object.prototype.hasOwnProperty.call(classes, e.class) || e.bin !== classes[e.class] ||\n        !(e.weight === null || typeof e.weight === 'number' && Number.isFinite(e.weight) && e.weight >= 0 && e.weight <= 5) ||\n        typeof e.threshold !== 'number' || !Number.isFinite(e.threshold) || e.threshold < .3 || e.threshold >= 3 ||\n        !Number.isInteger(e.station) || e.station < 0 || e.station > 3 ||\n        !Array.isArray(e.ir) || e.ir.length !== 4 || e.ir.some(v => typeof v !== 'boolean') ||\n        ['completed', 'simulated', 'gate_active', 'ready'].some(k => typeof e[k] !== 'boolean') ||\n        typeof e.reason !== 'string' || e.reason.length > 63) throw Error('Invalid visual schema');\n    if (['WEIGHING', 'MOVING'].includes(e.state) && !e.parcel_id) throw Error('Active parcel has no ID');\n    if (e.completed && (!e.parcel_id || e.bin < 1 || e.weight === null || e.weight < .1 ||\n        !['SORTED', 'IDLE'].includes(e.state) || e.gate_active)) {\n        throw Error('Completion is not confirmed by a finished ESP32 state');\n    }\n    if (e.event === 'SORTED' && (!e.completed || e.state !== 'SORTED' || e.stage !== 'SORTED')) {\n        throw Error('Premature completion');\n    }\n    if (e.gate_active && (e.state !== 'MOVING' || e.bin < 1 || e.bin > 3)) throw Error('Invalid gate state');\n    if (e.simulated && e.class !== 'OVERLOAD') throw Error('Only terminal bin uses simulated arrival');\n    if (s.retired.includes(e.boot_id)) return null;\n    const newBoot = s.boot !== e.boot_id;\n    if (newBoot) {\n        if (s.boot) s.retired = [...s.retired, s.boot].slice(-32);\n        s.boot = e.boot_id; s.seq = 0; s.awaitSnapshot = true;\n    }\n    if (e.seq <= s.seq) return null;\n    const gap = s.seq !== 0 && e.seq > s.seq + 1;\n    s.seq = e.seq;\n    s.broker = true;\n    s.lastAt = now;\n    s.stale = false;\n    const anchor = e.event === 'SNAPSHOT' || e.event === 'IR_IN';\n    if ((gap || s.awaitSnapshot) && !anchor) {\n        s.awaitSnapshot = true;\n        return link('Missing visual stages; waiting for an authoritative snapshot');\n    }\n    if (anchor) s.awaitSnapshot = false;\n    save();\n    return { payload: { ...e, kind: 'visual', synced: true, broker_connected: true,\n        received_at: now, recovered: newBoot || gap } };\n} catch (err) {\n    s.awaitSnapshot = true;\n    node.warn('Conveyor: ' + err.message);\n    return link('Invalid visual data; waiting for a fresh ESP32 snapshot');\n}\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "context.set('conveyorStream', undefined);",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "1e3473ce6aaf1916",
+    "type": "status",
+    "z": "98f6968674d3a2c3",
+    "name": "Conveyor MQTT connection",
+    "x": 230,
+    "y": 1510,
+    "wires": [
+      [
+        "91a0febacdd7d157"
+      ]
+    ],
+    "scope": [
+      "f7ef611dc6fb246a"
+    ]
+  },
+  {
+    "id": "66eadc321c0825f3",
+    "type": "inject",
+    "z": "98f6968674d3a2c3",
+    "name": "Conveyor heartbeat watchdog",
+    "x": 240,
+    "y": 1600,
+    "wires": [
+      [
+        "91a0febacdd7d157"
+      ]
+    ],
+    "props": [
+      {
+        "p": "_visual_tick",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": ""
+  },
+  {
+    "id": "81c5ac412011c453",
+    "type": "ui-template",
+    "z": "98f6968674d3a2c3",
+    "name": "Conveyor Simulation",
+    "x": 1000,
+    "y": 1420,
+    "wires": [],
+    "group": "f9d40aa8c7f66be6",
+    "page": "",
+    "ui": "",
+    "order": 19,
+    "width": 6,
+    "height": 12,
+    "head": "",
+    "format": "<template>\n  <section class=\"parcel-conveyor\" aria-label=\"Conveyor Simulation\">\n    <header class=\"cv-header\">\n      <div><span class=\"cv-eyebrow\">ESP32 · LIVE EVENTS</span><h2>Conveyor Simulation</h2></div>\n      <span class=\"cv-status\" :class=\"'cv-' + model.phase.toLowerCase()\">{{ model.phase }}</span>\n    </header>\n    <div class=\"cv-connection\" :class=\"{ 'cv-offline': !model.synced }\" role=\"status\">\n      <i></i>{{ model.synced ? 'Đồng bộ với ESP32' : 'MẤT ĐỒNG BỘ — ' + model.notice }}\n    </div>\n    <div v-if=\"model.phase === 'IDLE'\" class=\"cv-waiting\" role=\"status\">WAITING FOR PARCEL</div>\n    <div class=\"cv-meta\">\n      <div><small>KHỐI LƯỢNG</small><strong>{{ model.weight === null ? '—' : model.weight.toFixed(2) + ' kg' }}</strong></div>\n      <div><small>PHÂN LOẠI / MÁNG</small><strong>{{ model.bin ? model.className + ' / ' + model.bin : 'Chờ cân ổn định' }}</strong></div>\n      <div class=\"cv-id\"><small>{{ model.phase === 'IDLE' ? 'MÃ KIỆN CUỐI' : 'MÃ BƯU KIỆN' }}</small><span>{{ model.parcelId || 'Chưa có bưu kiện' }}</span></div>\n    </div>\n    <div v-if=\"model.phase === 'ERROR'\" class=\"cv-warning\" role=\"alert\">DỪNG MINH HỌA · {{ model.notice || 'Kiểm tra cảm biến / cân' }}</div>\n    <div v-else-if=\"model.simulated\" class=\"cv-simulation\">OVERLOAD: máng cuối dùng timer ESP32, chưa có cảm biến xác nhận vật lý.</div>\n    <div class=\"cv-scroll\">\n      <svg viewBox=\"0 0 1000 360\" class=\"cv-scene\" role=\"img\" aria-label=\"Băng chuyền, bốn cảm biến, ba cần gạt và bốn máng\">\n        <defs>\n          <linearGradient id=\"cv-belt\" x2=\"0\" y2=\"1\"><stop stop-color=\"#64748b\"/><stop offset=\"1\" stop-color=\"#334155\"/></linearGradient>\n          <pattern id=\"cv-tread\" width=\"32\" height=\"70\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0V70\" stroke=\"#94a3b8\" stroke-width=\"2\"/></pattern>\n          <filter id=\"cv-shadow\"><feDropShadow dx=\"0\" dy=\"4\" stdDeviation=\"5\" flood-opacity=\".12\"/></filter>\n        </defs>\n        <text x=\"60\" y=\"43\" class=\"cv-station-title\">TRẠM CÂN</text>\n        <path d=\"M60 197V227M865 197V227\" stroke=\"#94a3b8\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n        <rect x=\"30\" y=\"108\" width=\"855\" height=\"84\" rx=\"42\" fill=\"#cbd5e1\"/>\n        <rect x=\"41\" y=\"119\" width=\"833\" height=\"62\" rx=\"31\" fill=\"url(#cv-belt)\"/>\n        <svg x=\"41\" y=\"119\" width=\"833\" height=\"62\" overflow=\"hidden\">\n          <g :class=\"['cv-treads', { 'cv-running': model.synced && model.phase === 'MOVING' }]\">\n            <rect x=\"-32\" width=\"930\" height=\"70\" fill=\"url(#cv-tread)\"/>\n          </g>\n        </svg>\n        <path d=\"M110 150H175M160 140L175 150L160 160\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n        <g v-for=\"(x, i) in stationX.slice(0, 4)\" :key=\"'ir'+i\">\n          <text :x=\"x\" y=\"78\" text-anchor=\"middle\" class=\"cv-ir-label\">{{ i === 0 ? 'IR_IN' : 'IR_BIN' + i }}</text>\n          <rect :x=\"x-13\" y=\"87\" width=\"26\" height=\"15\" rx=\"4\" :fill=\"model.ir[i] ? '#ef4444' : '#0f766e'\"/>\n          <line :x1=\"x\" :x2=\"x\" y1=\"104\" y2=\"191\" :stroke=\"model.ir[i] ? '#ef4444' : '#5eead4'\" stroke-dasharray=\"4 5\" opacity=\".65\"/>\n        </g>\n        <g v-for=\"bin in [1, 2, 3]\" :key=\"'gate'+bin\" :transform=\"'translate('+(stationX[bin]-26)+',102)'\">\n          <circle r=\"13\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"3\"/>\n          <g class=\"cv-arm\" :style=\"{ transform: 'rotate(' + (model.gateBin === bin ? 60 : 0) + 'deg)', transitionDuration: model.phase === 'ERROR' || !model.synced ? '0s' : '.2s' }\">\n            <path d=\"M0 0H70\" stroke=\"#334155\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n            <path d=\"M16 -2H64\" stroke=\"#f8fafc\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n          </g>\n          <text x=\"0\" y=\"-54\" text-anchor=\"middle\" class=\"cv-servo-label\">S{{ bin }} · {{ model.gateBin === bin ? '30°' : '90°' }}</text>\n        </g>\n        <g v-for=\"bin in [1,2,3]\" :key=\"'bin'+bin\">\n          <path :d=\"'M'+(stationX[bin]-40)+' 194L'+(stationX[bin]-55)+' 250H'+(stationX[bin]+55)+'L'+(stationX[bin]+40)+' 194'\" :fill=\"binColors[bin]\" opacity=\".55\"/>\n          <rect :x=\"stationX[bin]-67\" y=\"250\" width=\"134\" height=\"85\" rx=\"12\" :fill=\"binColors[bin]\" :stroke=\"binStrokes[bin]\" stroke-width=\"2\"/>\n          <text :x=\"stationX[bin]\" y=\"241\" text-anchor=\"middle\" class=\"cv-bin-number\">MÁNG {{ bin }}</text>\n          <text :x=\"stationX[bin]\" y=\"327\" text-anchor=\"middle\" class=\"cv-bin-name\">{{ binNames[bin] }}</text>\n        </g>\n        <path d=\"M884 119H981V205H901V181H884\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n        <text x=\"940\" y=\"249\" text-anchor=\"middle\" class=\"cv-bin-number\">MÁNG 4</text>\n        <text x=\"940\" y=\"273\" text-anchor=\"middle\" class=\"cv-bin-name\">OVERLOAD</text>\n        <text x=\"940\" y=\"294\" text-anchor=\"middle\" class=\"cv-timer-label\">TIMER · SIM</text>\n        <g v-if=\"model.visible\" :transform=\"'translate('+position.x+','+position.y+')'\" class=\"cv-box\" filter=\"url(#cv-shadow)\">\n          <rect x=\"-24\" y=\"-20\" width=\"48\" height=\"40\" rx=\"3\" fill=\"#b77943\" stroke=\"#7c4a24\" stroke-width=\"2\"/>\n          <path d=\"M-24 -20L-15 -29H33L24 -20Z\" fill=\"#d6a16b\" stroke=\"#7c4a24\"/>\n          <path d=\"M24 -20L33 -29V10L24 20Z\" fill=\"#94602e\" stroke=\"#7c4a24\"/>\n          <path d=\"M-4 -20H5V20H-4Z\" fill=\"#efd0a3\"/>\n          <path d=\"M-4 -20L5 -29H14L5 -20Z\" fill=\"#f7dfbb\"/>\n          <rect x=\"-19\" y=\"2\" width=\"12\" height=\"10\" fill=\"#fff7ed\"/>\n        </g>\n      </svg>\n    </div>\n    <footer class=\"cv-footer\">\n      <span>{{ stageLabel }}</span>\n      <span>Nội suy minh họa giữa cảm biến · Không điều khiển servo</span>\n    </footer>\n  </section>\n</template>\n<script>\nexport default {\n  data() {\n    return { model: { boot: '', seq: 0, phase: 'IDLE', stage: 'IDLE', parcelId: '', className: 'UNKNOWN',\n    bin: 0, weight: null, simulated: false, confirmed: false, visible: false, gateBin: 0,\n    synced: false, ready: false, notice: 'Chờ snapshot ESP32', ir: [false,false,false,false], x: 80, y: 150 }, position: {x:80,y:150}, motion: null,\n      rafId: 0, checkId: 0, lastVisualAt: 0, stationX: [80, 320, 530, 740, 940],\n      binNames: ['', 'EMPTY', 'MEDIUM', 'HEAVY', 'OVERLOAD'],\n      binColors: ['', '#ffe4e6', '#dcfce7', '#fef9c3', '#fee2e2'],\n      binStrokes: ['', '#fb7185', '#22c55e', '#eab308', '#ef4444'] }\n  },\n  computed: {\n    stageLabel() {\n      if (!this.model.synced) return 'Đã đóng băng vị trí'\n      if (this.model.phase === 'IDLE' && !this.model.ready) return 'Chờ các cảm biến nhả'\n      if (this.model.simulated && this.model.phase === 'MOVING') return 'Đi thẳng — chờ timer ESP32, không có IR cuối'\n      if (this.model.simulated && this.model.phase === 'SORTED') return 'ESP32 hoàn tất timer — xác nhận mô phỏng'\n      const labels = { IDLE:'Sẵn sàng', IR_IN:'Đang cân', CLASSIFIED:'Chờ cảm biến máng đích',\n        BIN_ARRIVED:'Đã tới cần gạt', SERVO_PUSH:'Đang gạt — chưa xác nhận vào máng',\n        SERVO_RETURN:'Cần gạt trở về — chờ hoàn tất', SORTED:'ESP32 xác nhận hoàn tất',\n        ERROR:'ERROR — dừng minh họa', RECOVERING:'Khôi phục event đã hoàn tất' }\n      return labels[this.model.stage] || this.model.stage\n    }\n  },\n  watch: { msg: { immediate: true, handler(msg) { if (msg) this.consume(msg.payload) } } },\n  mounted() {\n    this.rafId = requestAnimationFrame(this.frame)\n    this.checkId = setInterval(this.checkConnection, 500)\n  },\n  unmounted() { cancelAnimationFrame(this.rafId); clearInterval(this.checkId) },\n  methods: {\n    reduceConveyor(previous, e) {\n  const CV_X = this.stationX\n  if (!e) return previous\n  if (e.kind === 'link') return { ...previous, synced: false, notice: e.reason || 'Mất kết nối' }\n  if (e.kind !== 'visual') return previous\n  if (previous.boot === e.boot_id && e.seq <= previous.seq) return previous\n  const m = { ...previous, boot: e.boot_id, seq: e.seq, phase: e.state, stage: e.stage,\n    parcelId: e.parcel_id, className: e.class, bin: e.bin, weight: e.weight,\n    simulated: e.simulated, confirmed: e.completed === true, synced: true, ready: e.ready,\n    notice: e.reason || '', ir: e.ir.slice(), gateBin: e.gate_active ? e.bin : 0 }\n  if (e.state === 'ERROR') {\n    m.visible = Boolean(e.parcel_id)\n    m.gateBin = 0\n    return m // Renderer freezes the actual current box position immediately.\n  }\n  m.visible = Boolean(e.parcel_id) && e.state !== 'IDLE'\n  if (!m.visible) { m.gateBin = 0; return m }\n  if (e.state === 'WEIGHING') { m.x = CV_X[0]; m.y = 150; return m }\n  if (e.state === 'SORTED') {\n    // Merely receiving state SORTED is NOT enough; firmware confirmation is required.\n    if (!e.completed || !e.bin) { m.visible = false; m.notice = 'Khôi phục outbox; không có vị trí trực tiếp'; return m }\n    m.x = CV_X[e.bin]; m.y = e.bin === 4 ? 150 : 285\n    return m\n  }\n  if (e.bin === 4) { m.x = 852; m.y = 150; return m } // Stop BEFORE terminal bin until confirmed.\n  if (e.stage === 'SERVO_PUSH' || e.stage === 'SERVO_RETURN') {\n    m.x = CV_X[e.bin]; m.y = 214 // At chute entrance, OUTSIDE the bin.\n  } else if (e.stage === 'BIN_ARRIVED') {\n    m.x = CV_X[e.bin]; m.y = 150\n  } else {\n    m.x = CV_X[e.bin] - 62; m.y = 150 // Wait before the gate for the physical sensor.\n  }\n  return m\n},\n    consume(e) {\n      if (!e || typeof e !== 'object') return\n      if (e.kind === 'visual' && (!Array.isArray(e.ir) || e.ir.length !== 4 ||\n          !['IDLE','WEIGHING','MOVING','SORTED','ERROR'].includes(e.state))) {\n        this.model = this.reduceConveyor(this.model,{kind:'link',reason:'Dữ liệu visual không hợp lệ'})\n        return\n      }\n      if (e.kind === 'visual' && (!Number.isFinite(e.received_at) ||\n          Date.now()-e.received_at > 7000 || e.received_at-Date.now() > 5000)) {\n        this.model = this.reduceConveyor(this.model, {kind:'link',reason:'Snapshot cũ; chờ heartbeat mới'})\n        return\n      }\n      const old = this.model\n      const next = this.reduceConveyor(old, e)\n      if (next === old) return\n      this.model = next\n      if (e.kind === 'visual') this.lastVisualAt = Date.now()\n      if (!next.synced || next.phase === 'ERROR') return\n      if (!next.visible) { this.motion = null; return }\n      if (next.parcelId !== old.parcelId || next.boot !== old.boot) {\n        this.position = e.event === 'SNAPSHOT' ? {x:next.x,y:next.y} : {x:80,y:150}\n        this.motion = null\n      }\n      if (next.x !== old.x || next.y !== old.y || !old.synced || next.parcelId !== old.parcelId) {\n        this.motion = {from:{...this.position},to:{x:next.x,y:next.y},started:0,\n          duration: next.phase === 'SORTED' ? 700 : 1100}\n      }\n    },\n    frame(time) {\n      if (this.motion && this.model.synced && this.model.phase !== 'ERROR') {\n        const a = this.motion\n        if (!a.started) a.started = time\n        const p = Math.min(1,(time-a.started)/a.duration)\n        const ease = 1-Math.pow(1-p,3)\n        this.position = {x:a.from.x+(a.to.x-a.from.x)*ease,y:a.from.y+(a.to.y-a.from.y)*ease}\n        if (p === 1) this.motion = null\n      }\n      this.rafId = requestAnimationFrame(this.frame)\n    },\n    checkConnection() {\n      if (this.model.synced && Date.now()-this.lastVisualAt > 7000) {\n        this.model = this.reduceConveyor(this.model,{kind:'link',reason:'Không nhận heartbeat ESP32 / Dashboard'})\n      }\n    }\n  }\n}\n</script>\n<style>\n.parcel-conveyor{font-family:system-ui,sans-serif;background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-sizing:border-box;box-shadow:0 6px 24px #0f172a08;overflow:hidden}\n.parcel-conveyor .cv-header{display:flex;justify-content:space-between;gap:12px;align-items:center}.parcel-conveyor h2{font-size:22px;font-weight:750;margin:3px 0 0;letter-spacing:-.6px}\n.parcel-conveyor .cv-eyebrow{font-size:10px;font-weight:700;color:#64748b;letter-spacing:1.4px}.parcel-conveyor .cv-status{font-size:11px;font-weight:800;padding:7px 11px;border-radius:20px;background:#f1f5f9;color:#475569}\n.parcel-conveyor .cv-moving{background:#dbeafe;color:#1d4ed8}.parcel-conveyor .cv-weighing{background:#fef3c7;color:#92400e}.parcel-conveyor .cv-sorted{background:#dcfce7;color:#166534}.parcel-conveyor .cv-error{background:#fee2e2;color:#b91c1c}\n.parcel-conveyor .cv-connection{font-size:12px;color:#0f766e;display:flex;align-items:center;gap:7px;margin-top:12px}.parcel-conveyor .cv-connection i{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}.parcel-conveyor .cv-offline{color:#b45309}\n.parcel-conveyor .cv-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}.parcel-conveyor .cv-meta>div{background:#f8fafc;border-radius:9px;padding:10px 12px;min-width:0}.parcel-conveyor .cv-meta small{display:block;font-size:9px;color:#64748b;font-weight:700;letter-spacing:.7px;margin-bottom:4px}.parcel-conveyor .cv-meta strong{font-size:17px}.parcel-conveyor .cv-id{grid-column:1/-1}.parcel-conveyor .cv-id span{font-family:ui-monospace,monospace;font-size:10px;overflow-wrap:anywhere}\n.parcel-conveyor .cv-warning,.parcel-conveyor .cv-simulation{padding:9px 11px;border-radius:8px;margin-top:10px;font-size:12px;line-height:1.5}.parcel-conveyor .cv-warning{background:#fef2f2;color:#b91c1c}.parcel-conveyor .cv-simulation{background:#fff7ed;color:#9a3412}\n.parcel-conveyor .cv-waiting{margin-top:12px;padding:9px 12px;border-radius:8px;background:#f1f5f9;color:#475569;font-size:12px;font-weight:700;letter-spacing:.6px}\n.parcel-conveyor .cv-scroll{overflow-x:auto;display:block;margin:8px -4px}.parcel-conveyor .cv-scene{width:100%;min-width:0;height:auto;aspect-ratio:1000/360;display:block}.parcel-conveyor .cv-station-title{font-size:13px;font-weight:700;fill:#64748b}.parcel-conveyor .cv-ir-label{font-size:16px;font-weight:650;fill:#0f766e}.parcel-conveyor .cv-servo-label{font-size:16px;font-weight:700;fill:#475569}.parcel-conveyor .cv-bin-number{font-size:15px;font-weight:650;fill:#64748b}.parcel-conveyor .cv-bin-name{font-size:17px;font-weight:800;fill:#334155}.parcel-conveyor .cv-timer-label{font-size:13px;font-weight:700;fill:#b91c1c}\n.parcel-conveyor .cv-arm{transition:transform .2s ease;transform-origin:0 0}.parcel-conveyor .cv-treads{animation:cv-belt-run 1.2s linear infinite;animation-play-state:paused}.parcel-conveyor .cv-treads.cv-running{animation-play-state:running}@keyframes cv-belt-run{to{transform:translateX(32px)}}\n.parcel-conveyor .cv-footer{border-top:1px solid #f1f5f9;padding-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10px;line-height:1.5;color:#64748b}.parcel-conveyor .cv-footer span:first-child{font-weight:700;color:#334155}\n@media(prefers-reduced-motion:reduce){.parcel-conveyor .cv-treads{animation:none}.parcel-conveyor .cv-arm{transition:none}}\n</style>\n",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": ""
+  },
+  {
+    "id": "0cee5b753c604718",
+    "type": "comment",
+    "z": "98f6968674d3a2c3",
+    "name": "Conveyor is read-only; counters remain on completed",
+    "x": 510,
+    "y": 1330,
+    "wires": [],
+    "info": "MQTT visual events only. No outgoing MQTT, no wires to Parcel ledger, no actuator commands. Import once into the existing flow; see CONVEYOR.txt. Existing dashboard configuration is reused."
+  }
+]

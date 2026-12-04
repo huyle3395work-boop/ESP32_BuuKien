@@ -1,0 +1,1448 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1520" viewBox="0 0 2200 1520">
+  <rect x="0" y="0" width="2200" height="1520" fill="#f8fafc"/>
+  <rect x="22" y="16" width="2156" height="82" rx="14" fill="#0f172a" stroke="none" stroke-width="1"/>
+  <text x="46" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">BẢN ĐỒ LỖ HÀN THỰC TẾ TRÊN TEST BOARD 5×7cm (18 CỘT A–R × 24 HÀNG 1–24)</text>
+  <text x="46" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#93c5fd" text-anchor="start">Mở kèm file Wokwi: diagram.han-mach.json  |  Đúng linh kiện đơn Điện Tử 24H bạn đang có  |  Hàn xong 85% hôm nay, chừa sẵn chỗ cắm D4184 + FR207</text>
+  <rect x="25" y="115" width="525" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="25" y="115" width="525" height="36" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="40" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="start">1. NGUỒN TỔNG ADAPTER 5V–5A &amp; CÔNG TẮC ĐỎ (NGOÀI BOARD)</text>
+  <rect x="40" y="164" width="202" height="84" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="141" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#f8fafc" text-anchor="middle">ADAPTER 5V ⎓ 5A</text>
+  <text x="141" y="211" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#cbd5e1" text-anchor="middle">(ATS036T-W050U - 25W)</text>
+  <text x="141" y="233" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="middle">Lõi giữa (+)  |  Vỏ ngoài (-)</text>
+  <rect x="310" y="164" width="222" height="64" rx="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+  <text x="421" y="191" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">CÔNG TẮC ĐỎ 15×20mm</text>
+  <text x="421" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#fee2e2" text-anchor="middle">SW_MAIN (Chỉ bật khi không tải)</text>
+  <line x1="242" y1="194" x2="310" y2="194" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="276" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#c2410c" text-anchor="middle">+5V</text>
+  <text x="40" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="start">• Dùng dây điện đôi 22AWG CHẬP ĐÔI 2 SỢI cho trục chính (+5V và GND).</text>
+  <text x="40" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="start">• Dây (+) qua Công tắc Đỏ -&gt; vào Cút PCT #1. Dây (-) vào thẳng Cút PCT #2.</text>
+  <rect x="25" y="332" width="525" height="252" rx="12" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
+  <rect x="25" y="332" width="525" height="36" rx="12" fill="#ffedd5" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="40" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="start">2. CÚT NỐI NHANH PCT-2-3 SỐ #1 — CHIA NGUỒN +5V (5V_BUS)</text>
+  <rect x="42" y="386" width="124" height="142" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="104" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">PCT-2-3 #1</text>
+  <rect x="54" y="418" width="100" height="22" rx="4" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/>
+  <text x="104" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Gạt cam #1</text>
+  <rect x="54" y="454" width="100" height="22" rx="4" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/>
+  <text x="104" y="469" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Gạt cam #2</text>
+  <rect x="54" y="490" width="100" height="22" rx="4" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/>
+  <text x="104" y="505" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Gạt cam #3</text>
+  <line x1="166" y1="428" x2="198" y2="428" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <text x="205" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9a3412" text-anchor="start">Cổng 1 (VÀO): +5V từ Công tắc Đỏ (22AWG chập đôi)</text>
+  <line x1="166" y1="464" x2="198" y2="464" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <text x="205" y="461" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="start">Cổng 2 (HÀN HÔM NAY): Cấp vào Lỗ B21 (5V_SERVO)</text>
+  <text x="205" y="479" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">   + kéo nhánh sang Lỗ B16 (J_VIN -&gt; Diode 1N5819)</text>
+  <line x1="166" y1="500" x2="198" y2="500" stroke="#f97316" stroke-width="3" stroke-linecap="round" stroke-dasharray="6,4"/>
+  <text x="205" y="505" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#b45309" text-anchor="start">Cổng 3 (ĐỂ CHỜ): Đợi D4184 về kẹp vào D4184: VIN+</text>
+  <text x="42" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">Mẹo: Bật cần cam lên 90°, đút dây tuốt vỏ ~9mm vào sát đáy rồi sập cần xuống!</text>
+  <rect x="25" y="599" width="525" height="252" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="25" y="599" width="525" height="36" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="40" y="623" font-family="Segoe UI, Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#0f172a" text-anchor="start">3. CÚT NỐI NHANH PCT-2-3 SỐ #2 — MASS HÌNH SAO (STAR GROUND)</text>
+  <rect x="42" y="653" width="124" height="142" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+  <text x="104" y="675" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">PCT-2-3 #2</text>
+  <rect x="54" y="685" width="100" height="22" rx="4" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/>
+  <text x="104" y="700" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Gạt cam #1</text>
+  <rect x="54" y="721" width="100" height="22" rx="4" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/>
+  <text x="104" y="736" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Gạt cam #2</text>
+  <rect x="54" y="757" width="100" height="22" rx="4" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/>
+  <text x="104" y="772" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Gạt cam #3</text>
+  <line x1="166" y1="695" x2="198" y2="695" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+  <text x="205" y="699" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="start">Cổng 1 (VÀO): Dây Âm (-) từ Adapter 5V–5A</text>
+  <line x1="166" y1="731" x2="198" y2="731" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+  <text x="205" y="728" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="start">Cổng 2 (HÀN HÔM NAY): Cấp vào Lỗ B23 (GND_SERVO)</text>
+  <text x="205" y="746" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">   + tách nhánh riêng lên Lỗ B2 (GND_LOGIC) &amp; Lỗ P18</text>
+  <line x1="166" y1="767" x2="198" y2="767" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-dasharray="6,4"/>
+  <text x="205" y="772" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#b45309" text-anchor="start">Cổng 3 (ĐỂ CHỜ): Đợi D4184 về kẹp vào D4184: VIN-</text>
+  <text x="42" y="829" font-family="Segoe UI, Arial, sans-serif" font-size="11.4" font-weight="bold" fill="#0f766e" text-anchor="start">Star Ground: Dòng giật Servo &amp; Motor về thẳng PCT #2, cân HX711 không bị nhiễu!</text>
+  <rect x="25" y="866" width="525" height="618" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="8,5"/>
+  <rect x="25" y="866" width="525" height="40" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="40" y="892" font-family="Segoe UI, Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#92400e" text-anchor="start">4. MOTOR XANH 1:90 — VIỆC HÀN HÔM NAY &amp; CHỜ D4184 + FR207</text>
+  <rect x="50" y="926" width="212" height="130" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="156" y="954" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">MOTOR XANH 1:90</text>
+  <text x="156" y="974" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1d4ed8" text-anchor="middle">(Bánh răng kim loại - 110 RPM)</text>
+  <circle cx="96" cy="1028" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="96" y="1012" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#991b1b" text-anchor="middle">Cực M+ (+)</text>
+  <circle cx="216" cy="1028" r="8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="216" y="1012" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Cực M- (-)</text>
+  <line x1="96" y1="1036" x2="96" y2="1084" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="216" y1="1036" x2="216" y2="1084" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="96" y1="1084" x2="216" y2="1084" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="156" cy="1084" r="15" fill="#fbbf24" stroke="#92400e" stroke-width="1.8"/>
+  <text x="156" y="1088" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#78350f" text-anchor="middle">104</text>
+  <text x="156" y="1114" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#15803d" text-anchor="middle">HÀN HÔM NAY: Tụ gốm C3 (104)</text>
+  <line x1="96" y1="1036" x2="96" y2="1148" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5,3"/>
+  <line x1="216" y1="1036" x2="216" y2="1148" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5,3"/>
+  <line x1="96" y1="1148" x2="216" y2="1148" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5,3"/>
+  <rect x="123" y="1136" width="66" height="24" rx="3" fill="#111827" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="127" y="1136" width="11" height="24" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <text x="163" y="1152" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">FR207</text>
+  <text x="156" y="1180" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="bold" fill="#b91c1c" text-anchor="middle">KHI SHIP VỀ: FR207 (Vạch trắng -&gt; M+)</text>
+  <rect x="284" y="926" width="248" height="200" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="408" y="952" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle">MODULE MOSFET D4184</text>
+  <text x="408" y="971" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="bold" fill="#b45309" text-anchor="middle">(Đợi ship về — Đấu 5 phút xong)</text>
+  <text x="298" y="1000" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#9a3412" text-anchor="start">• VIN+  &lt;- Cổng 3 PCT #1 (+5V)</text>
+  <text x="298" y="1023" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="start">• VIN-  &lt;- Cổng 3 PCT #2 (GND)</text>
+  <text x="298" y="1046" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#991b1b" text-anchor="start">• VOUT+ -&gt; Cực M+ (vạch trắng)</text>
+  <text x="298" y="1069" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e293b" text-anchor="start">• VOUT- -&gt; Cực M- Motor Xanh</text>
+  <text x="298" y="1092" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1d4ed8" text-anchor="start">• TRIG  &lt;- Dây chờ Lỗ Q6 (D13)</text>
+  <text x="298" y="1114" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start">• GND   &lt;- Dây chờ Lỗ Q2 (GND)</text>
+  <rect x="42" y="1202" width="490" height="262" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1.6"/>
+  <text x="56" y="1228" font-family="Segoe UI, Arial, sans-serif" font-size="12.6" font-weight="bold" fill="#15803d" text-anchor="start">HÔM NAY HÀN XONG TEST ĐƯỢC NGAY 90% HỆ THỐNG:</text>
+  <text x="56" y="1254" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#334155" text-anchor="start">1. Hàn xong Board 5×7cm -&gt; Cắm ESP32, OLED, HX711, 3 IR, 3 Nút, 3 Servo.</text>
+  <text x="56" y="1278" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#334155" text-anchor="start">2. Bật nguồn 5V–5A: OLED sáng, cân chuẩn Load Cell 5kg (với vật 100g/200g).</text>
+  <text x="56" y="1302" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#334155" text-anchor="start">3. Chỉnh biến trở 3 IR LM393 nhạy ở 2–4cm; bấm 3 nút test đổi ngưỡng.</text>
+  <text x="56" y="1326" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#334155" text-anchor="start">4. Căn góc nghỉ 90° &amp; góc gạt 30° cho cả 3 Servo (FEEDER, LIGHT, NORMAL).</text>
+  <text x="56" y="1350" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#334155" text-anchor="start">5. Đặt hộp ổn định 1 giây -&gt; FEEDER gạt thật, đưa hộp qua IR1/IR2/IR3</text>
+  <text x="56" y="1372" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#15803d" text-anchor="start">   -&gt; Servo phân loại gạt đúng máng &amp; nhảy số trên Node-RED Dashboard!</text>
+  <line x1="56" y1="1392" x2="518" y2="1392" stroke="#fecaca" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="56" y="1416" font-family="Segoe UI, Arial, sans-serif" font-size="11.4" font-weight="bold" fill="#b91c1c" text-anchor="start">LƯU Ý: KHÔNG lắp tạm IRF520 cũ (áp kích 3.3V không mở bão hòa MOSFET,</text>
+  <text x="56" y="1438" font-family="Segoe UI, Arial, sans-serif" font-size="11.4" font-weight="bold" fill="#b91c1c" text-anchor="start">sẽ làm nóng rát MOSFET &amp; sụt áp motor). Cứ đợi D4184 về cắm 5 phút là chạy!</text>
+  <rect x="575" y="138" width="860" height="1272" rx="18" fill="#14532d" stroke="#052e16" stroke-width="3"/>
+  <rect x="585" y="148" width="840" height="1252" rx="12" fill="#166534" stroke="#22c55e" stroke-width="1.2"/>
+  <circle cx="601" cy="164" r="12" fill="#eab308" stroke="#713f12" stroke-width="2"/>
+  <circle cx="601" cy="164" r="7" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <circle cx="1409" cy="164" r="12" fill="#eab308" stroke="#713f12" stroke-width="2"/>
+  <circle cx="1409" cy="164" r="7" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <circle cx="601" cy="1384" r="12" fill="#eab308" stroke="#713f12" stroke-width="2"/>
+  <circle cx="601" cy="1384" r="7" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <circle cx="1409" cy="1384" r="12" fill="#eab308" stroke="#713f12" stroke-width="2"/>
+  <circle cx="1409" cy="1384" r="7" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <text x="1005" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#dcfce7" text-anchor="middle">TEST BOARD HÀN 2 MẶT 5×7cm — NHÌN TỪ MẶT TRÊN (MẶT CẮM LINH KIỆN)</text>
+  <text x="1005" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="normal" fill="#bbf7d0" text-anchor="middle">(Các vệt màu mờ là đường kéo thiếc nối chân ở mặt dưới board)</text>
+  <rect x="597" y="218" width="816" height="271" rx="8" fill="#ffffff" stroke="none" stroke-width="1" opacity="0.07"/>
+  <rect x="597" y="578" width="816" height="136" rx="8" fill="#ffffff" stroke="none" stroke-width="1" opacity="0.07"/>
+  <rect x="597" y="891" width="816" height="138" rx="8" fill="#ffffff" stroke="none" stroke-width="1" opacity="0.07"/>
+  <rect x="597" y="1116" width="816" height="138" rx="8" fill="#ffffff" stroke="none" stroke-width="1" opacity="0.07"/>
+  <text x="648" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">A</text>
+  <text x="648" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">A</text>
+  <text x="690" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">B</text>
+  <text x="690" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">B</text>
+  <text x="732" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">C</text>
+  <text x="732" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">C</text>
+  <text x="774" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">D</text>
+  <text x="774" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">D</text>
+  <text x="816" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">E</text>
+  <text x="816" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">E</text>
+  <text x="858" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">F</text>
+  <text x="858" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">F</text>
+  <text x="900" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">G</text>
+  <text x="900" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">G</text>
+  <text x="942" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">H</text>
+  <text x="942" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">H</text>
+  <text x="984" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">I</text>
+  <text x="984" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">I</text>
+  <text x="1026" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">J</text>
+  <text x="1026" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">J</text>
+  <text x="1068" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">K</text>
+  <text x="1068" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">K</text>
+  <text x="1110" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">L</text>
+  <text x="1110" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">L</text>
+  <text x="1152" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">M</text>
+  <text x="1152" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">M</text>
+  <text x="1194" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">N</text>
+  <text x="1194" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">N</text>
+  <text x="1236" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">O</text>
+  <text x="1236" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">O</text>
+  <text x="1278" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">P</text>
+  <text x="1278" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">P</text>
+  <text x="1320" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">Q</text>
+  <text x="1320" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">Q</text>
+  <text x="1362" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">R</text>
+  <text x="1362" y="1303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#fde047" text-anchor="middle">R</text>
+  <text x="609" y="245" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">1</text>
+  <text x="1401" y="245" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">1</text>
+  <text x="609" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">2</text>
+  <text x="1401" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">2</text>
+  <text x="609" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">3</text>
+  <text x="1401" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">3</text>
+  <text x="609" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">4</text>
+  <text x="1401" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">4</text>
+  <text x="609" y="425" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">5</text>
+  <text x="1401" y="425" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">5</text>
+  <text x="609" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">6</text>
+  <text x="1401" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">6</text>
+  <text x="609" y="515" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">7</text>
+  <text x="1401" y="515" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">7</text>
+  <text x="609" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">8</text>
+  <text x="1401" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">8</text>
+  <text x="609" y="605" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">9</text>
+  <text x="1401" y="605" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">9</text>
+  <text x="609" y="650" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">10</text>
+  <text x="1401" y="650" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">10</text>
+  <text x="609" y="695" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">11</text>
+  <text x="1401" y="695" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">11</text>
+  <text x="609" y="740" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">12</text>
+  <text x="1401" y="740" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">12</text>
+  <text x="609" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">13</text>
+  <text x="1401" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">13</text>
+  <text x="609" y="830" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">14</text>
+  <text x="1401" y="830" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">14</text>
+  <text x="609" y="875" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">15</text>
+  <text x="1401" y="875" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">15</text>
+  <text x="609" y="920" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">16</text>
+  <text x="1401" y="920" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">16</text>
+  <text x="609" y="965" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">17</text>
+  <text x="1401" y="965" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">17</text>
+  <text x="609" y="1010" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">18</text>
+  <text x="1401" y="1010" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">18</text>
+  <text x="609" y="1055" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">19</text>
+  <text x="1401" y="1055" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">19</text>
+  <text x="609" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">20</text>
+  <text x="1401" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">20</text>
+  <text x="609" y="1145" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">21</text>
+  <text x="1401" y="1145" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">21</text>
+  <text x="609" y="1190" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">22</text>
+  <text x="1401" y="1190" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">22</text>
+  <text x="609" y="1235" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">23</text>
+  <text x="1401" y="1235" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">23</text>
+  <text x="609" y="1280" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">24</text>
+  <text x="1401" y="1280" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#fde047" text-anchor="middle">24</text>
+  <circle cx="648" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="240" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="240" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="285" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="285" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="330" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="330" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="375" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="375" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="420" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="420" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="465" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="465" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="510" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="510" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="555" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="555" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="600" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="600" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="645" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="645" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="690" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="690" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="735" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="735" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="780" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="780" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="825" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="825" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="870" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="870" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="915" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="915" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="960" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="960" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="1005" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="1005" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="1050" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="1050" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="1095" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="1095" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="1140" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="1140" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="1185" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="1185" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="1230" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="1230" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="648" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="648" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="690" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="690" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="732" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="732" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="774" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="816" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="816" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="858" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="900" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="900" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="942" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="942" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="984" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="984" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1026" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1026" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1068" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1110" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1110" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1152" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1152" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1194" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1194" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1236" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1236" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1278" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1320" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1320" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <circle cx="1362" cy="1275" r="5.2" fill="#d97706" stroke="#92400e" stroke-width="0.8"/>
+  <circle cx="1362" cy="1275" r="2.3" fill="#052e16" stroke="none" stroke-width="1"/>
+  <line x1="690" y1="240" x2="1278" y2="240" stroke="#ef4444" stroke-width="13" stroke-linecap="round" opacity="0.48"/>
+  <line x1="690" y1="240" x2="1278" y2="240" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <rect x="630" y="231" width="40" height="18" rx="5" fill="#fee2e2" stroke="#f87171" stroke-width="1.2"/>
+  <text x="650" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#991b1b" text-anchor="middle">3.3V</text>
+  <line x1="690" y1="285" x2="1362" y2="285" stroke="#0f172a" stroke-width="13" stroke-linecap="round" opacity="0.58"/>
+  <line x1="690" y1="285" x2="1362" y2="285" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <rect x="630" y="276" width="40" height="18" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+  <text x="650" y="289" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">GND</text>
+  <line x1="774" y1="420" x2="858" y2="420" stroke="#22d3ee" stroke-width="12" stroke-linecap="round" opacity="0.52"/>
+  <line x1="774" y1="420" x2="858" y2="420" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <line x1="900" y1="420" x2="984" y2="420" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" opacity="0.52"/>
+  <line x1="900" y1="420" x2="984" y2="420" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <line x1="1026" y1="420" x2="1110" y2="420" stroke="#818cf8" stroke-width="12" stroke-linecap="round" opacity="0.52"/>
+  <line x1="1026" y1="420" x2="1110" y2="420" stroke="#818cf8" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <line x1="1194" y1="465" x2="1320" y2="465" stroke="#60a5fa" stroke-width="12" stroke-linecap="round" opacity="0.52"/>
+  <line x1="1194" y1="465" x2="1320" y2="465" stroke="#60a5fa" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <line x1="816" y1="240" x2="816" y2="420" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="806.0" y="312.0" width="20" height="52" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="808" y1="324.0" x2="824" y2="324.0" stroke="#78350f" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="808" y1="333.0" x2="824" y2="333.0" stroke="#111827" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="808" y1="342.0" x2="824" y2="342.0" stroke="#ea580c" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="808" y1="352.0" x2="824" y2="352.0" stroke="#ca8a04" stroke-width="2.4" stroke-linecap="butt"/>
+  <circle cx="816" cy="240" r="5.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+  <circle cx="816" cy="420" r="5.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+  <rect x="826" y="329.0" width="48" height="18" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="342.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#78350f" text-anchor="middle">R1 10k</text>
+  <line x1="942" y1="240" x2="942" y2="420" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="932.0" y="312.0" width="20" height="52" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="934" y1="324.0" x2="950" y2="324.0" stroke="#78350f" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="934" y1="333.0" x2="950" y2="333.0" stroke="#111827" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="934" y1="342.0" x2="950" y2="342.0" stroke="#ea580c" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="934" y1="352.0" x2="950" y2="352.0" stroke="#ca8a04" stroke-width="2.4" stroke-linecap="butt"/>
+  <circle cx="942" cy="240" r="5.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+  <circle cx="942" cy="420" r="5.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+  <rect x="952" y="329.0" width="48" height="18" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="976" y="342.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#78350f" text-anchor="middle">R2 10k</text>
+  <line x1="1068" y1="240" x2="1068" y2="420" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="1058.0" y="312.0" width="20" height="52" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="1060" y1="324.0" x2="1076" y2="324.0" stroke="#78350f" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="1060" y1="333.0" x2="1076" y2="333.0" stroke="#111827" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="1060" y1="342.0" x2="1076" y2="342.0" stroke="#ea580c" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="1060" y1="352.0" x2="1076" y2="352.0" stroke="#ca8a04" stroke-width="2.4" stroke-linecap="butt"/>
+  <circle cx="1068" cy="240" r="5.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+  <circle cx="1068" cy="420" r="5.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+  <rect x="1078" y="329.0" width="48" height="18" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="1102" y="342.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#78350f" text-anchor="middle">R3 10k</text>
+  <line x1="1194" y1="285" x2="1194" y2="465" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="1184.0" y="357.0" width="20" height="52" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="1186" y1="369.0" x2="1202" y2="369.0" stroke="#78350f" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="1186" y1="378.0" x2="1202" y2="378.0" stroke="#111827" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="1186" y1="387.0" x2="1202" y2="387.0" stroke="#ea580c" stroke-width="2.8" stroke-linecap="butt"/>
+  <line x1="1186" y1="397.0" x2="1202" y2="397.0" stroke="#ca8a04" stroke-width="2.4" stroke-linecap="butt"/>
+  <circle cx="1194" cy="285" r="5.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+  <circle cx="1194" cy="465" r="5.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+  <rect x="1204" y="374.0" width="48" height="18" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="1228" y="387.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#78350f" text-anchor="middle">R4 10k</text>
+  <circle cx="690" cy="240" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="690" cy="240" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="690" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fecaca" text-anchor="middle">ESP 3V3</text>
+  <circle cx="774" cy="240" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="774" cy="240" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="774" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fecaca" text-anchor="middle">IR1+</text>
+  <circle cx="900" cy="240" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="900" cy="240" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="900" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fecaca" text-anchor="middle">IR2+</text>
+  <circle cx="1026" cy="240" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1026" cy="240" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1026" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fecaca" text-anchor="middle">IR3+</text>
+  <circle cx="1152" cy="240" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1152" cy="240" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1152" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fecaca" text-anchor="middle">OLED+</text>
+  <circle cx="1278" cy="240" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1278" cy="240" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1278" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fecaca" text-anchor="middle">HX+</text>
+  <circle cx="690" cy="285" r="7.2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="690" cy="285" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="690" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#e2e8f0" text-anchor="middle">PCT#2</text>
+  <circle cx="732" cy="285" r="7.2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="732" cy="285" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="732" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#e2e8f0" text-anchor="middle">ESP-G</text>
+  <circle cx="774" cy="285" r="7.2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="774" cy="285" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="774" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#e2e8f0" text-anchor="middle">IR1-</text>
+  <circle cx="900" cy="285" r="7.2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="900" cy="285" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="900" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#e2e8f0" text-anchor="middle">IR2-</text>
+  <circle cx="1026" cy="285" r="7.2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1026" cy="285" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1026" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#e2e8f0" text-anchor="middle">IR3-</text>
+  <circle cx="1152" cy="285" r="7.2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1152" cy="285" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1152" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#e2e8f0" text-anchor="middle">OLED-</text>
+  <circle cx="1278" cy="285" r="7.2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1278" cy="285" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1278" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#e2e8f0" text-anchor="middle">HX-</text>
+  <circle cx="1320" cy="285" r="7.2" fill="#64748b" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1320" cy="285" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1320" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde68a" text-anchor="middle">D4184-</text>
+  <circle cx="774" cy="420" r="7.2" fill="#06b6d4" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="774" cy="420" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="774" y="439" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#a5f3fc" text-anchor="middle">IR1 DO</text>
+  <circle cx="858" cy="420" r="7.2" fill="#06b6d4" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="858" cy="420" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="858" y="439" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde047" text-anchor="middle">-&gt;D34</text>
+  <circle cx="900" cy="420" r="7.2" fill="#0284c7" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="900" cy="420" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="900" y="439" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#bae6fd" text-anchor="middle">IR2 DO</text>
+  <circle cx="984" cy="420" r="7.2" fill="#0284c7" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="984" cy="420" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="984" y="439" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde047" text-anchor="middle">-&gt;D35</text>
+  <circle cx="1026" cy="420" r="7.2" fill="#4f46e5" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1026" cy="420" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1026" y="439" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#c7d2fe" text-anchor="middle">IR3 DO</text>
+  <circle cx="1110" cy="420" r="7.2" fill="#4f46e5" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1110" cy="420" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1110" y="439" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde047" text-anchor="middle">-&gt;VP</text>
+  <circle cx="1236" cy="465" r="7.2" fill="#2563eb" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1236" cy="465" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1236" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde047" text-anchor="middle">-&gt;D13</text>
+  <circle cx="1320" cy="465" r="7.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1320" cy="465" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1320" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde68a" text-anchor="middle">Chờ TRIG</text>
+  <text x="690" y="528" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#fef08a" text-anchor="start">VÙNG A (Hàng 1–6): R1, R2, R3 (10kΩ) BẮT BUỘC cắm vào Hàng 1 (3.3V) — Riêng R4 (10kΩ) cắm vào Hàng 2 (GND)!</text>
+  <line x1="858" y1="690" x2="1362" y2="690" stroke="#0f172a" stroke-width="12" stroke-linecap="round" opacity="0.58"/>
+  <line x1="858" y1="690" x2="1362" y2="690" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <line x1="1362" y1="285" x2="1362" y2="690" stroke="#0f172a" stroke-width="9" stroke-linecap="round" opacity="0.52"/>
+  <line x1="1362" y1="285" x2="1362" y2="690" stroke="#0f172a" stroke-width="3.0" stroke-linecap="round" opacity="0.95"/>
+  <line x1="774" y1="600" x2="774" y2="645" stroke="#a855f7" stroke-width="11" stroke-linecap="round" opacity="0.45"/>
+  <line x1="774" y1="600" x2="774" y2="645" stroke="#a855f7" stroke-width="3.0" stroke-linecap="round" opacity="0.95"/>
+  <line x1="858" y1="645" x2="858" y2="690" stroke="#0f172a" stroke-width="11" stroke-linecap="round" opacity="0.55"/>
+  <line x1="858" y1="645" x2="858" y2="690" stroke="#0f172a" stroke-width="3.0" stroke-linecap="round" opacity="0.95"/>
+  <rect x="762" y="627" width="108" height="36" rx="7" fill="#334155" stroke="#f8fafc" stroke-width="1.8"/>
+  <circle cx="816.0" cy="645" r="10" fill="#a855f7" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="774" cy="645" r="4.5" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <circle cx="858" cy="645" r="4.5" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <text x="816.0" y="676" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">PLUS (+)</text>
+  <circle cx="774" cy="600" r="7.2" fill="#a855f7" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="774" cy="600" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="774" y="588" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde047" text-anchor="middle">-&gt;D32</text>
+  <line x1="984" y1="600" x2="984" y2="645" stroke="#eab308" stroke-width="11" stroke-linecap="round" opacity="0.45"/>
+  <line x1="984" y1="600" x2="984" y2="645" stroke="#eab308" stroke-width="3.0" stroke-linecap="round" opacity="0.95"/>
+  <line x1="1068" y1="645" x2="1068" y2="690" stroke="#0f172a" stroke-width="11" stroke-linecap="round" opacity="0.55"/>
+  <line x1="1068" y1="645" x2="1068" y2="690" stroke="#0f172a" stroke-width="3.0" stroke-linecap="round" opacity="0.95"/>
+  <rect x="972" y="627" width="108" height="36" rx="7" fill="#334155" stroke="#f8fafc" stroke-width="1.8"/>
+  <circle cx="1026.0" cy="645" r="10" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="984" cy="645" r="4.5" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <circle cx="1068" cy="645" r="4.5" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <text x="1026.0" y="676" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">SET (Reset)</text>
+  <circle cx="984" cy="600" r="7.2" fill="#eab308" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="984" cy="600" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="984" y="588" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde047" text-anchor="middle">-&gt;D14</text>
+  <line x1="1194" y1="600" x2="1194" y2="645" stroke="#ec4899" stroke-width="11" stroke-linecap="round" opacity="0.45"/>
+  <line x1="1194" y1="600" x2="1194" y2="645" stroke="#ec4899" stroke-width="3.0" stroke-linecap="round" opacity="0.95"/>
+  <line x1="1278" y1="645" x2="1278" y2="690" stroke="#0f172a" stroke-width="11" stroke-linecap="round" opacity="0.55"/>
+  <line x1="1278" y1="645" x2="1278" y2="690" stroke="#0f172a" stroke-width="3.0" stroke-linecap="round" opacity="0.95"/>
+  <rect x="1182" y="627" width="108" height="36" rx="7" fill="#334155" stroke="#f8fafc" stroke-width="1.8"/>
+  <circle cx="1236.0" cy="645" r="10" fill="#ec4899" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="1194" cy="645" r="4.5" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <circle cx="1278" cy="645" r="4.5" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <text x="1236.0" y="676" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">MINUS (-)</text>
+  <circle cx="1194" cy="600" r="7.2" fill="#ec4899" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1194" cy="600" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1194" y="588" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde047" text-anchor="middle">-&gt;D33</text>
+  <text x="690" y="755" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#e2e8f0" text-anchor="start">VÙNG B (Hàng 9–11): 3 Nút nhấn 2 chân 6×6×5mm — Chân phải nối chung Hàng 11 rồi chạy dọc Cột R lên Hàng 2 (GND).</text>
+  <line x1="690" y1="915" x2="732" y2="915" stroke="#f97316" stroke-width="12" stroke-linecap="round" opacity="0.52"/>
+  <line x1="690" y1="915" x2="732" y2="915" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <line x1="774" y1="915" x2="816" y2="915" stroke="#f97316" stroke-width="12" stroke-linecap="round" opacity="0.52"/>
+  <line x1="774" y1="915" x2="816" y2="915" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <line x1="984" y1="915" x2="1236" y2="915" stroke="#ef4444" stroke-width="13" stroke-linecap="round" opacity="0.52"/>
+  <line x1="984" y1="915" x2="1236" y2="915" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <line x1="1026" y1="1005" x2="1278" y2="1005" stroke="#0f172a" stroke-width="13" stroke-linecap="round" opacity="0.58"/>
+  <line x1="1026" y1="1005" x2="1278" y2="1005" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <rect x="724" y="902" width="58" height="26" rx="5" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+  <circle cx="732" cy="915" r="4.5" fill="#0f172a" stroke="none" stroke-width="1"/>
+  <circle cx="774" cy="915" r="4.5" fill="#0f172a" stroke="none" stroke-width="1"/>
+  <line x1="753.0" y1="902" x2="753.0" y2="878" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="693.0" y="860" width="156" height="19" rx="5" fill="#fef9c3" stroke="#facc15" stroke-width="1.2"/>
+  <text x="771.0" y="874" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854d0e" text-anchor="middle">J_VIN (Rút khi cắm USB!)</text>
+  <line x1="816" y1="915" x2="984" y2="915" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="866.0" y="902" width="68" height="26" rx="3" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="919.0" y="902" width="11" height="26" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+  <text x="894.0" y="919" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1N5819</text>
+  <rect x="801.0" y="950" width="198" height="19" rx="5" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="900.0" y="964" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#991b1b" text-anchor="middle">D2: Vạch trắng sang PHẢI (-&gt;VIN)</text>
+  <circle cx="816" cy="915" r="5" fill="#f59e0b" stroke="#78350f" stroke-width="1.4"/>
+  <circle cx="984" cy="915" r="5" fill="#f59e0b" stroke="#78350f" stroke-width="1.4"/>
+  <line x1="1026" y1="915" x2="1026" y2="1005" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="1026" cy="960.0" r="18" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="1012" y="964.0" width="28" height="10" rx="3" fill="#e2e8f0"/>
+  <text x="1026" y="958.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle">470µF</text>
+  <text x="1026" y="904" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#fde047" text-anchor="middle">C2 (+ Dài)</text>
+  <text x="1026" y="1025" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#cbd5e1" text-anchor="middle">(- Sọc trắng)</text>
+  <line x1="1110" y1="915" x2="1110" y2="1005" stroke="#b45309" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="1110" cy="960.0" r="12" fill="#fbbf24" stroke="#78350f" stroke-width="1.6"/>
+  <text x="1110" y="964.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#78350f" text-anchor="middle">104</text>
+  <circle cx="690" cy="915" r="7.2" fill="#f97316" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="690" cy="915" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="690" y="936" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fed7aa" text-anchor="middle">Từ PCT#1</text>
+  <circle cx="1236" cy="915" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1236" cy="915" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1236" y="903" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde047" text-anchor="middle">-&gt;ESP VIN</text>
+  <circle cx="1278" cy="1005" r="7.2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1278" cy="1005" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1278" y="1025" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#e2e8f0" text-anchor="middle">Về PCT#2</text>
+  <text x="690" y="1068" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#fed7aa" text-anchor="start">VÙNG C (Hàng 16–18): Mạch nuôi ESP32 VIN (~4.65V) — Dùng đúng Diode 1N5819 (KHÔNG lắp FR207 vào đây!).</text>
+  <line x1="690" y1="1140" x2="1278" y2="1140" stroke="#f97316" stroke-width="15" stroke-linecap="round" opacity="0.58"/>
+  <line x1="690" y1="1140" x2="1278" y2="1140" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <line x1="690" y1="1230" x2="1278" y2="1230" stroke="#0f172a" stroke-width="15" stroke-linecap="round" opacity="0.62"/>
+  <line x1="690" y1="1230" x2="1278" y2="1230" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <rect x="629" y="1131" width="42" height="18" rx="5" fill="#ffedd5" stroke="#fb923c" stroke-width="1.2"/>
+  <text x="650" y="1144" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#9a3412" text-anchor="middle">5V_S</text>
+  <rect x="629" y="1221" width="42" height="18" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+  <text x="650" y="1234" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">GND</text>
+  <line x1="774" y1="1140" x2="774" y2="1230" stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="774" cy="1185.0" r="21" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2"/>
+  <rect x="757" y="1190.0" width="34" height="11" rx="3" fill="#e2e8f0"/>
+  <text x="774" y="1183.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#fde047" text-anchor="middle">1000µF</text>
+  <text x="774" y="1128" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde047" text-anchor="middle">C1 (+ Dài)</text>
+  <text x="774" y="1251" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#e2e8f0" text-anchor="middle">(- Sọc trắng)</text>
+  <line x1="858" y1="1140" x2="858" y2="1230" stroke="#b45309" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="858" cy="1185.0" r="12" fill="#fbbf24" stroke="#78350f" stroke-width="1.6"/>
+  <text x="858" y="1189.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#78350f" text-anchor="middle">104</text>
+  <circle cx="690" cy="1140" r="7.2" fill="#f97316" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="690" cy="1140" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="690" y="1128" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fed7aa" text-anchor="middle">PCT#1 (+5V)</text>
+  <circle cx="690" cy="1230" r="7.2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="690" cy="1230" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="690" y="1251" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#e2e8f0" text-anchor="middle">PCT#2 (GND)</text>
+  <circle cx="984" cy="1140" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="984" cy="1140" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="984" y="1128" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fecaca" text-anchor="middle">SG90 #1 Đỏ(V+)</text>
+  <circle cx="984" cy="1230" r="7.2" fill="#78350f" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="984" cy="1230" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="984" y="1251" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde68a" text-anchor="middle">Nâu(GND)</text>
+  <circle cx="1110" cy="1140" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1110" cy="1140" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1110" y="1128" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fecaca" text-anchor="middle">SG90 #2 Đỏ(V+)</text>
+  <circle cx="1110" cy="1230" r="7.2" fill="#78350f" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1110" cy="1230" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1110" y="1251" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde68a" text-anchor="middle">Nâu(GND)</text>
+  <circle cx="1236" cy="1140" r="7.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1236" cy="1140" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1236" y="1128" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fecaca" text-anchor="middle">SG90 #3 Đỏ(V+)</text>
+  <circle cx="1236" cy="1230" r="7.2" fill="#78350f" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="1236" cy="1230" r="2.6" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="1236" y="1251" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#fde68a" text-anchor="middle">Nâu(GND)</text>
+  <rect x="575" y="1422" width="860" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="593" y="1447" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#0f172a" text-anchor="start">GHI CHÚ DÂY TÍN HIỆU CẮM THẲNG KHÔNG QUA BOARD (dùng dây Dupont M-F / F-F để sạch nhiễu nhất):</text>
+  <text x="593" y="1469" font-family="Segoe UI, Arial, sans-serif" font-size="11.9" font-weight="bold" fill="#1e40af" text-anchor="start">• HX711: DT-&gt;D19, SCK-&gt;D23   |   OLED: SDA-&gt;D21, SCL-&gt;D22   |   Dây Cam (PWM) 3 Servo: FEEDER-&gt;D18, LIGHT-&gt;RX2, NORMAL-&gt;TX2</text>
+  <rect x="1460" y="115" width="715" height="810" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="1460" y="115" width="715" height="38" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="1478" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="start">5. ĐỐI CHIẾU 30 CHÂN ESP32 CP2102 &lt;-&gt; LỖ BOARD 5×7cm (CẮM DUPONT CÁI!)</text>
+  <rect x="1728" y="178" width="178" height="665" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="1754" y="196" width="126" height="115" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+  <text x="1817" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="middle">ESP32</text>
+  <text x="1817" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1e293b" text-anchor="middle">WROOM-32</text>
+  <text x="1817" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">(30 CHÂN)</text>
+  <rect x="1786" y="825" width="62" height="24" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <text x="1817" y="867" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#b91c1c" text-anchor="middle">Cổng Micro-USB (COM7) — RÚT J_VIN TRƯỚC KHI CẮM CÁP!</text>
+  <rect x="1718" y="329.0" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="340.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="start">EN</text>
+  <rect x="1718" y="360.5" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="371.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="start">VP</text>
+  <line x1="1718" y1="367.5" x2="1700" y2="367.5" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1694" y="371.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#4f46e5" text-anchor="end">&lt;- Lỗ L5 (IR_BIN3 DO)</text>
+  <rect x="1718" y="392.0" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="403.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="start">VN</text>
+  <rect x="1718" y="423.5" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="434.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="start">D34</text>
+  <line x1="1718" y1="430.5" x2="1700" y2="430.5" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1694" y="434.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#0891b2" text-anchor="end">&lt;- Lỗ F5 (IR_BIN1 DO)</text>
+  <rect x="1718" y="455.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="466.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="start">D35</text>
+  <line x1="1718" y1="462.0" x2="1700" y2="462.0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1694" y="466.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#0284c7" text-anchor="end">&lt;- Lỗ I5 (IR_BIN2 DO)</text>
+  <rect x="1718" y="486.5" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="497.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="start">D32</text>
+  <line x1="1718" y1="493.5" x2="1700" y2="493.5" stroke="#9333ea" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1694" y="497.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#9333ea" text-anchor="end">&lt;- Lỗ D9 (Nút PLUS)</text>
+  <rect x="1718" y="518.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="529.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="start">D33</text>
+  <line x1="1718" y1="525.0" x2="1700" y2="525.0" stroke="#db2777" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1694" y="529.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#db2777" text-anchor="end">&lt;- Lỗ N9 (Nút MINUS)</text>
+  <rect x="1718" y="549.5" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="560.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="start">D25</text>
+  <rect x="1718" y="581.0" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="592.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="start">D26</text>
+  <rect x="1718" y="612.5" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="623.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="start">D27</text>
+  <rect x="1718" y="644.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="655.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="start">D14</text>
+  <line x1="1718" y1="651.0" x2="1700" y2="651.0" stroke="#ca8a04" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1694" y="655.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#ca8a04" text-anchor="end">&lt;- Lỗ I9 (Nút SET)</text>
+  <rect x="1718" y="675.5" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="686.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="start">D12</text>
+  <line x1="1718" y1="682.5" x2="1700" y2="682.5" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="1694" y="686.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94a3b8" text-anchor="end">(CẤM NỐI - Strapping)</text>
+  <rect x="1718" y="707.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="718.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="start">D13</text>
+  <line x1="1718" y1="714.0" x2="1700" y2="714.0" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1694" y="718.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#2563eb" text-anchor="end">-&gt; Lỗ O6 (Motor + R4)</text>
+  <rect x="1718" y="738.5" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="749.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="start">GND</text>
+  <line x1="1718" y1="745.5" x2="1700" y2="745.5" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1694" y="749.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#0f172a" text-anchor="end">-&gt; Lỗ C2 (GND Logic)</text>
+  <rect x="1718" y="770.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1742" y="781.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="start">VIN</text>
+  <line x1="1718" y1="777.0" x2="1700" y2="777.0" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1694" y="781.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#ea580c" text-anchor="end">&lt;- Lỗ O16 (Sau 1N5819)</text>
+  <rect x="1900" y="329.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="340.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="end">D23</text>
+  <line x1="1916" y1="336.0" x2="1934" y2="336.0" stroke="#db2777" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1940" y="340.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#db2777" text-anchor="start">-&gt; HX711: SCK</text>
+  <rect x="1900" y="360.5" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="371.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="end">D22</text>
+  <line x1="1916" y1="367.5" x2="1934" y2="367.5" stroke="#ca8a04" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1940" y="371.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#ca8a04" text-anchor="start">-&gt; OLED: SCL</text>
+  <rect x="1900" y="392.0" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="403.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="end">TX0</text>
+  <line x1="1916" y1="399.0" x2="1934" y2="399.0" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="1940" y="403.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#64748b" text-anchor="start">(USB Serial)</text>
+  <rect x="1900" y="423.5" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="434.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="end">RX0</text>
+  <line x1="1916" y1="430.5" x2="1934" y2="430.5" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="1940" y="434.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#64748b" text-anchor="start">(USB Serial)</text>
+  <rect x="1900" y="455.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="466.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="end">D21</text>
+  <line x1="1916" y1="462.0" x2="1934" y2="462.0" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1940" y="466.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#2563eb" text-anchor="start">-&gt; OLED: SDA</text>
+  <rect x="1900" y="486.5" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="497.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="end">D19</text>
+  <line x1="1916" y1="493.5" x2="1934" y2="493.5" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1940" y="497.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#7c3aed" text-anchor="start">&lt;- HX711: DT</text>
+  <rect x="1900" y="518.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="529.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="end">D18</text>
+  <line x1="1916" y1="525.0" x2="1934" y2="525.0" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1940" y="529.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#d97706" text-anchor="start">-&gt; SG90 #1 FEEDER (Cam)</text>
+  <rect x="1900" y="549.5" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="560.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="end">D5</text>
+  <line x1="1916" y1="556.5" x2="1934" y2="556.5" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="1940" y="560.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94a3b8" text-anchor="start">(CẤM NỐI - Strapping)</text>
+  <rect x="1900" y="581.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="592.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="end">TX2</text>
+  <line x1="1916" y1="588.0" x2="1934" y2="588.0" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1940" y="592.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#e11d48" text-anchor="start">-&gt; SG90 #3 NORMAL (Cam)</text>
+  <rect x="1900" y="612.5" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="623.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="end">RX2</text>
+  <line x1="1916" y1="619.5" x2="1934" y2="619.5" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1940" y="623.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#0d9488" text-anchor="start">-&gt; SG90 #2 LIGHT (Cam)</text>
+  <rect x="1900" y="644.0" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="655.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="end">D4</text>
+  <rect x="1900" y="675.5" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="686.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="end">D2</text>
+  <line x1="1916" y1="682.5" x2="1934" y2="682.5" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="1940" y="686.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94a3b8" text-anchor="start">(CẤM NỐI - Strapping)</text>
+  <rect x="1900" y="707.0" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="718.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="end">D15</text>
+  <line x1="1916" y1="714.0" x2="1934" y2="714.0" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="1940" y="718.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94a3b8" text-anchor="start">(CẤM NỐI - Strapping)</text>
+  <rect x="1900" y="738.5" width="16" height="14" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="749.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="end">GND</text>
+  <line x1="1916" y1="745.5" x2="1934" y2="745.5" stroke="#475569" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="1940" y="749.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="start">(Dự phòng)</text>
+  <rect x="1900" y="770.0" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+  <text x="1892" y="781.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#fde047" text-anchor="end">3V3</text>
+  <line x1="1916" y1="777.0" x2="1934" y2="777.0" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1940" y="781.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#dc2626" text-anchor="start">-&gt; Lỗ B1 (Thanh 3.3V)</text>
+  <rect x="1460" y="942" width="715" height="542" rx="12" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+  <rect x="1460" y="942" width="715" height="38" rx="12" fill="#dcfce7" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="1478" y="967" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#14532d" text-anchor="start">6. THỨ TỰ CẦM MỎ HÀN 936 HÀN CHUẨN NHẤT HÔM NAY (TỪ THẤP ĐẾN CAO)</text>
+  <text x="1478" y="1008" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#0f172a" text-anchor="start">Bước 1 — Hàn linh kiện thấp trước (4 Điện trở + Diode 1N5819):</text>
+  <text x="1478" y="1044" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="normal" fill="#334155" text-anchor="start">   • Cắm R1, R2, R3 (10kΩ) từ Hàng 1 (3.3V) xuống Hàng 5; cắm R4 (10kΩ) từ Hàng 2 (GND) xuống Hàng 6.</text>
+  <text x="1478" y="1080" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#b91c1c" text-anchor="start">   • Cắm Diode 1N5819 ở Hàng 16 (E16 -&gt; I16): quay VẠCH TRẮNG sang PHẢI (về phía I16 / VIN)!</text>
+  <text x="1478" y="1116" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#0f172a" text-anchor="start">Bước 2 — Hàn 3 Nút nhấn 2 chân &amp; 3 Tụ gốm 104:</text>
+  <text x="1478" y="1152" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="normal" fill="#334155" text-anchor="start">   • Cắm 3 nút nhấn ở Hàng 10 (D10-F10, I10-K10, N10-P10); tụ 104 ở L16-L18, F21-F23 &amp; 2 cực Motor.</text>
+  <text x="1478" y="1188" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#0f172a" text-anchor="start">Bước 3 — Hàn 2 Tụ hóa phân cực (SOI KỸ CỰC TRƯỚC KHI CHẤM THIẾC!):</text>
+  <text x="1478" y="1224" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#1e3a8a" text-anchor="start">   • C2 (470µF/35V): Chân dài (+) vào J16, chân ngắn có DẢI SỌC TRẮNG (-) vào J18.</text>
+  <text x="1478" y="1260" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#1e3a8a" text-anchor="start">   • C1 (1000µF/35V): Chân dài (+) vào D21, chân ngắn có DẢI SỌC TRẮNG (-) vào D23.</text>
+  <text x="1478" y="1296" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#0f172a" text-anchor="start">Bước 4 — Hàn các đầu dây ra (cắt đôi dây Dupont M-F lấy đầu Cái cắm vào ESP32/Module):</text>
+  <text x="1478" y="1332" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="normal" fill="#334155" text-anchor="start">   • Lật mặt dưới board, bẻ gập chân linh kiện thừa dọc theo các vệt màu để kéo cầu thiếc cực dễ!</text>
+  <text x="1478" y="1368" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#15803d" text-anchor="start">Bước 5 — Bắt buộc kiểm tra chạm chập TRƯỚC KHI CẮM ESP32 &amp; BẬT NGUỒN:</text>
+  <text x="1478" y="1404" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="normal" fill="#334155" text-anchor="start">   • Soi kỹ dưới đèn (hoặc đo VOM): Hàng 1 KHÔNG chạm Hàng 2; Hàng 21 KHÔNG chạm Hàng 23.</text>
+  <text x="1478" y="1440" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#7c2d12" text-anchor="start">   • Sửa dòng 49 trong src/main.cpp thành {LOW, LOW, LOW} + điền Wi-Fi 2.4GHz trước khi nạp COM7!</text>
+</svg>
