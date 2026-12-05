@@ -1,0 +1,1019 @@
+[
+    {
+        "id": "98f6968674d3a2c3",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "10c4c4cc34c5e23a",
+        "type": "mqtt in",
+        "z": "98f6968674d3a2c3",
+        "name": "MQTT Live Telemetry",
+        "topic": "group19/parcel/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "7629640650e342a3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 180,
+        "wires": [
+            [
+                "dcc2abeeaf6f0f1c"
+            ]
+        ]
+    },
+    {
+        "id": "dcc2abeeaf6f0f1c",
+        "type": "switch",
+        "z": "98f6968674d3a2c3",
+        "name": "Route Telemetry",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "group19/parcel/weight",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "group19/parcel/class",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "group19/parcel/threshold",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "group19/parcel/status",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 4,
+        "x": 440,
+        "y": 180,
+        "wires": [
+            [
+                "f3bf2ea25b4cf92c"
+            ],
+            [
+                "e03867e913ad1c3c"
+            ],
+            [
+                "eefb12e047656b25",
+                "a1e41b7504c1f22e"
+            ],
+            [
+                "25b2b67f825b84a9"
+            ]
+        ]
+    },
+    {
+        "id": "f3bf2ea25b4cf92c",
+        "type": "ui-gauge",
+        "z": "98f6968674d3a2c3",
+        "name": "Weight Gauge",
+        "group": "f9d40aa8c7f66be6",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Weight (0–0.30 kg)",
+        "alwaysShowTitle": true,
+        "floatingTitlePosition": "top-left",
+        "units": "kg",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#22c55e",
+                "text": "LIGHT",
+                "textType": "label"
+            },
+            {
+                "from": "0.10",
+                "color": "#eab308",
+                "text": "NORMAL",
+                "textType": "label"
+            },
+            {
+                "from": "0.20",
+                "color": "#ef4444",
+                "text": "OVERLOAD",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "0.30",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 730,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e03867e913ad1c3c",
+        "type": "ui-text",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "name": "Classification",
+        "label": "Classification",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 730,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "eefb12e047656b25",
+        "type": "ui-text",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "order": 3,
+        "width": 3,
+        "height": 1,
+        "name": "Threshold Display",
+        "label": "Threshold",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 730,
+        "y": 190,
+        "wires": []
+    },
+    {
+        "id": "25b2b67f825b84a9",
+        "type": "ui-text",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "order": 4,
+        "width": 3,
+        "height": 1,
+        "name": "Status Display",
+        "label": "Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 730,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "a1e41b7504c1f22e",
+        "type": "ui-number-input",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "name": "Set Threshold (LIGHT max)",
+        "label": "Set Threshold LIGHT max (0.05–0.19 kg)",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "0.05",
+        "max": "0.19",
+        "step": "0.01",
+        "tooltip": "LIGHT: 0.03..T | NORMAL: T..0.20 | OVERLOAD: 0.20..0.30 kg",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 480,
+        "y": 320,
+        "wires": [
+            [
+                "dbba104737deab45"
+            ]
+        ]
+    },
+    {
+        "id": "dbba104737deab45",
+        "type": "mqtt out",
+        "z": "98f6968674d3a2c3",
+        "name": "Publish Threshold",
+        "topic": "group19/parcel/set_threshold",
+        "qos": "0",
+        "retain": "false",
+        "broker": "7629640650e342a3",
+        "x": 760,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "c0004852de72e214",
+        "type": "comment",
+        "z": "98f6968674d3a2c3",
+        "name": "MINI 3-Class Ledger (Legacy CSV Archived)",
+        "info": "Counts LIGHT, NORMAL, OVERLOAD via unique parcel_id on group19/parcel/completed. Writes to parcel-events-mini.jsonl and parcel-history-mini.csv, preserving legacy parcel-history.csv.",
+        "x": 310,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "c4923bfdccdd6af8",
+        "type": "mqtt in",
+        "z": "98f6968674d3a2c3",
+        "name": "Parcel Event Sub",
+        "topic": "group19/parcel/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "7629640650e342a3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 560,
+        "wires": [
+            [
+                "7c5d3635af2aeee4"
+            ]
+        ]
+    },
+    {
+        "id": "7c5d3635af2aeee4",
+        "type": "function",
+        "z": "98f6968674d3a2c3",
+        "name": "Parcel Ledger MINI",
+        "func": "// Node-RED Function (MINI 3-Class): outputs [append journal, dashboard view, write CSV, chart].\n// Only self-contained SORTED events with a globally unique parcel_id are counted.\n// Classes: LIGHT (bin 1, 0.03..threshold), NORMAL (bin 2, >threshold..0.20), OVERLOAD (bin 3, >0.20..0.30).\n// Legacy 4-class CSV (parcel-history.csv) is preserved untouched as an archive.\nconst classes = { LIGHT: 1, NORMAL: 2, OVERLOAD: 3 };\nconst blank = () => ({ LIGHT: 0, NORMAL: 0, OVERLOAD: 0 });\nlet s = context.get('parcelLedgerMini');\nif (!s) s = {\n    loaded: false, ready: false, fault: '', notice: 'Waiting for persistent MINI history',\n    counts: blank(), seen: {}, resets: {}, events: [], queue: [], pending: null,\n    sequence: 0, session: Date.now().toString(36), currentBin: null, status: 'IDLE'\n};\nconst out = [null, null, null, null];\nconst stamp = () => new Date().toISOString();\nfunction idOK(id) {\n    return typeof id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$/.test(id);\n}\nfunction validateEvent(e) {\n    if (!e || typeof e !== 'object' || Array.isArray(e) || e.event !== 'SORTED' ||\n        !idOK(e.parcel_id) || !Object.prototype.hasOwnProperty.call(classes, e.class)) {\n        throw Error('Expected SORTED + unique parcel_id + LIGHT/NORMAL/OVERLOAD');\n    }\n    if (typeof e.weight !== 'number' || !Number.isFinite(e.weight) || e.weight < 0.03 || e.weight > 0.30 ||\n        typeof e.threshold !== 'number' || !Number.isFinite(e.threshold) || e.threshold < 0.05 || e.threshold > 0.19 ||\n        e.bin !== classes[e.class]) {\n        throw Error('Invalid MINI weight (0.03-0.30kg), threshold (0.05-0.19kg) or class/bin');\n    }\n    const expected = e.weight <= e.threshold ? 'LIGHT' : e.weight <= 0.20 ? 'NORMAL' : 'OVERLOAD';\n    if (expected !== e.class) throw Error('Weight/class disagree with applied threshold');\n    return e;\n}\nfunction sameParcel(a, b) {\n    return ['parcel_id', 'weight', 'class', 'threshold', 'bin'].every(k => a[k] === b[k]);\n}\nfunction apply(record) {\n    if (record.type === 'RESET') {\n        if (!idOK(record.reset_id)) throw Error('Invalid reset_id');\n        const key = '$' + record.reset_id;\n        if (!s.resets[key]) { s.counts = blank(); s.resets[key] = true; }\n    } else if (record.type === 'SORTED') {\n        validateEvent(record);\n        const key = '$' + record.parcel_id;\n        if (s.seen[key]) {\n            if (!sameParcel(s.seen[key], record)) throw Error('Conflicting reused parcel_id');\n            return;\n        }\n        s.seen[key] = record;\n        s.events.push(record);\n        s.counts[record.class]++;\n    } else throw Error('Unknown journal record type');\n}\nfunction csv() {\n    const quote = v => '\"' + String(v).replace(/\"/g, '\"\"') + '\"';\n    const columns = ['timestamp', 'parcel_id', 'weight', 'class', 'threshold', 'bin'];\n    return columns.join(',') + '\\r\\n' + s.events.map(e => columns.map(k => quote(e[k])).join(',')).join('\\r\\n') +\n        (s.events.length ? '\\r\\n' : '');\n}\nfunction txn() { return s.session + '-' + (++s.sequence); }\nfunction pump() {\n    if (!s.ready || s.fault || s.pending) return;\n    while (s.queue.length) {\n        const record = s.queue.shift();\n        if (record.type === 'SORTED' && s.seen['$' + record.parcel_id]) {\n            if (!sameParcel(s.seen['$' + record.parcel_id], record)) {\n                s.notice = 'Rejected: conflicting reused parcel_id';\n                node.warn(s.notice);\n            }\n            continue;\n        }\n        if (record.type === 'RESET' && s.resets['$' + record.reset_id]) continue;\n        s.pending = { record, txn: txn(), stage: 'journal' };\n        out[0] = { payload: JSON.stringify(record), _txn: s.pending.txn };\n        break;\n    }\n}\ntry {\n    if (msg._kind === 'storage_error') {\n        throw Error('Storage error: ' + (msg.error && msg.error.message || msg.payload || 'unknown'));\n    } else if (msg._kind === 'load') {\n        if (!s.loaded) {\n            const text = String(msg.payload || '');\n            if (text && !text.endsWith('\\n')) throw Error('Incomplete journal tail; restore/repair before counting');\n            for (const line of text.split(/\\r?\\n/)) {\n                if (!line) continue;\n                const record = JSON.parse(line);\n                if (typeof record.timestamp !== 'string' || !Number.isFinite(Date.parse(record.timestamp))) {\n                    throw Error('Invalid journal timestamp');\n                }\n                apply(record);\n            }\n            s.loaded = true;\n            s.pending = { restore: true, txn: txn(), stage: 'csv' };\n            out[2] = { payload: csv(), _txn: s.pending.txn };\n        }\n    } else if (msg._kind === 'journal_done') {\n        if (s.pending && s.pending.stage === 'journal' && msg._txn === s.pending.txn) {\n            apply(s.pending.record);\n            if (s.pending.record.type === 'SORTED') {\n                s.currentBin = s.pending.record.bin;\n                s.status = 'SORTED';\n            }\n            s.pending.stage = 'csv';\n            out[2] = { payload: csv(), _txn: s.pending.txn };\n        }\n    } else if (msg._kind === 'csv_done') {\n        if (s.pending && s.pending.stage === 'csv' && msg._txn === s.pending.txn) {\n            if (s.pending.restore || (s.pending.record && s.pending.record.type === 'SORTED')) {\n                out[3] = { topic: 'Weight', action: 'replace', payload: s.events.slice(-1000).map(e => ({\n                    timestamp: Date.parse(e.timestamp), weight: e.weight\n                })) };\n            }\n            s.pending = null;\n            s.ready = true;\n            s.notice = 'Ready (MINI 3-class): only unique completed events are counted';\n        }\n    } else if (msg.topic === 'parcel/reset_counters') {\n        if (!msg.payload || msg.payload.confirm !== true || !idOK(msg.payload.request_id)) {\n            s.notice = 'Reset rejected: explicit confirmation/request_id required';\n        } else if (s.fault || !s.ready) {\n            s.notice = 'Reset unavailable while storage is not ready';\n        } else {\n            s.queue.push({ type: 'RESET', reset_id: msg.payload.request_id, timestamp: stamp() });\n        }\n    } else if (msg.topic === 'group19/parcel/completed') {\n        if (msg.retain === true) {\n            s.notice = 'Retained completed event ignored';\n        } else {\n            let e = msg.payload;\n            if (Buffer.isBuffer(e)) e = e.toString('utf8');\n            if (typeof e === 'string') e = JSON.parse(e);\n            validateEvent(e);\n            if (!s.fault) s.queue.push({\n                type: 'SORTED', event: 'SORTED', parcel_id: e.parcel_id, timestamp: stamp(),\n                weight: e.weight, class: e.class, threshold: e.threshold, bin: e.bin\n            });\n        }\n    } else if (msg.topic === 'group19/parcel/bin') {\n        const bin = Number(msg.payload);\n        if (Number.isInteger(bin) && bin >= 1 && bin <= 3) s.currentBin = bin;\n    } else if (msg.topic === 'group19/parcel/status') {\n        s.status = String(msg.payload);\n        if (s.status === 'IDLE') s.currentBin = null;\n    } else if (msg.topic === 'group19/parcel/weight' && msg.retain !== true) {\n        const weight = Number(msg.payload);\n        if (String(msg.payload).trim() !== '' && Number.isFinite(weight) && weight >= 0 && weight <= 0.30) {\n            out[3] = { topic: 'Weight', payload: { timestamp: Date.now(), weight } };\n        }\n    }\n    if (s.queue.length > 1000) throw Error('Queue limit reached; storage/publisher needs attention');\n    pump();\n} catch (err) {\n    if (msg._kind || String(err.message).includes('Queue limit')) {\n        s.fault = err.message;\n        s.ready = false;\n        node.error(s.fault);\n    } else {\n        s.notice = 'Rejected: ' + err.message;\n        node.warn(s.notice);\n    }\n}\nconst total = Object.values(s.counts).reduce((a, b) => a + b, 0);\nout[1] = { payload: {\n    counts: { ...s.counts }, total, currentBin: s.currentBin === null ? '--' : s.currentBin,\n    ready: s.ready && !s.fault, health: s.fault || s.notice\n} };\nnode.status({ fill: s.fault ? 'red' : s.ready ? 'green' : 'yellow', shape: 'dot',\n    text: s.fault ? 'Storage error - counting stopped' : s.ready ? 'MINI Total ' + total : 'Restoring history' });\ncontext.set('parcelLedgerMini', s);\nreturn out;\n",
+        "outputs": 4,
+        "noerr": 0,
+        "initialize": "context.set('parcelLedgerMini', undefined);",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 560,
+        "wires": [
+            [
+                "88c96dd7145ac039"
+            ],
+            [
+                "4008dffb33701526"
+            ],
+            [
+                "be17e24f3357d269"
+            ],
+            [
+                "5e3ac140b33358dd"
+            ]
+        ]
+    },
+    {
+        "id": "4008dffb33701526",
+        "type": "function",
+        "z": "98f6968674d3a2c3",
+        "name": "Render MINI Counters",
+        "func": "const v = msg.payload;\nconst value = x => ({ payload: v.ready ? x : '--' });\nreturn [\n    value(v.counts.LIGHT),\n    value(v.counts.NORMAL),\n    value(v.counts.OVERLOAD),\n    value(v.total),\n    { payload: v.currentBin },\n    { payload: v.health }\n];\n",
+        "outputs": 6,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1010,
+        "y": 460,
+        "wires": [
+            [
+                "c823b3dc22ce11b5"
+            ],
+            [
+                "8d08b15e7c90e5f5"
+            ],
+            [
+                "82fb463ff3e0cbbd"
+            ],
+            [
+                "1a389d62e7be2c82"
+            ],
+            [
+                "1dcd2a3dff8fed3f"
+            ],
+            [
+                "9ff9621590b28513"
+            ]
+        ]
+    },
+    {
+        "id": "c823b3dc22ce11b5",
+        "type": "ui-text",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "order": 10,
+        "width": 2,
+        "height": 1,
+        "name": "LIGHT Count",
+        "label": "LIGHT Count",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1310,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "8d08b15e7c90e5f5",
+        "type": "ui-text",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "order": 11,
+        "width": 2,
+        "height": 1,
+        "name": "NORMAL Count",
+        "label": "NORMAL Count",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1310,
+        "y": 375,
+        "wires": []
+    },
+    {
+        "id": "82fb463ff3e0cbbd",
+        "type": "ui-text",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "order": 12,
+        "width": 2,
+        "height": 1,
+        "name": "OVERLOAD Count",
+        "label": "OVERLOAD Count",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1310,
+        "y": 430,
+        "wires": []
+    },
+    {
+        "id": "1a389d62e7be2c82",
+        "type": "ui-text",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "order": 13,
+        "width": 6,
+        "height": 1,
+        "name": "Total Parcels",
+        "label": "Total Parcels",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1310,
+        "y": 485,
+        "wires": []
+    },
+    {
+        "id": "1dcd2a3dff8fed3f",
+        "type": "ui-text",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "order": 14,
+        "width": 2,
+        "height": 1,
+        "name": "Current Bin",
+        "label": "Current Bin",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1310,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "9ff9621590b28513",
+        "type": "ui-text",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "order": 15,
+        "width": 6,
+        "height": 2,
+        "name": "Counter integrity",
+        "label": "Counter integrity",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1310,
+        "y": 595,
+        "wires": []
+    },
+    {
+        "id": "5e3ac140b33358dd",
+        "type": "ui-chart",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "name": "Weight History",
+        "label": "Weight History Chart (0–0.30 kg)",
+        "order": 17,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "timestamp",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Weight (kg)",
+        "yAxisProperty": "weight",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "0.30",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 3,
+        "showLegend": false,
+        "removeOlder": 24,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "1000",
+        "colors": [
+            "#0d74ce"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 4,
+        "className": "",
+        "x": 1010,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a169fbb88feed0b4",
+        "type": "ui-template",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "page": "",
+        "ui": "",
+        "name": "Reset Counters",
+        "order": 18,
+        "width": 6,
+        "height": 1,
+        "head": "",
+        "format": "<template>\n  <div>\n    <v-btn color=\"warning\" @click=\"confirmOpen = true\">Reset Counters</v-btn>\n    <v-dialog v-model=\"confirmOpen\" max-width=\"460\">\n      <v-card title=\"Reset Counters?\">\n        <v-card-text>Reset all five counters to zero? CSV history and processed parcel IDs will be kept.</v-card-text>\n        <v-card-actions>\n          <v-btn @click=\"confirmOpen = false\">Cancel</v-btn>\n          <v-btn color=\"warning\" @click=\"confirmReset\">Confirm Reset</v-btn>\n        </v-card-actions>\n      </v-card>\n    </v-dialog>\n  </div>\n</template>\n<script>\nexport default {\n  data() { return { confirmOpen: false } },\n  methods: {\n    confirmReset() {\n      const request_id = globalThis.crypto && globalThis.crypto.randomUUID\n        ? globalThis.crypto.randomUUID()\n        : 'reset-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)\n      this.confirmOpen = false\n      this.send({ topic: 'parcel/reset_counters', payload: { confirm: true, request_id } })\n    }\n  }\n}\n</script>\n",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": false,
+        "templateScope": "local",
+        "className": "",
+        "x": 270,
+        "y": 740,
+        "wires": [
+            [
+                "7c5d3635af2aeee4"
+            ]
+        ]
+    },
+    {
+        "id": "5e1d5756552b31df",
+        "type": "inject",
+        "z": "98f6968674d3a2c3",
+        "name": "Restore MINI Start",
+        "props": [
+            {
+                "p": "_kind",
+                "v": "load",
+                "vt": "str"
+            },
+            {
+                "p": "payload",
+                "v": "",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.2,
+        "topic": "",
+        "x": 150,
+        "y": 800,
+        "wires": [
+            [
+                "b6e7afcabf5d930e"
+            ]
+        ]
+    },
+    {
+        "id": "b6e7afcabf5d930e",
+        "type": "file in",
+        "z": "98f6968674d3a2c3",
+        "name": "Read MINI Journal",
+        "filename": "C:/Users/lequo/.node-red/parcel-data/parcel-events-mini.jsonl",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": true,
+        "encoding": "utf8",
+        "allProps": false,
+        "x": 360,
+        "y": 800,
+        "wires": [
+            [
+                "7c5d3635af2aeee4"
+            ]
+        ]
+    },
+    {
+        "id": "780a5b23ddce182d",
+        "type": "catch",
+        "z": "98f6968674d3a2c3",
+        "name": "Catch Read Error",
+        "scope": [
+            "b6e7afcabf5d930e"
+        ],
+        "uncaught": false,
+        "x": 150,
+        "y": 900,
+        "wires": [
+            [
+                "dc1fb657a8a427bc"
+            ]
+        ]
+    },
+    {
+        "id": "dc1fb657a8a427bc",
+        "type": "function",
+        "z": "98f6968674d3a2c3",
+        "name": "Handle Read Error",
+        "func": "const text = String(msg.error && msg.error.message || '');\nif ((msg.error && msg.error.code === 'ENOENT') || /ENOENT/.test(text)) {\n  msg._kind = 'load'; msg.payload = ''; delete msg.error;\n} else { msg._kind = 'storage_error'; }\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 900,
+        "wires": [
+            [
+                "7c5d3635af2aeee4"
+            ]
+        ]
+    },
+    {
+        "id": "88c96dd7145ac039",
+        "type": "file",
+        "z": "98f6968674d3a2c3",
+        "name": "Append MINI Journal",
+        "filename": "C:/Users/lequo/.node-red/parcel-data/parcel-events-mini.jsonl",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "utf8",
+        "x": 1170,
+        "y": 180,
+        "wires": [
+            [
+                "9ca9034f07dc1164"
+            ]
+        ]
+    },
+    {
+        "id": "be17e24f3357d269",
+        "type": "file",
+        "z": "98f6968674d3a2c3",
+        "name": "Write MINI CSV",
+        "filename": "C:/Users/lequo/.node-red/parcel-data/parcel-history-mini.csv",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "utf8",
+        "x": 950,
+        "y": 580,
+        "wires": [
+            [
+                "97cc081e500a6872"
+            ]
+        ]
+    },
+    {
+        "id": "9ca9034f07dc1164",
+        "type": "change",
+        "z": "98f6968674d3a2c3",
+        "name": "Journal Written",
+        "rules": [
+            {
+                "t": "set",
+                "p": "_kind",
+                "pt": "msg",
+                "to": "journal_done",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1430,
+        "y": 200,
+        "wires": [
+            [
+                "7c5d3635af2aeee4"
+            ]
+        ]
+    },
+    {
+        "id": "97cc081e500a6872",
+        "type": "change",
+        "z": "98f6968674d3a2c3",
+        "name": "CSV Written",
+        "rules": [
+            {
+                "t": "set",
+                "p": "_kind",
+                "pt": "msg",
+                "to": "csv_done",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1280,
+        "y": 700,
+        "wires": [
+            [
+                "7c5d3635af2aeee4"
+            ]
+        ]
+    },
+    {
+        "id": "ea752a9a669c1d8f",
+        "type": "catch",
+        "z": "98f6968674d3a2c3",
+        "name": "Catch Storage Error",
+        "scope": [
+            "88c96dd7145ac039",
+            "be17e24f3357d269"
+        ],
+        "uncaught": false,
+        "x": 140,
+        "y": 660,
+        "wires": [
+            [
+                "e3ba05fe66cab26b"
+            ]
+        ]
+    },
+    {
+        "id": "e3ba05fe66cab26b",
+        "type": "function",
+        "z": "98f6968674d3a2c3",
+        "name": "Fail Closed",
+        "func": "msg._kind = 'storage_error'; return msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 600,
+        "wires": [
+            [
+                "7c5d3635af2aeee4"
+            ]
+        ]
+    },
+    {
+        "id": "44880de30a8b2664",
+        "type": "mqtt in",
+        "z": "98f6968674d3a2c3",
+        "name": "Conveyor Visual MQTT",
+        "topic": "group19/parcel/visual",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "7629640650e342a3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 690,
+        "y": 760,
+        "wires": [
+            [
+                "fa032bb65c11eff6"
+            ]
+        ]
+    },
+    {
+        "id": "fa032bb65c11eff6",
+        "type": "function",
+        "z": "98f6968674d3a2c3",
+        "name": "Conveyor Guard MINI",
+        "func": "// Read-only visual stream guard for MINI 1-conveyor, 3-bin sorter.\n// Never writes counters/CSV, never publishes MQTT.\nconst now = Date.now();\nlet s = context.get('conveyorStreamMini') || {\n    boot: '', seq: 0, retired: [], lastAt: 0, awaitSnapshot: true, stale: false, broker: false\n};\nfunction save() { context.set('conveyorStreamMini', s); }\nfunction link(reason) {\n    save();\n    return { payload: { kind: 'link', synced: false, broker_connected: s.broker,\n        reason, received_at: now } };\n}\nif (msg.status) {\n    s.broker = msg.status.fill === 'green';\n    s.awaitSnapshot = true;\n    return link(s.broker ? 'MQTT connected; waiting for ESP32 snapshot' : 'MQTT disconnected: animation frozen');\n}\nif (msg._visual_tick) {\n    if (s.lastAt && now - s.lastAt > 7000 && !s.stale) {\n        s.stale = true;\n        s.awaitSnapshot = true;\n        return link('No ESP32 heartbeat for 7s: synchronization lost');\n    }\n    return null;\n}\nif (msg.topic !== 'group19/parcel/visual') return null;\nif (msg.retain === true) return null;\ntry {\n    let e = msg.payload;\n    if (Buffer.isBuffer(e)) e = e.toString('utf8');\n    if (typeof e === 'string') e = JSON.parse(e);\n    const events = ['SCALE_DETECT', 'CLASSIFIED', 'FEEDER_PUSH', 'FEEDER_RETURN',\n        'BIN_ARRIVED', 'SERVO_PUSH', 'SERVO_RETURN', 'SORTED', 'ERROR', 'IDLE', 'SNAPSHOT', 'IR_PASS'];\n    const stages = ['IDLE', 'SCALE_DETECT', 'CLASSIFIED', 'FEEDER_PUSH', 'FEEDER_RETURN',\n        'BIN_ARRIVED', 'SERVO_PUSH', 'SERVO_RETURN', 'SORTED', 'ERROR', 'RECOVERING'];\n    const states = ['IDLE', 'WEIGHING', 'FEEDING', 'SORTING', 'SORTED', 'ERROR'];\n    const classes = { LIGHT: 1, NORMAL: 2, OVERLOAD: 3, UNKNOWN: 0 };\n    const id = v => typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$/.test(v);\n    if (!e || typeof e !== 'object' || e.schema !== 'mini-3bin' ||\n        !events.includes(e.event) || !stages.includes(e.stage) || !states.includes(e.state) ||\n        !id(e.boot_id) || !(e.parcel_id === '' || id(e.parcel_id)) ||\n        (e.parcel_id && !e.parcel_id.startsWith(e.boot_id + '-')) ||\n        !Number.isInteger(e.seq) || e.seq < 1 || e.seq > 0xffffffff ||\n        !Number.isInteger(e.uptime_ms) || e.uptime_ms < 0 ||\n        !Object.prototype.hasOwnProperty.call(classes, e.class) || e.bin !== classes[e.class] ||\n        !(e.weight === null || (typeof e.weight === 'number' && Number.isFinite(e.weight) && e.weight >= 0 && e.weight <= 0.30)) ||\n        typeof e.threshold !== 'number' || !Number.isFinite(e.threshold) || e.threshold < 0.05 || e.threshold > 0.19 ||\n        !Number.isInteger(e.station) || e.station < 0 || e.station > 3 ||\n        !Array.isArray(e.ir) || e.ir.length !== 3 || e.ir.some(v => typeof v !== 'boolean') ||\n        ['motor', 'feeder_active', 'gate_active', 'completed', 'ready'].some(k => typeof e[k] !== 'boolean') ||\n        typeof e.reason !== 'string' || e.reason.length > 63) {\n        throw Error('Invalid MINI visual schema');\n    }\n    if (['WEIGHING', 'FEEDING', 'SORTING'].includes(e.state) && !e.parcel_id) {\n        throw Error('Active parcel has no ID');\n    }\n    if (e.completed && (!e.parcel_id || e.bin < 1 || e.weight === null || e.weight < 0.03 ||\n        !['SORTED', 'IDLE'].includes(e.state) || e.gate_active || e.motor)) {\n        throw Error('Completion is not confirmed by a finished ESP32 state');\n    }\n    if (e.event === 'SORTED' && (!e.completed || e.state !== 'SORTED' || e.stage !== 'SORTED')) {\n        throw Error('Premature completion');\n    }\n    if (e.gate_active && (e.state !== 'SORTING' || e.bin < 1 || e.bin > 2)) {\n        throw Error('Invalid diverter gate state');\n    }\n    if (s.retired.includes(e.boot_id)) return null;\n    const newBoot = s.boot !== e.boot_id;\n    if (newBoot) {\n        if (s.boot) s.retired = [...s.retired, s.boot].slice(-32);\n        s.boot = e.boot_id; s.seq = 0; s.awaitSnapshot = true;\n    }\n    if (e.seq <= s.seq) return null;\n    const gap = s.seq !== 0 && e.seq > s.seq + 1;\n    s.seq = e.seq;\n    s.broker = true;\n    s.lastAt = now;\n    s.stale = false;\n    const anchor = e.event === 'SNAPSHOT' || e.event === 'SCALE_DETECT';\n    if ((gap || s.awaitSnapshot) && !anchor) {\n        s.awaitSnapshot = true;\n        return link('Missing visual stages; waiting for snapshot');\n    }\n    if (anchor) s.awaitSnapshot = false;\n    save();\n    return { payload: { ...e, kind: 'visual', synced: true, broker_connected: true,\n        received_at: now, recovered: newBoot || gap } };\n} catch (err) {\n    s.awaitSnapshot = true;\n    node.warn('Conveyor MINI: ' + err.message);\n    return link('Invalid visual data; waiting for fresh ESP32 snapshot');\n}\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "context.set('conveyorStreamMini', undefined);",
+        "finalize": "",
+        "libs": [],
+        "x": 1060,
+        "y": 760,
+        "wires": [
+            [
+                "248f0fd268d8d7c4"
+            ]
+        ]
+    },
+    {
+        "id": "cd69534a3aae900f",
+        "type": "status",
+        "z": "98f6968674d3a2c3",
+        "name": "Conveyor MQTT Status",
+        "scope": [
+            "44880de30a8b2664"
+        ],
+        "x": 690,
+        "y": 840,
+        "wires": [
+            [
+                "fa032bb65c11eff6"
+            ]
+        ]
+    },
+    {
+        "id": "32f6ded45fdd0e1d",
+        "type": "inject",
+        "z": "98f6968674d3a2c3",
+        "name": "Conveyor Watchdog",
+        "props": [
+            {
+                "p": "_visual_tick",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.5,
+        "topic": "",
+        "x": 690,
+        "y": 920,
+        "wires": [
+            [
+                "fa032bb65c11eff6"
+            ]
+        ]
+    },
+    {
+        "id": "248f0fd268d8d7c4",
+        "type": "ui-template",
+        "z": "98f6968674d3a2c3",
+        "group": "f9d40aa8c7f66be6",
+        "page": "",
+        "ui": "",
+        "name": "Conveyor Simulation MINI",
+        "order": 19,
+        "width": 6,
+        "height": 12,
+        "head": "",
+        "format": "<template>\n  <section class=\"parcel-conveyor\" aria-label=\"Conveyor Simulation MINI\">\n    <header class=\"cv-header\">\n      <div><span class=\"cv-eyebrow\">ESP32 MINI · 1 BELT · 3 BINS</span><h2>Conveyor Simulation</h2></div>\n      <div class=\"cv-badges\">\n        <span class=\"cv-motor\" :class=\"{ 'cv-motor-on': model.motor }\">MOTOR: {{ model.motor ? 'ON' : 'OFF' }}</span>\n        <span class=\"cv-status\" :class=\"'cv-' + model.phase.toLowerCase()\">{{ model.phase }}</span>\n      </div>\n    </header>\n    <div class=\"cv-connection\" :class=\"{ 'cv-offline': !model.synced }\" role=\"status\">\n      <i></i>{{ model.synced ? 'Đồng bộ với ESP32 MINI' : 'MẤT ĐỒNG BỘ — ' + model.notice }}\n    </div>\n    <div v-if=\"model.phase === 'IDLE'\" class=\"cv-waiting\" role=\"status\">WAITING FOR PARCEL (30g–300g)</div>\n    <div class=\"cv-meta\">\n      <div><small>KHỐI LƯỢNG</small><strong>{{ model.weight === null ? '—' : (model.weight * 1000).toFixed(0) + ' g (' + model.weight.toFixed(3) + ' kg)' }}</strong></div>\n      <div><small>PHÂN LOẠI / MÁNG</small><strong>{{ model.bin ? model.className + ' / MÁNG ' + model.bin : 'Chờ cân ổn định' }}</strong></div>\n      <div class=\"cv-id\"><small>{{ model.phase === 'IDLE' ? 'MÃ KIỆN CUỐI' : 'MÃ BƯU KIỆN' }}</small><span>{{ model.parcelId || 'Chưa có bưu kiện' }}</span></div>\n    </div>\n    <div v-if=\"model.phase === 'ERROR'\" class=\"cv-warning\" role=\"alert\">DỪNG AN TOÀN · {{ model.notice || 'Kiểm tra cân / cảm biến IR' }}</div>\n    <div class=\"cv-scroll\">\n      <svg viewBox=\"0 0 960 350\" class=\"cv-scene\" role=\"img\" aria-label=\"Bàn cân độc lập, servo cấp liệu, 1 băng chuyền mini, 3 cảm biến IR và 3 máng\">\n        <defs>\n          <linearGradient id=\"cv-belt\" x2=\"0\" y2=\"1\"><stop stop-color=\"#64748b\"/><stop offset=\"1\" stop-color=\"#334155\"/></linearGradient>\n          <pattern id=\"cv-tread\" width=\"32\" height=\"70\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0V70\" stroke=\"#94a3b8\" stroke-width=\"2\"/></pattern>\n          <filter id=\"cv-shadow\"><feDropShadow dx=\"0\" dy=\"4\" stdDeviation=\"5\" flood-opacity=\".12\"/></filter>\n        </defs>\n        <!-- Independent Weighing Platform + Servo FEEDER -->\n        <text x=\"95\" y=\"40\" text-anchor=\"middle\" class=\"cv-station-title\">BÀN CÂN ĐỘC LẬP</text>\n        <rect x=\"26\" y=\"108\" width=\"138\" height=\"82\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/>\n        <text x=\"95\" y=\"214\" text-anchor=\"middle\" class=\"cv-sub-label\">HX711 (5kg)</text>\n        <g transform=\"translate(22, 149)\">\n          <circle r=\"12\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"3\"/>\n          <g class=\"cv-arm\" :style=\"{ transform: 'translateX(' + (model.feederActive ? 54 : 0) + 'px)', transitionDuration: model.phase === 'ERROR' || !model.synced ? '0s' : '.25s' }\">\n            <path d=\"M0 0H42\" stroke=\"#0284c7\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n            <rect x=\"38\" y=\"-18\" width=\"8\" height=\"36\" rx=\"3\" fill=\"#0369a1\"/>\n          </g>\n          <text x=\"14\" y=\"-56\" text-anchor=\"middle\" class=\"cv-servo-label\">FEEDER</text>\n        </g>\n\n        <!-- Single Mini Conveyor Belt -->\n        <text x=\"515\" y=\"40\" text-anchor=\"middle\" class=\"cv-station-title\">BĂNG CHUYỀN MINI (1 MOTOR TT 5V)</text>\n        <path d=\"M225 196V224M805 196V224\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n        <rect x=\"190\" y=\"108\" width=\"645\" height=\"84\" rx=\"42\" fill=\"#cbd5e1\"/>\n        <rect x=\"201\" y=\"119\" width=\"623\" height=\"62\" rx=\"31\" fill=\"url(#cv-belt)\"/>\n        <svg x=\"201\" y=\"119\" width=\"623\" height=\"62\" overflow=\"hidden\">\n          <g :class=\"['cv-treads', { 'cv-running': model.synced && model.motor && model.phase !== 'ERROR' }]\">\n            <rect x=\"-32\" width=\"700\" height=\"70\" fill=\"url(#cv-tread)\"/>\n          </g>\n        </svg>\n\n        <!-- 3 IR Sensors: IR_BIN1, IR_BIN2, IR_BIN3 -->\n        <g v-for=\"(x, i) in [355, 585, 790]\" :key=\"'ir'+i\">\n          <text :x=\"x\" y=\"78\" text-anchor=\"middle\" class=\"cv-ir-label\">IR_BIN{{ i + 1 }}</text>\n          <rect :x=\"x-13\" y=\"87\" width=\"26\" height=\"15\" rx=\"4\" :fill=\"model.ir[i] ? '#ef4444' : '#0f766e'\"/>\n          <line :x1=\"x\" :x2=\"x\" y1=\"104\" y2=\"191\" :stroke=\"model.ir[i] ? '#ef4444' : '#5eead4'\" stroke-dasharray=\"4 5\" opacity=\".7\"/>\n        </g>\n\n        <!-- 2 Diverter Servos: S1 LIGHT (Bin 1) & S2 NORMAL (Bin 2) -->\n        <g v-for=\"(cfg, idx) in [{bin:1,x:355,name:'S1 · LIGHT'},{bin:2,x:585,name:'S2 · NORMAL'}]\" :key=\"'gate'+idx\" :transform=\"'translate('+(cfg.x-26)+',102)'\">\n          <circle r=\"13\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"3\"/>\n          <g class=\"cv-arm\" :style=\"{ transform: 'rotate(' + (model.gateBin === cfg.bin ? 60 : 0) + 'deg)', transitionDuration: model.phase === 'ERROR' || !model.synced ? '0s' : '.2s' }\">\n            <path d=\"M0 0H70\" stroke=\"#334155\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n            <path d=\"M16 -2H64\" stroke=\"#f8fafc\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n          </g>\n          <text x=\"20\" y=\"-44\" text-anchor=\"middle\" class=\"cv-servo-label\">{{ cfg.name }}</text>\n        </g>\n\n        <!-- Bin 1 (LIGHT) & Bin 2 (NORMAL) -->\n        <g v-for=\"b in [{id:1,x:355,name:'LIGHT',fill:'#dcfce7',stroke:'#22c55e'},{id:2,x:585,name:'NORMAL',fill:'#fef9c3',stroke:'#eab308'}]\" :key=\"'bin'+b.id\">\n          <path :d=\"'M'+(b.x-42)+' 194L'+(b.x-58)+' 246H'+(b.x+58)+'L'+(b.x+42)+' 194'\" :fill=\"b.fill\" opacity=\".6\"/>\n          <rect :x=\"b.x-72\" y=\"246\" width=\"144\" height=\"82\" rx=\"12\" :fill=\"b.fill\" :stroke=\"b.stroke\" stroke-width=\"2\"/>\n          <text :x=\"b.x\" y=\"274\" text-anchor=\"middle\" class=\"cv-bin-number\">MÁNG {{ b.id }}</text>\n          <text :x=\"b.x\" y=\"308\" text-anchor=\"middle\" class=\"cv-bin-name\">{{ b.name }}</text>\n        </g>\n\n        <!-- Bin 3 (OVERLOAD - End of Belt, NO Servo) -->\n        <path d=\"M835 119H940V205H852V181H835\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n        <text x=\"892\" y=\"246\" text-anchor=\"middle\" class=\"cv-bin-number\">MÁNG 3</text>\n        <text x=\"892\" y=\"272\" text-anchor=\"middle\" class=\"cv-bin-name\">OVERLOAD</text>\n        <text x=\"892\" y=\"294\" text-anchor=\"middle\" class=\"cv-sub-label\">IR_BIN3 (NO SERVO)</text>\n\n        <!-- Parcel Box -->\n        <g v-if=\"model.visible\" :transform=\"'translate('+position.x+','+position.y+')'\" class=\"cv-box\" filter=\"url(#cv-shadow)\">\n          <rect x=\"-22\" y=\"-18\" width=\"44\" height=\"36\" rx=\"3\" fill=\"#b77943\" stroke=\"#7c4a24\" stroke-width=\"2\"/>\n          <path d=\"M-22 -18L-14 -26H30L22 -18Z\" fill=\"#d6a16b\" stroke=\"#7c4a24\"/>\n          <path d=\"M22 -18L30 -26V10L22 18Z\" fill=\"#94602e\" stroke=\"#7c4a24\"/>\n          <path d=\"M-4 -18H4V18H-4Z\" fill=\"#efd0a3\"/>\n        </g>\n      </svg>\n    </div>\n    <footer class=\"cv-footer\">\n      <span>{{ stageLabel }}</span>\n      <span>Minh họa theo sự kiện ESP32 · IR xác nhận tại điểm gạt/cuối băng</span>\n    </footer>\n  </section>\n</template>\n<script>\nexport default {\n  data() {\n    return {\n      model: {\n        boot: '', seq: 0, phase: 'IDLE', stage: 'IDLE', parcelId: '', className: 'UNKNOWN',\n        bin: 0, weight: null, confirmed: false, visible: false, motor: false,\n        feederActive: false, gateBin: 0, synced: false, ready: false,\n        notice: 'Chờ snapshot ESP32 MINI', ir: [false, false, false], x: 95, y: 149\n      },\n      position: { x: 95, y: 149 }, motion: null, lastVisualAt: 0,\n      stationX: [95, 355, 585, 892]\n    }\n  },\n  computed: {\n    stageLabel() {\n      if (!this.model.synced) return 'Đã đóng băng vị trí'\n      if (this.model.phase === 'IDLE' && !this.model.ready) return 'Chờ bàn cân & 3 IR nhả sạch'\n      const labels = {\n        IDLE: 'Sẵn sàng (30g–300g)', SCALE_DETECT: 'Phát hiện hộp trên bàn cân',\n        CLASSIFIED: 'Đã phân loại', FEEDER_PUSH: 'Servo FEEDER đang đẩy sang băng chuyền',\n        FEEDER_RETURN: 'FEEDER trở về — đang vận chuyển', BIN_ARRIVED: 'Đã tới trạm đích',\n        SERVO_PUSH: 'Đang gạt — chờ cảm biến nhả', SERVO_RETURN: 'Cần gạt trở về',\n        SORTED: 'Hoàn tất chu trình (đã gửi completed)', ERROR: 'ERROR — dừng an toàn',\n        RECOVERING: 'Khôi phục outbox NVS'\n      }\n      return labels[this.model.stage] || this.model.stage\n    }\n  },\n  watch: { msg: function (msg) { this.handleMessage(msg) } },\n  mounted() {\n    this._cvRuntime = { active: true, frame: 0, timer: 0 }\n    this._cvRuntime.timer = setInterval(() => this.checkConnection(), 1000)\n    this.handleMessage(this.msg)\n  },\n  unmounted() {\n    if (!this._cvRuntime) return\n    this._cvRuntime.active = false\n    cancelAnimationFrame(this._cvRuntime.frame)\n    clearInterval(this._cvRuntime.timer)\n  },\n  methods: {\n    handleMessage(msg) {\n      if (!msg || typeof msg !== 'object' || msg.payload === undefined || msg.payload === null) return\n      let payload = msg.payload\n      if (typeof payload === 'string') {\n        try { payload = JSON.parse(payload) } catch (_) { return }\n      }\n      this.consume(payload)\n    },\n    scheduleFrame() {\n      const rt = this._cvRuntime\n      if (!rt || !rt.active || rt.frame || !this.motion || !this.model.synced || this.model.phase === 'ERROR') return\n      rt.frame = requestAnimationFrame(t => { rt.frame = 0; if (rt.active) this.frame(t) })\n    },\n    reduceConveyor(previous, e) {\n      const X = this.stationX\n      if (!e) return previous\n      if (e.kind === 'link') return { ...previous, synced: false, notice: e.reason || 'Mất kết nối' }\n      if (e.kind !== 'visual') return previous\n      if (previous.boot === e.boot_id && e.seq <= previous.seq) return previous\n      const m = {\n        ...previous, boot: e.boot_id, seq: e.seq, phase: e.state, stage: e.stage,\n        parcelId: e.parcel_id, className: e.class, bin: e.bin, weight: e.weight,\n        confirmed: e.completed === true, synced: true, ready: e.ready,\n        motor: e.motor, feederActive: e.feeder_active,\n        notice: e.reason || '', ir: e.ir.slice(), gateBin: e.gate_active ? e.bin : 0\n      }\n      if (e.state === 'ERROR') { m.visible = Boolean(e.parcel_id); m.gateBin = 0; return m }\n      m.visible = Boolean(e.parcel_id) && e.state !== 'IDLE'\n      if (!m.visible) { m.gateBin = 0; return m }\n      if (e.state === 'WEIGHING') { m.x = X[0]; m.y = 149; return m }\n      if (e.state === 'FEEDING') { m.x = e.feeder_active ? 220 : 255; m.y = 149; return m }\n      if (e.state === 'SORTED') {\n        if (!e.completed || !e.bin) { m.visible = false; return m }\n        m.x = X[e.bin]; m.y = e.bin === 3 ? 149 : 280; return m\n      }\n      if (e.bin === 3) { m.x = e.stage === 'BIN_ARRIVED' ? 790 : 720; m.y = 149; return m }\n      if (e.stage === 'SERVO_PUSH' || e.stage === 'SERVO_RETURN') { m.x = X[e.bin]; m.y = 212 }\n      else if (e.stage === 'BIN_ARRIVED') { m.x = X[e.bin]; m.y = 149 }\n      else { m.x = X[e.bin] - 64; m.y = 149 }\n      return m\n    },\n    consume(e) {\n      if (!e || typeof e !== 'object' || Array.isArray(e) || !['visual', 'link'].includes(e.kind)) return\n      if (e.kind === 'visual' && (!Array.isArray(e.ir) || e.ir.length !== 3 ||\n          !['IDLE', 'WEIGHING', 'FEEDING', 'SORTING', 'SORTED', 'ERROR'].includes(e.state))) {\n        this.model = this.reduceConveyor(this.model, { kind: 'link', reason: 'Dữ liệu visual không hợp lệ' })\n        return\n      }\n      const old = this.model\n      e = { ...e, reason: typeof e.reason === 'string' ? e.reason.slice(0, 240) : '' }\n      const next = this.reduceConveyor(old, e)\n      if (next === old) return\n      this.model = next\n      if (e.kind === 'visual') this.lastVisualAt = Date.now()\n      if (!next.synced || next.phase === 'ERROR') return\n      if (!next.visible) { this.motion = null; return }\n      if (next.parcelId !== old.parcelId || next.boot !== old.boot) {\n        this.position = e.event === 'SNAPSHOT' ? { x: next.x, y: next.y } : { x: 95, y: 149 }\n        this.motion = null\n      }\n      if (next.x !== old.x || next.y !== old.y || !old.synced || next.parcelId !== old.parcelId) {\n        this.motion = { from: { ...this.position }, to: { x: next.x, y: next.y }, started: 0,\n          duration: next.phase === 'SORTED' ? 600 : 900 }\n      }\n      this.scheduleFrame()\n    },\n    frame(time) {\n      if (this.motion && this.model.synced && this.model.phase !== 'ERROR') {\n        const a = this.motion\n        if (!a.started) a.started = time\n        const p = Math.min(1, (time - a.started) / a.duration)\n        const ease = 1 - Math.pow(1 - p, 3)\n        this.position = { x: a.from.x + (a.to.x - a.from.x) * ease, y: a.from.y + (a.to.y - a.from.y) * ease }\n        if (p === 1) this.motion = null\n      }\n      this.scheduleFrame()\n    },\n    checkConnection() {\n      if (this.model.synced && Date.now() - this.lastVisualAt > 7000) {\n        this.model = this.reduceConveyor(this.model, { kind: 'link', reason: 'Mất heartbeat ESP32 (>7s)' })\n      }\n    }\n  }\n}\n</script>\n<style>\n.parcel-conveyor{font-family:system-ui,sans-serif;background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-sizing:border-box;overflow:hidden}\n.parcel-conveyor .cv-header{display:flex;justify-content:space-between;gap:10px;align-items:center}.parcel-conveyor h2{font-size:20px;font-weight:750;margin:2px 0 0}\n.parcel-conveyor .cv-eyebrow{font-size:10px;font-weight:700;color:#64748b;letter-spacing:1.2px}\n.parcel-conveyor .cv-badges{display:flex;gap:8px;align-items:center}\n.parcel-conveyor .cv-motor{font-size:11px;font-weight:700;padding:6px 10px;border-radius:16px;background:#f1f5f9;color:#475569}\n.parcel-conveyor .cv-motor-on{background:#dbeafe;color:#1d4ed8}\n.parcel-conveyor .cv-status{font-size:11px;font-weight:800;padding:6px 11px;border-radius:16px;background:#f1f5f9;color:#475569}\n.parcel-conveyor .cv-weighing{background:#fef3c7;color:#92400e}.parcel-conveyor .cv-feeding,.parcel-conveyor .cv-sorting{background:#dbeafe;color:#1d4ed8}.parcel-conveyor .cv-sorted{background:#dcfce7;color:#166534}.parcel-conveyor .cv-error{background:#fee2e2;color:#b91c1c}\n.parcel-conveyor .cv-connection{font-size:12px;color:#0f766e;display:flex;align-items:center;gap:7px;margin-top:10px}.parcel-conveyor .cv-connection i{width:7px;height:7px;border-radius:50%;background:currentColor}.parcel-conveyor .cv-offline{color:#b45309}\n.parcel-conveyor .cv-waiting{margin-top:10px;padding:8px 12px;border-radius:8px;background:#f1f5f9;color:#475569;font-size:12px;font-weight:700}\n.parcel-conveyor .cv-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}.parcel-conveyor .cv-meta>div{background:#f8fafc;border-radius:8px;padding:9px 11px}.parcel-conveyor .cv-meta small{display:block;font-size:9px;color:#64748b;font-weight:700;margin-bottom:3px}.parcel-conveyor .cv-meta strong{font-size:15px}.parcel-conveyor .cv-id{grid-column:1/-1}.parcel-conveyor .cv-id span{font-family:ui-monospace,monospace;font-size:10px;overflow-wrap:anywhere}\n.parcel-conveyor .cv-warning{padding:8px 11px;border-radius:8px;margin-top:8px;font-size:12px;background:#fef2f2;color:#b91c1c;font-weight:600}\n.parcel-conveyor .cv-scroll{overflow-x:auto;margin:6px -4px}.parcel-conveyor .cv-scene{width:100%;height:auto;aspect-ratio:960/350;display:block}\n.parcel-conveyor .cv-station-title{font-size:13px;font-weight:700;fill:#64748b}.parcel-conveyor .cv-ir-label{font-size:14px;font-weight:700;fill:#0f766e}.parcel-conveyor .cv-servo-label{font-size:13px;font-weight:700;fill:#475569}.parcel-conveyor .cv-bin-number{font-size:14px;font-weight:700;fill:#64748b}.parcel-conveyor .cv-bin-name{font-size:17px;font-weight:800;fill:#334155}.parcel-conveyor .cv-sub-label{font-size:12px;font-weight:650;fill:#475569}\n.parcel-conveyor .cv-arm{transition:transform .2s ease;transform-origin:0 0}.parcel-conveyor .cv-treads{animation:cv-belt-run 1.2s linear infinite;animation-play-state:paused}.parcel-conveyor .cv-treads.cv-running{animation-play-state:running}@keyframes cv-belt-run{to{transform:translateX(32px)}}\n.parcel-conveyor .cv-footer{border-top:1px solid #f1f5f9;padding-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10px;color:#64748b}.parcel-conveyor .cv-footer span:first-child{font-weight:700;color:#334155}\n</style>\n",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1400,
+        "y": 760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7629640650e342a3",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.emqx.io",
+        "port": 1883,
+        "clientid": "group19-nodered",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "f9d40aa8c7f66be6",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "89f08d9d3a648892",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "89f08d9d3a648892",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "09245408f62a1a5f",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "ee055341bcf1ccd0",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "order": 2,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "09245408f62a1a5f",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "ee055341bcf1ccd0",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "77ae2673485bd5df",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.32.0"
+        }
+    }
+]
