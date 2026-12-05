@@ -54,8 +54,10 @@ try {
     if (['WEIGHING', 'FEEDING', 'SORTING'].includes(e.state) && !e.parcel_id) {
         throw Error('Active parcel has no ID');
     }
+    // The belt may keep running after a parcel is sorted and while IDLE awaits the next one.
+    // Completion describes the parcel, not whether the conveyor motor is powered.
     if (e.completed && (!e.parcel_id || e.bin < 1 || e.weight === null || e.weight < 0.03 ||
-        !['SORTED', 'IDLE'].includes(e.state) || e.gate_active || e.motor)) {
+        !['SORTED', 'IDLE'].includes(e.state) || e.gate_active)) {
         throw Error('Completion is not confirmed by a finished ESP32 state');
     }
     if (e.event === 'SORTED' && (!e.completed || e.state !== 'SORTED' || e.stage !== 'SORTED')) {
