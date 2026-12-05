@@ -6,4 +6,6 @@ backups/
 node-red/backups/
 .env
 .env.*
+/include/wifi_secrets.h
+/wifi_secrets.h
 *.log

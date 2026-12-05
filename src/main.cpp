@@ -126,8 +126,18 @@ bool settingMode = false;
 // ==================================================
 
 #ifdef REAL_HARDWARE
-const char* WIFI_SSID     = ""; // Điền tên WiFi 2.4GHz thật để kết nối MQTT Node-RED
-const char* WIFI_PASSWORD = ""; // Điền mật khẩu WiFi 2.4GHz
+// Tạo include/wifi_secrets.h từ wifi_secrets.example.h trên máy nạp.
+// File chứa mật khẩu được .gitignore để không đưa thông tin Wi-Fi lên GitHub.
+#if __has_include("wifi_secrets.h")
+#include "wifi_secrets.h"
+#elif __has_include("include/wifi_secrets.h")
+#include "include/wifi_secrets.h"
+#else
+#define WIFI_SSID_REAL ""
+#define WIFI_PASSWORD_REAL ""
+#endif
+const char* WIFI_SSID     = WIFI_SSID_REAL;
+const char* WIFI_PASSWORD = WIFI_PASSWORD_REAL;
 const bool MQTT_ENABLED   = (WIFI_SSID[0] != '\0');
 #else
 const char* WIFI_SSID     = "Wokwi-GUEST";

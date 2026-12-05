@@ -73,12 +73,14 @@ Sau thời điểm báo cáo kiểm thử đó, nhóm đã lắp và cho **mạc
 
 Mã PlatformIO nằm ở `src/main.cpp`; `sketch.ino` có cùng nội dung cho Arduino IDE. Môi trường `esp32_real` bật cờ `REAL_HARDWARE` để dùng mức kích hoạt IR **LOW** và hệ số cân khởi đầu cho Load Cell thật.
 
+Trước khi biên dịch, sao chép [`include/wifi_secrets.example.h`](include/wifi_secrets.example.h) thành `include/wifi_secrets.h`, rồi điền tên và mật khẩu **Wi-Fi 2,4 GHz** vào hai giá trị `WIFI_SSID_REAL` và `WIFI_PASSWORD_REAL`. File chứa mật khẩu được Git bỏ qua. Với Arduino IDE, đặt một bản `wifi_secrets.h` cạnh `sketch.ino`.
+
 ```sh
 pio run -e esp32_real
 pio run -e esp32_real -t upload --upload-port COM7
 ```
 
-Thay `COM7` bằng cổng ESP32 trên máy của m. Trước khi nạp, điền Wi-Fi 2,4 GHz vào `WIFI_SSID` và `WIFI_PASSWORD` trong `src/main.cpp` nếu muốn truyền MQTT; để trống SSID thì phần kết nối MQTT bị tắt. Sau khi nạp, **hiệu chuẩn Load Cell bằng vật có khối lượng biết trước** và đối chiếu chân theo [bảng đấu dây bản MINI](docs/mini-hardware/GPIO_AND_WIRING_TABLE.md). Ba servo và motor lấy nguồn 5 V đủ dòng; GND nguồn ngoài phải nối chung GND ESP32.
+Thay `COM7` bằng cổng ESP32 trên máy của m. Nếu không tạo file Wi-Fi hoặc để trống SSID, mạch vẫn phân loại tại chỗ nhưng tắt MQTT; Serial Monitor báo `WiFi SSID empty`. Khi kết nối thành công, Serial báo `WiFi CONNECTED!` rồi `Connecting MQTT... CONNECTED!`. Sau khi nạp, **hiệu chuẩn Load Cell bằng vật có khối lượng biết trước** và đối chiếu chân theo [bảng đấu dây bản MINI](docs/mini-hardware/GPIO_AND_WIRING_TABLE.md). Ba servo và motor lấy nguồn 5 V đủ dòng; GND nguồn ngoài phải nối chung GND ESP32.
 
 ## 📊 Import Dashboard Node-RED
 
